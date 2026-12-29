@@ -1,67 +1,465 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Udawalawe | CEYLON ÉLITE</title>
-<meta name="description" content="Discover udawalawe in Sri Lanka with CEYLON ÉLITE.">
-<link rel="stylesheet" href="../../styles/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEYLON ÉLITE | Luxury Sri Lanka Travel</title>
+<meta name="description" content="Discover the extraordinary beauty, culture and luxury experiences of Sri Lanka.">
+<meta name="theme-color" content="#092820">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/site.css">
 <style>
-.destination-detail{max-width:1100px;margin:40px auto;padding:24px;color:#173b32}
-.destination-detail a{color:inherit}
-.destination-hero{padding:48px 28px;background:#123e34;color:#f5e8c7;border-radius:18px;margin:24px 0}
-.destination-hero h1{font-size:clamp(2.4rem,6vw,4.5rem);margin:8px 0}
-.destination-body{display:grid;grid-template-columns:1.3fr .7fr;gap:24px}
-.destination-panel{padding:24px;border:1px solid #d9c99c;border-radius:14px;background:#fffdf7;margin-bottom:18px}
-.destination-panel h2{color:#123e34}
-.destination-map{width:100%;height:320px;border:0;border-radius:12px}
-@media(max-width:700px){.destination-body{grid-template-columns:1fr}}
+:root {
+  --green:#092820;
+  --gold:#c9a96e;
+  --ivory:#f5f1e8;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--ivory);
+  color:#18251e;
+  font-family:"DM Sans",sans-serif;
+}
+a { color:inherit; text-decoration:none; }
+.site-header {
+  min-height:82px;
+  padding:14px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--green);
+  color:white;
+  gap:25px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:23px;
+  letter-spacing:2px;
+}
+.brand b { color:var(--gold); }
+.brand small {
+  display:block;
+  font:9px "DM Sans",sans-serif;
+  letter-spacing:2px;
+  margin-top:4px;
+  color:#d4c5a5;
+}
+.brand-mark {
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:17px;
+}
+.main-nav { display:flex; gap:28px; font-size:12px; }
+.main-nav a:hover { color:var(--gold); }
+.menu-toggle {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:25px;
+}
+.hero {
+  min-height:570px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:75px 10%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(4,25,19,.88),rgba(4,25,19,.28)),
+  url("https://images.unsplash.com/photo-1588598198321-9735fd5c1c5b?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-copy { max-width:690px; position:relative; }
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+.hero h1 {
+  font:clamp(55px,8vw,100px)/.95 "Cormorant Garamond",serif;
+  margin:25px 0;
+}
+.hero h1 em,.section-wrap h2 em,
+.feature-band h2 em,.newsletter h2 em {
+  color:var(--gold);
+  font-weight:400;
+}
+.hero-lead {
+  max-width:570px;
+  color:#e5e1d8;
+  line-height:1.9;
+  font-size:14px;
+}
+.gold-button {
+  display:inline-block;
+  margin-top:25px;
+  background:var(--gold);
+  color:#10251d;
+  padding:16px 24px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.gold-button span { margin-left:22px; }
+.hero-note {
+  position:absolute;
+  right:5%;
+  bottom:25px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#e6d6b4;
+}
+.section-wrap {
+  max-width:1200px;
+  margin:auto;
+  padding:90px 30px;
+}
+.intro { text-align:center; max-width:850px; }
+.section-wrap h2,.feature-band h2,
+.newsletter h2 {
+  font:clamp(40px,6vw,65px)/1 "Cormorant Garamond",serif;
+  margin:15px 0 22px;
+}
+.intro>p:last-child,.stay-copy {
+  line-height:1.9;
+  color:#68736b;
+  font-size:14px;
+}
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:25px;
+}
+.section-desc {
+  max-width:350px;
+  color:#68736b;
+  line-height:1.8;
+  font-size:13px;
+}
+.filters {
+  display:flex;
+  gap:12px;
+  margin:30px 0;
+}
+.filters input,.filters select {
+  padding:15px;
+  border:1px solid #d8d4c8;
+  background:white;
+  color:#24362d;
+  font:13px "DM Sans",sans-serif;
+}
+.filters input { flex:1; min-width:0; }
+.filters select { min-width:200px; }
+.destination-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.destination-card {
+  display:block;
+  overflow:hidden;
+  background:white;
+  border:1px solid #e8e2d6;
+  transition:transform .25s,box-shadow .25s;
+}
+.destination-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #142b1d20;
+}
+.destination-photo {
+  width:100%;
+  height:235px;
+  display:block;
+  object-fit:cover;
+  background:#d8dfd5;
+}
+.card-copy { padding:20px; }
+.card-copy small {
+  color:#a27c42;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:9px;
+}
+.card-copy h3 {
+  font:30px "Cormorant Garamond",serif;
+  margin:9px 0;
+}
+.card-copy p {
+  color:#7a817a;
+  font-size:11px;
+}
+.feature-band {
+  background:var(--green);
+  color:white;
+  padding:85px 10%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+.experience-list article {
+  display:flex;
+  gap:22px;
+  padding:20px 0;
+  border-bottom:1px solid #ffffff30;
+}
+.experience-list article>span {
+  color:var(--gold);
+  font:25px "Cormorant Garamond",serif;
+}
+.experience-list h3 {
+  font:25px "Cormorant Garamond",serif;
+  margin:0 0 8px;
+}
+.experience-list p {
+  color:#c9d0c9;
+  font-size:12px;
+  line-height:1.7;
+}
+.stay-section { text-align:center; }
+.stay-copy { max-width:700px; margin:20px auto; }
+.stay-links {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.outline-link {
+  border:1px solid var(--gold);
+  padding:14px 20px;
+  font-size:11px;
+  color:#755b31;
+}
+.small-note { color:#81877f; font-size:10px; margin-top:25px; }
+.newsletter {
+  background:#e8e1d2;
+  padding:75px 20px;
+  text-align:center;
+}
+.newsletter h2 { color:var(--green); }
+.newsletter>p:last-child { color:#667167; font-size:13px; }
+.footer {
+  background:#061b14;
+  color:white;
+  text-align:center;
+  padding:45px 20px;
+}
+.brand-footer { justify-content:center; }
+.footer>p { color:#b8c1b9; font-size:12px; margin:22px 0; }
+.footer-links {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin:25px 0;
+  font-size:11px;
+}
+.footer>small { color:#8c9b90; font-size:9px; }
+@media(max-width:760px) {
+  .site-header { padding:13px 5%; }
+  .menu-toggle { display:block; }
+  .main-nav {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:22px;
+    background:var(--green);
+    z-index:10;
+    flex-direction:column;
+  }
+  .main-nav.open { display:flex; }
+  .hero { min-height:520px; padding:60px 7%; }
+  .section-wrap { padding:65px 20px; }
+  .section-head { display:block; }
+  .destination-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .destination-photo { height:165px; }
+  .card-copy { padding:13px; }
+  .card-copy h3 { font-size:24px; }
+  .filters { flex-direction:column; }
+  .filters select { width:100%; }
+  .feature-band { grid-template-columns:1fr; padding:65px 7%; gap:25px; }
+}
+@media(max-width:440px) {
+  .destination-grid { grid-template-columns:1fr; }
+  .destination-photo { height:220px; }
+}
 </style>
 </head>
 <body>
-<main class="destination-detail">
-<a href="../../index.html">← Back to CEYLON ÉLITE</a>
-<section class="destination-hero">
-<p>CEYLON ÉLITE · SRI LANKA</p>
-<h1 id="name">Loading destination…</h1>
-<p id="region"></p>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CE</span>
+    <span>CEYLON <b>ÉLITE</b>
+      <small>DISCOVER THE EXTRAORDINARY</small>
+    </span>
+  </a>
+  <button class="menu-toggle" aria-label="Open menu">☰</button>
+  <nav class="main-nav">
+    <a href="#destinations">Destinations</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#stays">Luxury stays</a>
+    <a href="#about">Our approach</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A PRIVATE VIEW OF PARADISE · SRI LANKA</p>
+    <h1>Discover the <em>Extraordinary.</em></h1>
+    <p class="hero-lead">
+      From timeless heritage and emerald highlands to secluded shores,
+      discover the places and experiences that make Sri Lanka unforgettable.
+    </p>
+    <a class="gold-button" href="#destinations">
+      Explore Sri Lanka <span>→</span>
+    </a>
+  </div>
+  <div class="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
 </section>
-<div class="destination-body">
-<section>
-<div class="destination-panel"><h2>Discover</h2><p id="intro">Loading destination guide…</p></div>
-<div class="destination-panel"><h2>Places to Explore</h2><ul id="attractions"></ul></div>
-<div class="destination-panel"><h2>Experiences</h2><p id="activities"></p></div>
+
+<section class="section-wrap intro" id="about">
+  <p class="eyebrow">THE CEYLON ÉLITE JOURNEY</p>
+  <h2>An island of <em>many worlds.</em></h2>
+  <p>
+    Discover Sri Lanka through its remarkable landscapes, living culture,
+    ancient cities and beautiful coastlines. Explore each destination
+    and find inspiration for your next journey.
+  </p>
 </section>
-<aside>
-<div class="destination-panel"><h2>Explore the Map</h2><iframe id="map" class="destination-map" loading="lazy" title="Destination map" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<div class="destination-panel"><h2>Continue Exploring</h2><p>Discover more remarkable places across Sri Lanka with CEYLON ÉLITE.</p><a href="../../index.html">Explore all destinations →</a></div>
-</aside>
-</div>
-<footer><p>© <span id="year"></span> CEYLON ÉLITE · Discover the Extraordinary – Explore Sri Lanka.</p></footer>
+
+<section class="section-wrap" id="destinations">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">EXPLORE THE ISLAND</p>
+      <h2>Exceptional <em>destinations.</em></h2>
+    </div>
+    <p class="section-desc">
+      Explore our destination collection, from celebrated landmarks
+      to peaceful coastal escapes.
+    </p>
+  </div>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search destinations..." aria-label="Search destinations">
+    <select id="category" aria-label="Filter by category">
+      <option value="">All experiences</option>
+      <option>Ancient heritage</option>
+      <option>Hill country</option>
+      <option>Coastal escape</option>
+      <option>Heritage &amp; coast</option>
+      <option>Tea country</option>
+      <option>Culture &amp; heritage</option>
+      <option>Wildlife</option>
+      <option>Coastal luxury</option>
+      <option>Surf &amp; coast</option>
+      <option>East coast</option>
+      <option>Boutique beach</option>
+      <option>Highland retreat</option>
+      <option>Ancient city</option>
+      <option>Sacred heritage</option>
+      <option>Beach &amp; marine</option>
+      <option>Highland wilderness</option>
+      <option>Northern culture</option>
+      <option>Lagoon &amp; marine</option>
+    </select>
+  </div>
+
+  <div class="destination-grid" id="destination-grid" aria-live="polite">
+    <p>Loading Sri Lanka destinations…</p>
+  </div>
+</section>
+
+<section class="feature-band" id="experiences">
+  <div>
+    <p class="eyebrow">BEYOND THE ORDINARY</p>
+    <h2>Experiences that <em>stay with you.</em></h2>
+    <p class="hero-lead">
+      Follow scenic trails, discover heritage, meet local culture
+      and enjoy the natural beauty of the island. Let every journey
+      reveal a different side of Sri Lanka.
+    </p>
+  </div>
+  <div class="experience-list">
+    <article>
+      <span>01</span>
+      <div>
+        <h3>Heritage &amp; culture</h3>
+        <p>Ancient cities, sacred places and stories shaped over centuries.</p>
+      </div>
+    </article>
+    <article>
+      <span>02</span>
+      <div>
+        <h3>Coastal escapes</h3>
+        <p>Golden beaches, ocean views and laid-back seaside towns.</p>
+      </div>
+    </article>
+    <article>
+      <span>03</span>
+      <div>
+        <h3>Nature &amp; wildlife</h3>
+        <p>Highland landscapes, forest trails and responsible wildlife encounters.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section-wrap stay-section" id="stays">
+  <p class="eyebrow">REST, REFINED</p>
+  <h2>Discover <em>luxury stays.</em></h2>
+  <p class="stay-copy">
+    Find inspiration for memorable stays across Sri Lanka,
+    from intimate boutique retreats to distinctive coastal and
+    highland hideaways. Always confirm facilities and availability
+    directly with each property.
+  </p>
+  <div class="stay-links">
+    <a class="outline-link" href="https://www.srilanka.travel/" target="_blank" rel="noopener">Sri Lanka Travel</a>
+    <a class="outline-link" href="#destinations">Explore destinations</a>
+  </div>
+  <p class="small-note">
+    Accommodation details and availability should be verified with providers before booking.
+  </p>
+</section>
+
+<section class="newsletter">
+  <p class="eyebrow">YOUR ISLAND INSPIRATION</p>
+  <h2>Let the journey <em>begin.</em></h2>
+  <p>Discover the extraordinary. Explore Sri Lanka.</p>
+</section>
 </main>
-<script>
-(async function(){
- const slug="udawalawe";
- try {
-   const response=await fetch("../../data/destinations.json");
-   if(!response.ok) throw new Error("Destination data unavailable");
-   const list=await response.json();
-   const item=list.find(x=>x.slug===slug);
-   if(!item) throw new Error("Destination not found");
-   document.title=item.name+" | CEYLON ÉLITE";
-   document.getElementById("name").textContent=item.name;
-   document.getElementById("region").textContent=item.region+" · "+item.category;
-   document.getElementById("intro").textContent=item.intro;
-   document.getElementById("activities").textContent=item.activities;
-   document.getElementById("attractions").innerHTML=(item.attractions||[]).map(x=>"<li>"+String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</li>").join("");
-   const coords=(item.coords||"").split(",");
-   if(coords.length===2) document.getElementById("map").src="https://www.openstreetmap.org/export/embed.html?bbox="+(Number(coords[1])-.04)+","+(Number(coords[0])-.03)+","+(Number(coords[1])+.04)+","+(Number(coords[0])+.03)+"&layer=mapnik&marker="+coords[0]+","+coords[1];
- } catch(e) {
-   document.getElementById("name").textContent="Destination guide unavailable";
-   document.getElementById("intro").textContent="Please return to the homepage and try again.";
- }
- document.getElementById("year").textContent=new Date().getFullYear();
-})();
-</script>
+
+<footer class="footer">
+  <a class="brand brand-footer" href="index.html">
+    <span class="brand-mark">CE</span>
+    <span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span>
+  </a>
+  <p>Showcasing the beauty of Sri Lanka to the world.</p>
+  <div class="footer-links">
+    <a href="#destinations">Destinations</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#stays">Luxury stays</a>
+  </div>
+  <small>© <span id="year"></span> CEYLON ÉLITE · Discover the Extraordinary – Explore Sri Lanka.</small>
+</footer>
+
+<script src="scripts/app.js" defer></script>
 </body>
 </html>
