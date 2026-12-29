@@ -17,6 +17,7 @@ function safeText(value) {
 }
 
 async function getDestinationPhoto(destination) {
+  if (String(destination.name || "").toLowerCase().includes("hiriketiya")) return "https://images.pexels.com/photos/34218746/pexels-photo-34218746/free-photo-of-aerial-view-of-hiriketiya-beach-sri-lanka.jpeg?auto=compress&dpr=1&h=750&w=1260";
   const query = encodeURIComponent(destination.name + " Sri Lanka");
   const api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=" +
     query +
