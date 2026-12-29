@@ -92,6 +92,7 @@ async function findPhoto(query) {
   }
 }
 
+
 function createCard(item, index) {
   const slug = getSlug(item);
   const name = getName(item);
@@ -105,6 +106,10 @@ function createCard(item, index) {
   const photo = document.createElement("div");
   photo.className = "destination-photo";
 
+  photo.style.position = "relative";
+  photo.style.overflow = "hidden";
+  photo.style.minHeight = "260px";
+
   const img = document.createElement("img");
   img.src = specialPhotos[slug] || FALLBACK_IMAGE;
   img.alt = `${name}, Sri Lanka`;
@@ -112,6 +117,7 @@ function createCard(item, index) {
   img.decoding = "async";
   img.style.width = "100%";
   img.style.height = "100%";
+  img.style.minHeight = "260px";
   img.style.objectFit = "cover";
   img.style.display = "block";
 
@@ -122,6 +128,34 @@ function createCard(item, index) {
 
   photo.appendChild(img);
 
+  // Dark gradient for readable title
+  const overlay = document.createElement("div");
+  overlay.style.position = "absolute";
+  overlay.style.inset = "0";
+  overlay.style.background =
+    "linear-gradient(to top, rgba(4,25,20,0.92), transparent 75%)";
+  overlay.style.pointerEvents = "none";
+
+  photo.appendChild(overlay);
+
+  // Destination name on the photograph
+  const title = document.createElement("h3");
+  title.textContent = name;
+  title.style.position = "absolute";
+  title.style.left = "20px";
+  title.style.right = "15px";
+  title.style.bottom = "18px";
+  title.style.margin = "0";
+  title.style.color = "#ffffff";
+  title.style.fontFamily = "'Cormorant Garamond', serif";
+  title.style.fontSize = "32px";
+  title.style.fontWeight = "600";
+  title.style.lineHeight = "1.15";
+  title.style.textShadow = "0 2px 8px rgba(0,0,0,0.8)";
+  title.style.zIndex = "2";
+
+  photo.appendChild(title);
+
   const content = document.createElement("div");
   content.className = "destination-content";
 
@@ -129,13 +163,10 @@ function createCard(item, index) {
   category.className = "destination-category";
   category.textContent = item.category || "SRI LANKA";
 
-  const title = document.createElement("h3");
-  title.textContent = name;
-
   const text = document.createElement("p");
   text.textContent = description;
 
-  content.append(category, title, text);
+  content.append(category, text);
   card.append(photo, content);
 
   if (!specialPhotos[slug]) {
@@ -148,6 +179,7 @@ function createCard(item, index) {
 
   return card;
 }
+
 
 function renderDestinations(items) {
   const grid = document.getElementById("destination-grid");
