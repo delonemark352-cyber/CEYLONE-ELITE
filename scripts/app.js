@@ -1,118 +1,113 @@
-
 const DATA_URL = new URL("../data/destinations.json", document.currentScript.src);
 
 const grid = document.getElementById("destination-grid");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
-const year = document.getElementById("year");
 
 let destinations = [];
 
-async function getPhoto(name, attractions = []) {
-  const query = `${name} Sri Lanka ${attractions[0] || ""}`;
-  const api = "https://commons.wikimedia.org/w/api.php";
+function safeText(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function getDestinationPhoto(destination) {
+  const query = encodeURIComponent(destination.name + " Sri Lanka");
+  const api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=" +
+    query +
+    "&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
 
   try {
-    const params = new URLSearchParams({
-      action: "query",
-      generator: "search",
-      gsrsearch: `filetype:bitmap ${query}`,
-      gsrnamespace: "6",
-      gsrlimit: "10",
-      prop: "imageinfo",
-      iiprop: "url",
-      iiurlwidth: "700",
-      format: "json",
-      origin: "*"
-    });
-
-    const response = await fetch(`${api}?${params}`);
+    const response = await fetch(api);
+    if (!response.ok) return null;
     const data = await response.json();
-    const pages = Object.values(data.query?.pages || []);
-
-    return pages[0]?.imageinfo?.[0]?.thumburl || "";
+    const pages = Object.values(data.query?.pages || {});
+    return pages[0]?.imageinfo?.[0]?.thumburl || null;
   } catch (error) {
-    console.warn("Image unavailable:", name, error);
-    return "";
+    return null;
   }
 }
 
-function render(items) {
-  if (!grid) return;
-
-  if (!items.length) {
-    grid.innerHTML = "<p>No destinations found.</p>";
-    return;
-  }
-
-  grid.innerHTML = items.map((d) => `
-    <a class="destination-card"
-       href="destinations/${d.slug}/index.html">
-      <img
-        src="${d.photo || ""}"
-        alt="${d.name}, Sri Lanka"
-        loading="lazy"
-        onerror="this.style.display='none'">
+function createCard(destination) {
+  return `
+    <a class="destination-card" href="destinations/${encodeURIComponent(destination.slug)}/index.html">
+      <img class="destination-photo" alt="${safeText(destination.name)} Sri Lanka" loading="lazy">
       <div class="card-copy">
-        <small>${d.category}</small>
-        <h3>${d.name}</h3>
-        <p>${d.region}</p>
+        <small>${safeText(destination.category)}</small>
+        <h3>${safeText(destination.name)}</h3>
+        <p>${safeText(destination.region)}</p>
       </div>
     </a>
-  `).join("");
+  `;
 }
 
-function filter() {
+function renderDestinations() {
   const term = (search?.value || "").toLowerCase();
-  const selected = category?.value || "";
+  const selectedCategory = category?.value || "";
 
-  const result = destinations.filter((d) => {
-    const text = `${d.name} ${d.region} ${d.category} ${d.intro}`.toLowerCase();
-    return text.includes(term) &&
-      (!selected || d.category === selected);
+  const filtered = destinations.filter(destination => {
+    const matchesText =
+      destination.name.toLowerCase().includes(term) ||
+      destination.region.toLowerCase().includes(term) ||
+      destination.category.toLowerCase().includes(term);
+
+    const matchesCategory =
+      !selectedCategory || destination.category === selectedCategory;
+
+    return matchesText && matchesCategory;
   });
 
-  render(result);
+  grid.innerHTML = filtered.length
+    ? filtered.map(createCard).join("")
+    : "<p>No destinations found.</p>";
+
+  loadPhotos(filtered);
 }
 
-async function start() {
+async function loadPhotos(items) {
+  const cards = Array.from(grid.querySelectorAll(".destination-card"));
+
+  await Promise.all(cards.map(async (card, index) => {
+    const photo = await getDestinationPhoto(items[index]);
+    const img = card.querySelector(".destination-photo");
+
+    if (photo && img) {
+      img.src = photo;
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+    }
+  }));
+}
+
+async function loadDestinations() {
   try {
     const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error("Destination data unavailable");
+    if (!response.ok) throw new Error("Data loading failed");
 
     destinations = await response.json();
-
-    if (!Array.isArray(destinations)) {
-      throw new Error("Invalid destination data");
-    }
-
-    render(destinations);
-
-    for (const d of destinations) {
-      d.photo = await getPhoto(d.name, d.attractions || []);
-      const img = grid?.querySelector(
-        `a[href="destinations/${d.slug}/index.html"] img`
-      );
-      if (img && d.photo) img.src = d.photo;
-    }
+    renderDestinations();
   } catch (error) {
-    console.error(error);
-    grid.innerHTML = "<p>Unable to load destinations. Please refresh.</p>";
+    grid.innerHTML = "<p>Destinations could not load. Please refresh.</p>";
   }
 }
 
-search?.addEventListener("input", filter);
-category?.addEventListener("change", filter);
+search?.addEventListener("input", renderDestinations);
+category?.addEventListener("change", renderDestinations);
 
-if (year) year.textContent = new Date().getFullYear();
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".main-nav");
 
-const menu = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-
-menu?.addEventListener("click", () => {
-  const open = nav?.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(!!open));
+menuButton?.addEventListener("click", () => {
+  navigation?.classList.toggle("open");
 });
 
-start();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
+loadDestinations();
