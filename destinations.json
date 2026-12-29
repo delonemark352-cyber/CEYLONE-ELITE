@@ -1,0 +1,402 @@
+[
+  {
+    "slug": "sigiriya",
+    "name": "Sigiriya",
+    "region": "Central Province / Matale District",
+    "category": "Ancient heritage",
+    "intro": "Sigiriya is home to the celebrated rock fortress rising above the surrounding dry-zone landscape. The archaeological complex includes landscaped water gardens, boulder gardens and the remains of a royal citadel. Explore respectfully and allow time for the wider Cultural Triangle.",
+    "attractions": [
+      "Sigiriya Rock Fortress",
+      "Pidurangala Rock",
+      "Sigiriya Museum",
+      "Water Gardens",
+      "Frescoes and Mirror Wall"
+    ],
+    "activities": "Climb the rock fortress; explore the gardens and museum; visit nearby village communities and other Cultural Triangle heritage sites.",
+    "related": [
+      "Dambulla",
+      "Polonnaruwa"
+    ],
+    "coords": "7.9570,80.7603"
+  },
+  {
+    "slug": "ella",
+    "name": "Ella",
+    "region": "Uva Province / Badulla District",
+    "category": "Hill country",
+    "intro": "Ella is a small hill-country town surrounded by tea-growing slopes, forested ridges and waterfalls. It is a popular base for walks and scenic rail journeys through Sri Lanka’s central highlands.",
+    "attractions": [
+      "Nine Arch Bridge",
+      "Little Adam’s Peak",
+      "Ella Rock",
+      "Ravana Falls",
+      "Demodara Railway Loop"
+    ],
+    "activities": "Hiking, viewpoint walks, tea-estate visits and scenic train travel. Check trail conditions and train schedules locally.",
+    "related": [
+      "Haputale",
+      "Nuwara Eliya"
+    ],
+    "coords": "6.8667,81.0466"
+  },
+  {
+    "slug": "mirissa",
+    "name": "Mirissa",
+    "region": "Southern Province / Matara District",
+    "category": "Coastal escape",
+    "intro": "Mirissa is a south-coast beach town known for its crescent-shaped bay, surf breaks and seasonal marine excursions. Sea conditions vary; choose responsible operators and follow wildlife guidance.",
+    "attractions": [
+      "Mirissa Beach",
+      "Parrot Rock",
+      "Coconut Tree Hill",
+      "Weligama Bay (nearby)",
+      "Secret Beach area"
+    ],
+    "activities": "Beach time, surfing, seasonal whale-watching trips and coastal dining. Wildlife sightings are never guaranteed.",
+    "related": [
+      "Galle",
+      "Unawatuna"
+    ],
+    "coords": "5.9483,80.4716"
+  },
+  {
+    "slug": "galle",
+    "name": "Galle",
+    "region": "Southern Province / Galle District",
+    "category": "Heritage & coast",
+    "intro": "Galle Fort is a historic fortified town on Sri Lanka’s southwest coast, with layered Portuguese, Dutch and British colonial-era influences. Its streets combine heritage architecture, museums, boutiques and ocean views.",
+    "attractions": [
+      "Galle Fort",
+      "Galle Lighthouse",
+      "Dutch Reformed Church",
+      "National Maritime Museum",
+      "Ramparts"
+    ],
+    "activities": "Walk the fort, visit museums and galleries, explore local crafts and enjoy coastal dining.",
+    "related": [
+      "Unawatuna",
+      "Bentota"
+    ],
+    "coords": "6.0329,80.2168"
+  },
+  {
+    "slug": "nuwara-eliya",
+    "name": "Nuwara Eliya",
+    "region": "Central Province / Nuwara Eliya District",
+    "category": "Tea country",
+    "intro": "Nuwara Eliya is a cool-climate highland town surrounded by tea estates and mountain scenery. Its colonial-era architecture and gardens reflect its history as a hill station.",
+    "attractions": [
+      "Gregory Lake",
+      "Victoria Park",
+      "Pedro Tea Estate",
+      "Hakgala Botanical Garden",
+      "Lover’s Leap area"
+    ],
+    "activities": "Tea-estate visits, garden walks, boating where permitted and highland excursions. Weather can change quickly; pack warm layers.",
+    "related": [
+      "Haputale",
+      "Ella"
+    ],
+    "coords": "6.9497,80.7891"
+  },
+  {
+    "slug": "kandy",
+    "name": "Kandy",
+    "region": "Central Province / Kandy District",
+    "category": "Culture & heritage",
+    "intro": "Kandy is a historic hill capital set around a lake and surrounded by green hills. The Temple of the Sacred Tooth Relic is a major Buddhist pilgrimage site and part of the Sacred City of Kandy UNESCO World Heritage property.",
+    "attractions": [
+      "Temple of the Sacred Tooth Relic",
+      "Kandy Lake",
+      "Royal Botanical Gardens, Peradeniya",
+      "Bahirawakanda Buddha Statue",
+      "Udawattakele Forest Reserve"
+    ],
+    "activities": "Heritage visits, botanical garden walks, cultural performances and excursions into surrounding tea country. Observe temple dress and photography rules.",
+    "related": [
+      "Nuwara Eliya",
+      "Sigiriya"
+    ],
+    "coords": "7.2906,80.6337"
+  },
+  {
+    "slug": "yala",
+    "name": "Yala",
+    "region": "Southern & Uva Provinces / Hambantota and Monaragala areas",
+    "category": "Wildlife",
+    "intro": "Yala National Park protects a mix of dry forests, scrub, lagoons and coastline. It is known for wildlife viewing, but sightings depend on season, conditions and animal movement.",
+    "attractions": [
+      "Yala National Park",
+      "Sithulpawwa",
+      "Patangala coastline (within park area)",
+      "Kirinda (nearby)",
+      "Tissamaharama (gateway)"
+    ],
+    "activities": "Guided wildlife safaris, birdwatching and nature interpretation. Use authorised entry points and responsible safari operators; wildlife sightings are not guaranteed.",
+    "related": [
+      "Udawalawe",
+      "Mirissa"
+    ],
+    "coords": "6.3725,81.5230"
+  },
+  {
+    "slug": "bentota",
+    "name": "Bentota",
+    "region": "Western & Southern coastal belt / Galle District",
+    "category": "Coastal luxury",
+    "intro": "Bentota is a coastal resort area associated with long sandy beaches, lagoon landscapes and water-based recreation. Conditions on the sea and river vary by season and weather.",
+    "attractions": [
+      "Bentota Beach",
+      "Bentota River",
+      "Brief Garden (nearby)",
+      "Lunuganga (nearby)",
+      "Kosgoda turtle conservation area (nearby)"
+    ],
+    "activities": "Beach relaxation, river excursions and water sports with qualified operators. Confirm current conditions and ethical wildlife practices.",
+    "related": [
+      "Galle",
+      "Unawatuna"
+    ],
+    "coords": "6.4210,79.9989"
+  },
+  {
+    "slug": "arugam-bay",
+    "name": "Arugam Bay",
+    "region": "Eastern Province / Ampara District",
+    "category": "Surf & coast",
+    "intro": "Arugam Bay is a well-known surf destination on Sri Lanka’s southeast coast. The surrounding area includes fishing communities, lagoons and dry-zone wildlife habitats.",
+    "attractions": [
+      "Arugam Bay Main Point",
+      "Whiskey Point",
+      "Peanut Farm",
+      "Muhudu Maha Viharaya",
+      "Kumana National Park (regional excursion)"
+    ],
+    "activities": "Surfing during suitable seasonal conditions, lagoon trips and regional nature excursions. Respect local surf etiquette and protected areas.",
+    "related": [
+      "Trincomalee",
+      "Kalpitiya"
+    ],
+    "coords": "6.8400,81.8360"
+  },
+  {
+    "slug": "trincomalee",
+    "name": "Trincomalee",
+    "region": "Eastern Province / Trincomalee District",
+    "category": "East coast",
+    "intro": "Trincomalee is a historic port city on the northeast coast, set around one of the region’s notable natural harbours. Nearby beaches and marine areas are popular seasonal coastal escapes.",
+    "attractions": [
+      "Koneswaram Temple",
+      "Fort Frederick",
+      "Nilaveli Beach",
+      "Pigeon Island National Park",
+      "Marble Beach"
+    ],
+    "activities": "Heritage visits, beach time, snorkelling and diving when sea conditions and park rules allow. Use licensed operators for marine activities.",
+    "related": [
+      "Arugam Bay",
+      "Jaffna"
+    ],
+    "coords": "8.5874,81.2152"
+  },
+  {
+    "slug": "hiriketiya",
+    "name": "Hiriketiya",
+    "region": "Southern Province / Matara District",
+    "category": "Boutique beach",
+    "intro": "Hiriketiya is a small horseshoe-shaped bay near Dikwella on the south coast. Its compact beach and surf break have made it popular with visitors; conditions vary with swell and season.",
+    "attractions": [
+      "Hiriketiya Bay",
+      "Dikwella Beach",
+      "Wewurukannala Vihara",
+      "Blue Beach Island (nearby)",
+      "Hummanaya Blowhole (regional)"
+    ],
+    "activities": "Surfing, swimming only where safe, yoga and relaxed coastal dining. Follow lifeguard and surf-condition advice.",
+    "related": [
+      "Mirissa",
+      "Galle"
+    ],
+    "coords": "5.9660,80.7060"
+  },
+  {
+    "slug": "haputale",
+    "name": "Haputale",
+    "region": "Uva Province / Badulla District",
+    "category": "Highland retreat",
+    "intro": "Haputale is a ridge-top town in Sri Lanka’s tea country, with expansive views across plantations and valleys. The surrounding landscape is suited to walks and scenic drives.",
+    "attractions": [
+      "Lipton’s Seat",
+      "Dambatenne Tea Factory",
+      "Adisham Hall",
+      "Bambarakanda Falls (regional)",
+      "Diyaluma Falls (regional)"
+    ],
+    "activities": "Tea-estate visits, viewpoint walks and waterfall excursions with attention to weather, access and trail safety.",
+    "related": [
+      "Ella",
+      "Nuwara Eliya"
+    ],
+    "coords": "6.7650,80.9510"
+  },
+  {
+    "slug": "anuradhapura",
+    "name": "Anuradhapura",
+    "region": "North Central Province / Anuradhapura District",
+    "category": "Ancient city",
+    "intro": "Anuradhapura was a major ancient capital of Sri Lanka and is renowned for monumental stupas, monastic complexes, reservoirs and sacred sites. The Sacred City is a UNESCO World Heritage property.",
+    "attractions": [
+      "Ruwanwelisaya",
+      "Jaya Sri Maha Bodhi",
+      "Jetavanaramaya",
+      "Abhayagiri Monastery",
+      "Isurumuniya"
+    ],
+    "activities": "Explore the archaeological zone by bicycle or vehicle, visit sacred sites respectfully and allow ample time for the extensive heritage area.",
+    "related": [
+      "Polonnaruwa",
+      "Sigiriya"
+    ],
+    "coords": "8.3114,80.4037"
+  },
+  {
+    "slug": "polonnaruwa",
+    "name": "Polonnaruwa",
+    "region": "North Central Province / Polonnaruwa District",
+    "category": "Ancient city",
+    "intro": "Polonnaruwa preserves the remains of a medieval Sri Lankan capital, including palaces, monasteries, statues and irrigation works. The Ancient City of Polonnaruwa is a UNESCO World Heritage property.",
+    "attractions": [
+      "Royal Palace Group",
+      "Gal Vihara",
+      "Vatadage",
+      "Rankot Vihara",
+      "Parakrama Samudra"
+    ],
+    "activities": "Explore the archaeological park by bicycle or vehicle, visit museums and learn about the historic irrigation landscape.",
+    "related": [
+      "Anuradhapura",
+      "Sigiriya"
+    ],
+    "coords": "7.9403,81.0188"
+  },
+  {
+    "slug": "dambulla",
+    "name": "Dambulla",
+    "region": "Central Province / Matale District",
+    "category": "Sacred heritage",
+    "intro": "Dambulla is known for its cave temple complex, a UNESCO World Heritage property with rock-cut shrines and extensive Buddhist mural and sculpture traditions. It is also a gateway to the Cultural Triangle.",
+    "attractions": [
+      "Dambulla Cave Temple",
+      "Rangiri Dambulla International Stadium",
+      "Ibbankatuwa Megalithic Tombs",
+      "Minneriya National Park (regional)",
+      "Sigiriya (regional)"
+    ],
+    "activities": "Visit the cave temples with appropriate attire, explore nearby heritage sites and combine with a Cultural Triangle itinerary.",
+    "related": [
+      "Sigiriya",
+      "Polonnaruwa"
+    ],
+    "coords": "7.8567,80.6492"
+  },
+  {
+    "slug": "udawalawe",
+    "name": "Udawalawe",
+    "region": "Sabaragamuwa & Uva Provinces / Ratnapura and Monaragala areas",
+    "category": "Wildlife",
+    "intro": "Udawalawe National Park protects dry-zone habitats around the Udawalawe Reservoir and is particularly associated with Asian elephants. Wildlife viewing is never guaranteed and should be conducted responsibly.",
+    "attractions": [
+      "Udawalawe National Park",
+      "Udawalawe Reservoir",
+      "Elephant Transit Home",
+      "Sankapala Raja Maha Viharaya (regional)",
+      "Walawe River landscapes"
+    ],
+    "activities": "Guided safaris, birdwatching and conservation learning. Follow park rules and do not feed or approach wild animals.",
+    "related": [
+      "Yala",
+      "Haputale"
+    ],
+    "coords": "6.4370,80.8880"
+  },
+  {
+    "slug": "unawatuna",
+    "name": "Unawatuna",
+    "region": "Southern Province / Galle District",
+    "category": "Beach & marine",
+    "intro": "Unawatuna is a popular bay near Galle, with a curved beach, coastal restaurants and access to nearby heritage and marine sites. Sea conditions vary throughout the year.",
+    "attractions": [
+      "Unawatuna Beach",
+      "Jungle Beach",
+      "Japanese Peace Pagoda",
+      "Rumassala Sanctuary",
+      "Galle Fort (nearby)"
+    ],
+    "activities": "Swimming where safe, snorkelling and diving with reputable operators, coastal walks and heritage excursions.",
+    "related": [
+      "Galle",
+      "Mirissa"
+    ],
+    "coords": "6.0100,80.2490"
+  },
+  {
+    "slug": "horton-plains",
+    "name": "Horton Plains",
+    "region": "Central Province / Nuwara Eliya District",
+    "category": "Highland wilderness",
+    "intro": "Horton Plains National Park is a high-altitude protected plateau in Sri Lanka’s central highlands, known for montane grassland, cloud forest and the World’s End escarpment. Conditions can change rapidly.",
+    "attractions": [
+      "World’s End",
+      "Baker’s Falls",
+      "Chimney Pool",
+      "Horton Plains plateau trail",
+      "Montane cloud forest"
+    ],
+    "activities": "Hiking on designated trails, birdwatching and nature observation. Enter through authorised park access and follow conservation rules.",
+    "related": [
+      "Nuwara Eliya",
+      "Haputale"
+    ],
+    "coords": "6.8096,80.7970"
+  },
+  {
+    "slug": "jaffna",
+    "name": "Jaffna",
+    "region": "Northern Province / Jaffna District",
+    "category": "Northern culture",
+    "intro": "Jaffna is the cultural and administrative centre of Sri Lanka’s northern peninsula, known for Tamil heritage, Hindu temples, distinctive cuisine, islands and coastal landscapes.",
+    "attractions": [
+      "Nallur Kandaswamy Kovil",
+      "Jaffna Fort",
+      "Jaffna Public Library",
+      "Casuarina Beach",
+      "Delft Island (day excursion)"
+    ],
+    "activities": "Temple and heritage visits, island excursions, local food experiences and coastal exploration. Check ferry schedules and local access conditions before travel.",
+    "related": [
+      "Anuradhapura",
+      "Trincomalee"
+    ],
+    "coords": "9.6615,80.0255"
+  },
+  {
+    "slug": "kalpitiya",
+    "name": "Kalpitiya",
+    "region": "North Western Province / Puttalam District",
+    "category": "Lagoon & marine",
+    "intro": "Kalpitiya is a coastal peninsula between the Indian Ocean and Puttalam Lagoon. Its beaches, sandbars and lagoon habitats support marine and water-based activities, subject to seasonal conditions.",
+    "attractions": [
+      "Kalpitiya Lagoon",
+      "Dutch Fort",
+      "Kudawa Beach",
+      "Bar Reef Marine Sanctuary",
+      "St Anne’s Church, Talawila (regional)"
+    ],
+    "activities": "Kitesurfing in suitable seasonal winds, lagoon boat trips, snorkelling and diving where conditions permit. Use responsible wildlife operators.",
+    "related": [
+      "Trincomalee",
+      "Jaffna"
+    ],
+    "coords": "8.2330,79.7660"
+  }
+]
