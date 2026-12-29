@@ -89,7 +89,7 @@ async function getDestinationPhoto(destination) {
 function createCard(destination) {
   return `
     <a class="destination-card"
-       href="destination.html?slug=${encodeURIComponent(destination.slug)}">
+       href="destination.html?slug=${encodeURIComponent(destination.slug)}"
       <img
         class="destination-photo"
         alt="${safeText(destination.name)} Sri Lanka"
