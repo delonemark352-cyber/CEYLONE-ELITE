@@ -1,472 +1,276 @@
 
-const HOTEL_DATA_URL = "./data/hotels.json";
+const DATA_URL = "./data/hotels.json";
 
-const HOTEL_FALLBACK =
-  "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85";
-
-const hotelGrid = document.getElementById("hotel-grid");
-const hotelStatus = document.getElementById("hotel-status");
+const grid = document.getElementById("hotel-grid");
+const status = document.getElementById("hotel-status");
 const searchInput = document.getElementById("hotel-search");
 const categorySelect = document.getElementById("hotel-category");
 const locationSelect = document.getElementById("hotel-location");
 
-let allHotels = [];
-let renderVersion = 0;
+let hotels = [];
 
-function safeText(value) {
-  return String(value ?? "");
+const styles = document.createElement("style");
+styles.textContent = `
+.hotel-card-photo {
+  position:relative;
+  height:260px;
+  overflow:hidden;
+  background:#18251f;
+}
+.hotel-card-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  cursor:zoom-in;
+}
+.hotel-card-photo:after {
+  content:"";
+  position:absolute;
+  inset:35% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  pointer-events:none;
+}
+.hotel-card-photo h3 {
+  position:absolute;
+  z-index:2;
+  bottom:15px;
+  left:16px;
+  right:12px;
+  color:#fff;
+  font-size:21px;
+  margin:0;
+  text-shadow:0 2px 8px #000;
+}
+.hotel-gallery {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:12px 0;
+}
+.hotel-gallery img {
+  width:105px;
+  height:78px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:zoom-in;
+  flex-shrink:0;
+}
+.hotel-no-photo {
+  height:260px;
+  display:grid;
+  place-items:center;
+  color:#e5c77d;
+  background:#18251f;
+  text-align:center;
+}
+.hotel-viewer {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,.96);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.hotel-viewer img {
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+}
+.hotel-viewer button {
+  position:absolute;
+  top:20px;
+  right:24px;
+  background:#d6b56e;
+  border:0;
+  padding:10px 16px;
+  font-size:20px;
+  cursor:pointer;
+}
+.hotel-photo-note {
+  color:#d6b56e;
+  font-size:13px;
+  padding:8px 0;
+}
+`;
+document.head.appendChild(styles);
+
+const viewer = document.createElement("div");
+viewer.className = "hotel-viewer";
+viewer.innerHTML = `
+  <button type="button" aria-label="Close">✕</button>
+  <img alt="Hotel photograph">
+`;
+document.body.appendChild(viewer);
+
+const viewerImage = viewer.querySelector("img");
+
+function openViewer(src) {
+  viewerImage.src = src;
+  viewer.style.display = "flex";
 }
 
-function addHotelStyles() {
-  if (document.getElementById("hotel-gallery-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "hotel-gallery-styles";
-
-  style.textContent = `
-    .hotel-card-photo {
-      position: relative;
-      height: 270px;
-      overflow: hidden;
-      background: #18251e;
-    }
-
-    .hotel-card-photo > img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .5s ease;
-    }
-
-    .hotel-card:hover .hotel-card-photo > img {
-      transform: scale(1.04);
-    }
-
-    .hotel-card-name {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      margin: 0;
-      padding: 45px 18px 18px;
-      color: #f4dfaa;
-      font-size: 23px;
-      background: linear-gradient(transparent, rgba(0,0,0,.88));
-      text-shadow: 0 2px 5px #000;
-    }
-
-    .hotel-card-body {
-      padding: 20px;
-    }
-
-    .hotel-card-category {
-      color: #a48648;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .hotel-card-location {
-      color: #777;
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-
-    .hotel-card-description {
-      line-height: 1.7;
-    }
-
-    .hotel-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin: 18px 0;
-    }
-
-    .hotel-gallery img {
-      width: 100%;
-      height: 95px;
-      object-fit: cover;
-      border-radius: 5px;
-      cursor: pointer;
-      background: #eee;
-    }
-
-    .hotel-gallery img:hover {
-      opacity: .8;
-    }
-
-    .hotel-view-link {
-      display: inline-block;
-      margin-top: 12px;
-      text-decoration: none;
-    }
-
-    .hotel-image-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0,0,0,.94);
-    }
-
-    .hotel-image-viewer.active {
-      display: flex;
-    }
-
-    .hotel-image-viewer img {
-      max-width: 95%;
-      max-height: 85vh;
-      object-fit: contain;
-    }
-
-    .hotel-image-close {
-      position: absolute;
-      top: 15px;
-      right: 22px;
-      border: 0;
-      background: transparent;
-      color: white;
-      font-size: 38px;
-      cursor: pointer;
-    }
-
-    .hotel-image-caption {
-      position: absolute;
-      bottom: 15px;
-      color: white;
-      text-align: center;
-      font-size: 14px;
-    }
-  `;
-
-  document.head.appendChild(style);
+function closeViewer() {
+  viewer.style.display = "none";
+  viewerImage.src = "";
 }
 
-function createImageViewer() {
-  if (document.getElementById("hotel-image-viewer")) return;
+viewer.querySelector("button").addEventListener("click", closeViewer);
+viewer.addEventListener("click", e => {
+  if (e.target === viewer) closeViewer();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeViewer();
+});
 
-  const viewer = document.createElement("div");
-  viewer.id = "hotel-image-viewer";
-  viewer.className = "hotel-image-viewer";
+function makeImage(src, alt, className = "") {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  img.loading = "lazy";
+  img.className = className;
 
-  viewer.innerHTML = `
-    <button class="hotel-image-close" aria-label="Close image">&times;</button>
-    <img alt="Hotel gallery preview">
-    <p class="hotel-image-caption"></p>
-  `;
+  img.addEventListener("click", () => openViewer(src));
 
-  document.body.appendChild(viewer);
-
-  viewer.querySelector(".hotel-image-close")
-    .addEventListener("click", closeImageViewer);
-
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) closeImageViewer();
+  img.addEventListener("error", () => {
+    img.style.display = "none";
   });
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeImageViewer();
-  });
+  return img;
 }
 
-function openImageViewer(src, caption) {
-  const viewer = document.getElementById("hotel-image-viewer");
-  viewer.querySelector("img").src = src;
-  viewer.querySelector(".hotel-image-caption").textContent = caption;
-  viewer.classList.add("active");
-}
-
-function closeImageViewer() {
-  document.getElementById("hotel-image-viewer")
-    ?.classList.remove("active");
-}
-
-async function searchCommons(query) {
-  const url = new URL("https://commons.wikimedia.org/w/api.php");
-
-  url.search = new URLSearchParams({
-    action: "query",
-    generator: "search",
-    gsrsearch: query,
-    gsrnamespace: "6",
-    gsrlimit: "10",
-    prop: "imageinfo",
-    iiprop: "url",
-    iiurlwidth: "1000",
-    format: "json",
-    origin: "*"
-  });
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("Image search unavailable");
-  }
-
-  const data = await response.json();
-
-  return Object.values(data.query?.pages || {})
-    .sort((a, b) => (a.index || 0) - (b.index || 0))
-    .map(page => page.imageinfo?.[0]?.thumburl ||
-                 page.imageinfo?.[0]?.url)
-    .filter(Boolean);
-}
-
-async function getHotelPhotos(hotel) {
-  const photos = [];
-  const used = new Set();
-
-  const queries = (hotel.galleryQueries || []).slice(0, 5);
-
-  for (const query of queries) {
-    if (photos.length >= 10) break;
-
-    try {
-      const results = await searchCommons(
-        `${hotel.name} ${hotel.location} Sri Lanka ${query}`
-      );
-
-      for (const imageUrl of results) {
-        if (!used.has(imageUrl)) {
-          used.add(imageUrl);
-          photos.push(imageUrl);
-        }
-
-        if (photos.length >= 10) break;
-      }
-    } catch (error) {
-      console.warn("Hotel photo search failed:", hotel.name, error);
-    }
-  }
-
-  if (!photos.length) {
-    photos.push(HOTEL_FALLBACK);
-  }
-
-  return photos.slice(0, 10);
-}
-
-function makeImage(src, alt) {
-  const image = document.createElement("img");
-  image.src = src;
-  image.alt = alt;
-  image.loading = "lazy";
-
-  image.addEventListener("error", () => {
-    if (image.src !== HOTEL_FALLBACK) {
-      image.src = HOTEL_FALLBACK;
-    }
-  });
-
-  return image;
-}
-
-async function createHotelCard(hotel) {
+function createCard(hotel) {
   const card = document.createElement("article");
   card.className = "hotel-card";
 
-  const photos = await getHotelPhotos(hotel);
+  const images = Array.isArray(hotel.images)
+    ? [...new Set(hotel.images.filter(Boolean))]
+    : [];
 
-  const photo = document.createElement("div");
-  photo.className = "hotel-card-photo";
+  const cover = document.createElement("div");
+  cover.className = "hotel-card-photo";
 
-  const cover = makeImage(
-    photos[0],
-    `${hotel.name} luxury hotel cover`
-  );
+  if (images.length) {
+    cover.appendChild(makeImage(images[0], hotel.name));
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "hotel-no-photo";
+    placeholder.textContent = "Official hotel photos coming soon";
+    cover.appendChild(placeholder);
+  }
 
-  const title = document.createElement("h3");
-  title.className = "hotel-card-name";
-  title.textContent = safeText(hotel.name);
+  const heading = document.createElement("h3");
+  heading.textContent = hotel.name;
+  cover.appendChild(heading);
 
-  photo.append(cover, title);
-
-  photo.addEventListener("click", () => {
-    openImageViewer(photos[0], hotel.name);
-  });
+  card.appendChild(cover);
 
   const body = document.createElement("div");
   body.className = "hotel-card-body";
 
-  const category = document.createElement("span");
-  category.className = "hotel-card-category";
-  category.textContent = safeText(hotel.category);
-
   const location = document.createElement("p");
-  location.className = "hotel-card-location";
-  location.textContent = "LOCATION · " + safeText(hotel.location);
+  location.textContent = hotel.location || "";
+
+  const category = document.createElement("p");
+  category.textContent = hotel.category || "";
 
   const description = document.createElement("p");
-  description.className = "hotel-card-description";
-  description.textContent = safeText(hotel.description);
+  description.textContent = hotel.description || "";
 
-  const facilities = document.createElement("div");
-  facilities.className = "hotel-facilities";
+  body.append(category, location, description);
 
-  (hotel.facilities || []).forEach(item => {
-    const tag = document.createElement("span");
-    tag.textContent = safeText(item);
-    facilities.appendChild(tag);
-  });
-
-  const gallery = document.createElement("div");
-  gallery.className = "hotel-gallery";
-
-  photos.slice(1).forEach((src, index) => {
-    const image = makeImage(
-      src,
-      `${hotel.name} gallery image ${index + 2}`
-    );
-
-    image.addEventListener("click", () => {
-      openImageViewer(src, hotel.name);
-    });
-
-    gallery.appendChild(image);
-  });
-
-  const link = document.createElement("a");
-  link.className = "hotel-view-link";
-
-  const website = safeText(hotel.website);
-
-  if (/^https?:\/\//i.test(website)) {
-    link.href = website;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "VISIT OFFICIAL WEBSITE ↗";
-  } else {
-    link.textContent = "Official website unavailable";
+  if (Array.isArray(hotel.facilities)) {
+    const facilities = document.createElement("p");
+    facilities.textContent = hotel.facilities.join(" • ");
+    body.appendChild(facilities);
   }
 
-  body.append(
-    category,
-    location,
-    description,
-    facilities,
-    gallery,
-    link
-  );
+  if (images.length > 1) {
+    const gallery = document.createElement("div");
+    gallery.className = "hotel-gallery";
 
-  card.append(photo, body);
+    images.slice(1, 10).forEach(src => {
+      gallery.appendChild(makeImage(src, hotel.name));
+    });
 
+    body.appendChild(gallery);
+    const note = document.createElement("p");
+    note.className = "hotel-photo-note";
+    note.textContent = `${images.length} photos`;
+    body.appendChild(note);
+  }
+
+  if (hotel.website) {
+    const link = document.createElement("a");
+    link.href = hotel.website;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Visit Official Website";
+    body.appendChild(link);
+  }
+
+  card.appendChild(body);
   return card;
 }
 
 function populateFilters() {
-  const categories = [
-    ...new Set(allHotels.map(h => h.category).filter(Boolean))
-  ].sort();
+  const categories = [...new Set(hotels.map(h => h.category).filter(Boolean))];
+  const locations = [...new Set(hotels.map(h => h.location).filter(Boolean))];
 
-  const locations = [
-    ...new Set(allHotels.map(h => h.location).filter(Boolean))
-  ].sort();
-
-  categories.forEach(category => {
-    if ([...categorySelect.options].some(o => o.value === category)) return;
-
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.appendChild(option);
+  categories.forEach(value => {
+    if (![...categorySelect.options].some(o => o.value === value)) {
+      categorySelect.add(new Option(value, value));
+    }
   });
 
-  locations.forEach(location => {
-    if ([...locationSelect.options].some(o => o.value === location)) return;
-
-    const option = document.createElement("option");
-    option.value = location;
-    option.textContent = location;
-    locationSelect.appendChild(option);
+  locations.forEach(value => {
+    if (![...locationSelect.options].some(o => o.value === value)) {
+      locationSelect.add(new Option(value, value));
+    }
   });
 }
 
-async function renderHotels() {
-  const currentVersion = ++renderVersion;
+function renderHotels() {
+  const query = (searchInput?.value || "").toLowerCase().trim();
+  const category = categorySelect?.value || "";
+  const location = locationSelect?.value || "";
 
-  const search = searchInput.value.toLowerCase().trim();
-  const category = categorySelect.value;
-  const location = locationSelect.value;
+  const filtered = hotels.filter(h => {
+    const matchesSearch =
+      `${h.name} ${h.location} ${h.description}`.toLowerCase().includes(query);
 
-  const filtered = allHotels.filter(hotel => {
-    const searchable = [
-      hotel.name,
-      hotel.location,
-      hotel.category,
-      hotel.description,
-      ...(hotel.facilities || [])
-    ].join(" ").toLowerCase();
-
-    return (
-      searchable.includes(search) &&
-      (!category || hotel.category === category) &&
-      (!location || hotel.location === location)
-    );
+    return matchesSearch &&
+      (!category || h.category === category) &&
+      (!location || h.location === location);
   });
 
-  hotelGrid.replaceChildren();
+  grid.replaceChildren();
 
-  if (!filtered.length) {
-    hotelStatus.hidden = false;
-    hotelStatus.textContent =
-      "No matching hotels found. Please try another search.";
-    return;
-  }
+  filtered.forEach(hotel => {
+    grid.appendChild(createCard(hotel));
+  });
 
-  hotelStatus.hidden = false;
-  hotelStatus.textContent =
-    `Loading photos for ${filtered.length} hotel(s)...`;
-
-  const cards = await Promise.all(
-    filtered.map(hotel => createHotelCard(hotel))
-  );
-
-  if (currentVersion !== renderVersion) return;
-
-  hotelGrid.replaceChildren(...cards);
-
-  hotelStatus.hidden = false;
-  hotelStatus.textContent =
-    `${filtered.length} luxury hotel(s) found.`;
+  status.textContent = `${filtered.length} luxury hotels`;
 }
 
-async function initializeHotels() {
-  addHotelStyles();
-  createImageViewer();
+[searchInput, categorySelect, locationSelect].forEach(input => {
+  input?.addEventListener("input", renderHotels);
+  input?.addEventListener("change", renderHotels);
+});
 
-  try {
-    const response = await fetch(HOTEL_DATA_URL);
-
-    if (!response.ok) {
-      throw new Error("Could not load hotel data.");
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error("Invalid hotel data.");
-    }
-
-    allHotels = data;
-
+fetch(DATA_URL)
+  .then(response => {
+    if (!response.ok) throw new Error("Hotel data could not load");
+    return response.json();
+  })
+  .then(data => {
+    hotels = data;
     populateFilters();
-    await renderHotels();
-
-  } catch (error) {
-    hotelStatus.hidden = false;
-    hotelStatus.textContent =
-      "Hotel collection could not load. Please refresh the page.";
-
+    renderHotels();
+  })
+  .catch(error => {
     console.error(error);
-  }
-}
-
-searchInput.addEventListener("input", renderHotels);
-categorySelect.addEventListener("change", renderHotels);
-locationSelect.addEventListener("change", renderHotels);
-
-initializeHotels();
+    status.textContent = "Hotel collection could not load. Please refresh.";
+  });
