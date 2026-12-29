@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the finest luxury hotels, resorts and boutique villas in Sri Lanka with CEYLON ÉLITE.">
+  <meta name="theme-color" content="#092820">
+  <title>Luxury Hotels & Resorts | CEYLON ÉLITE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/site.css">
+
+  <style>
+    .hotel-intro {
+      background: #092820;
+      color: #f4f0e7;
+      padding: 85px 8vw;
+      text-align: center;
+    }
+
+    .hotel-intro h1 {
+      font: 500 clamp(48px, 7vw, 82px)/1.05 "Cormorant Garamond", serif;
+      margin: 18px 0;
+    }
+
+    .hotel-intro h1 em {
+      color: #d6b77a;
+      font-weight: 400;
+    }
+
+    .hotel-intro p {
+      max-width: 650px;
+      margin: auto;
+      color: #d6d9d0;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .hotel-section {
+      padding: 65px 7vw 100px;
+    }
+
+    .hotel-controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-controls input,
+    .hotel-controls select {
+      padding: 14px;
+      border: 1px solid #d9d1c2;
+      background: #fffdf8;
+      color: #263a32;
+      font: 12px "DM Sans", sans-serif;
+    }
+
+    .hotel-controls input {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .hotel-card {
+      background: #fffdf8;
+      border: 1px solid #e2dacb;
+      overflow: hidden;
+    }
+
+    .hotel-card-photo {
+      height: 270px;
+      position: relative;
+      overflow: hidden;
+      background: #19372e;
+    }
+
+    .hotel-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotel-card-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(4,22,17,.85), transparent 75%);
+      pointer-events: none;
+    }
+
+    .hotel-card-name {
+      position: absolute;
+      z-index: 2;
+      left: 20px;
+      right: 15px;
+      bottom: 18px;
+      color: white;
+      font: 500 30px/1.1 "Cormorant Garamond", serif;
+      margin: 0;
+    }
+
+    .hotel-card-body {
+      padding: 22px;
+    }
+
+    .hotel-card-category {
+      color: #a9874d;
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: .16em;
+      font-weight: 700;
+    }
+
+    .hotel-card-location {
+      font-size: 11px;
+      color: #737a70;
+      margin: 10px 0;
+    }
+
+    .hotel-card-description {
+      color: #56655e;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .hotel-facilities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0;
+    }
+
+    .hotel-facilities span {
+      background: #eee8dc;
+      color: #415047;
+      padding: 7px 9px;
+      font-size: 9px;
+    }
+
+    .hotel-view-link {
+      display: inline-block;
+      background: #0b2d24;
+      color: #d8bc80;
+      padding: 13px 17px;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .hotel-gallery {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      margin-top: 17px;
+      padding-bottom: 7px;
+    }
+
+    .hotel-gallery img {
+      width: 95px;
+      height: 75px;
+      flex: 0 0 95px;
+      object-fit: cover;
+    }
+
+    .hotel-status {
+      text-align: center;
+      padding: 35px;
+      color: #68736b;
+      line-height: 1.7;
+    }
+
+    @media(max-width: 900px) {
+      .hotel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hotel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hotel-intro {
+        padding: 65px 6vw;
+      }
+
+      .hotel-section {
+        padding: 45px 5vw 70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark">CÉ</span>
+      <span>
+        CEYLON <b>ÉLITE</b>
+        <small>LUXURY SRI LANKA</small>
+      </span>
+    </a>
+
+    <a href="./index.html" class="main-nav" style="text-decoration:none">
+      <span>Back to Home</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hotel-intro">
+      <span class="eyebrow">THE FINEST STAYS OF SRI LANKA</span>
+      <h1>Luxury Hotels <em>& Resorts</em></h1>
+      <p>
+        Discover exceptional hotels, private villas and exclusive
+        resorts across the extraordinary island of Sri Lanka.
+      </p>
+    </section>
+
+    <section class="hotel-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CURATED COLLECTION</span>
+          <h2>Exceptional <em>Stays</em></h2>
+        </div>
+        <p class="section-desc">
+          Explore our selected collection of luxury hospitality
+          experiences throughout Sri Lanka.
+        </p>
+      </div>
+
+      <div class="hotel-controls">
+        <input
+          type="search"
+          id="hotel-search"
+          placeholder="Search hotels or locations..."
+          aria-label="Search hotels"
+        >
+
+        <select id="hotel-category" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+
+        <select id="hotel-location" aria-label="Filter by location">
+          <option value="">All Locations</option>
+        </select>
+      </div>
+
+      <div id="hotel-status" class="hotel-status">
+        Discovering our luxury collection...
+      </div>
+
+      <div id="hotel-grid" class="hotel-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer-mini">
+    © 2026 CEYLON ÉLITE · DISCOVER THE EXTRAORDINARY
+  </footer>
+
+  <script src="./scripts/hotels.js"></script>
+</body>
+</html>
