@@ -1,8 +1,93 @@
-const DATA_URL = new URL("../data/destinations.json", document.currentScript.src);
-const grid=document.getElementById("destination-grid");
-let destinations=[];
-async function commonsImage(query){
- const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*";
- try{const r=await fetch(url);if(!r.ok)throw Error();const j=await r.json();const pages=Object.values(j.query?.pages||{});const usable=pages.map(p=>{const i=p.imageinfo?.[0],m=i?.extmetadata||{};return {url:i?.thumburl||i?.url,title:p.title,author:m.Artist?.value||"Author not listed",license:m.LicenseShortName?.value||"",licenseUrl:m.LicenseUrl?.value||"",description:m.ImageDescription?.value||"",page:i?.descriptionurl||""}}).filter(x=>x.url&&x.license&&/CC BY|CC0|Public domain|CC BY-SA|CC BY-NC/i.test(x.license));return usable.slice(0,10)}catch(e){return []}
+
+const DATA_URL = "../data/destinations.json";
+
+const grid = document.getElementById("destination-grid");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+
+let destinations = [];
+
+function renderDestinations(items) {
+  if (!grid) return;
+
+  if (!items.length) {
+    grid.innerHTML = "<p>No destinations found.</p>";
+    return;
+  }
+
+  grid.innerHTML = items.map((d) => `
+    <article class="destination-card">
+      <div class="card-copy">
+        <small>${d.category}</small>
+        <h3>${d.name}</h3>
+        <p>${d.region}</p>
+        <p>${d.intro}</p>
+        <p><strong>Highlights:</strong>
+          ${(d.attractions || []).slice(0, 3).join(" · ")}
+        </p>
+      </div>
+    </article>
+  `).join("");
 }
-function card(d,i){return `<a class="destination-card" href="destinations/${d.slug}/index.html"><div class="card-copy"><small>${d.category}</small><h3>${d.name}</h3><p>${d.region}</p></div></a>`}
+
+function filterDestinations() {
+  const term = (search?.value || "").toLowerCase();
+  const selected = category?.value || "";
+
+  const filtered = destinations.filter((d) => {
+    const text = [
+      d.name,
+      d.region,
+      d.category,
+      d.intro
+    ].join(" ").toLowerCase();
+
+    return text.includes(term) &&
+      (!selected || d.category === selected);
+  });
+
+  renderDestinations(filtered);
+}
+
+async function loadDestinations() {
+  if (!grid) return;
+
+  try {
+    const response = await fetch(DATA_URL);
+
+    if (!response.ok) {
+      throw new Error("Unable to load destination data");
+    }
+
+    destinations = await response.json();
+
+    if (!Array.isArray(destinations)) {
+      throw new Error("Invalid destination data");
+    }
+
+    renderDestinations(destinations);
+  } catch (error) {
+    console.error(error);
+    grid.innerHTML =
+      "<p>Destination collection could not load. Please refresh.</p>";
+  }
+}
+
+search?.addEventListener("input", filterDestinations);
+category?.addEventListener("change", filterDestinations);
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".main-nav");
+
+menuButton?.addEventListener("click", () => {
+  const expanded =
+    menuButton.getAttribute("aria-expanded") === "true";
+
+  menuButton.setAttribute("aria-expanded", String(!expanded));
+  navigation?.classList.toggle("is-open", !expanded);
+});
+
+loadDestinations();
