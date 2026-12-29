@@ -1,12 +1,43 @@
 
-const DATA_URL = "data/destinations.json";
+const DATA_URL = new URL("../data/destinations.json", document.currentScript.src);
+
 const grid = document.getElementById("destination-grid");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
+const year = document.getElementById("year");
 
 let destinations = [];
 
-function renderDestinations(items) {
+async function getPhoto(name, attractions = []) {
+  const query = `${name} Sri Lanka ${attractions[0] || ""}`;
+  const api = "https://commons.wikimedia.org/w/api.php";
+
+  try {
+    const params = new URLSearchParams({
+      action: "query",
+      generator: "search",
+      gsrsearch: `filetype:bitmap ${query}`,
+      gsrnamespace: "6",
+      gsrlimit: "10",
+      prop: "imageinfo",
+      iiprop: "url",
+      iiurlwidth: "700",
+      format: "json",
+      origin: "*"
+    });
+
+    const response = await fetch(`${api}?${params}`);
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || []);
+
+    return pages[0]?.imageinfo?.[0]?.thumburl || "";
+  } catch (error) {
+    console.warn("Image unavailable:", name, error);
+    return "";
+  }
+}
+
+function render(items) {
   if (!grid) return;
 
   if (!items.length) {
@@ -15,48 +46,39 @@ function renderDestinations(items) {
   }
 
   grid.innerHTML = items.map((d) => `
-    <article class="destination-card">
+    <a class="destination-card"
+       href="destinations/${d.slug}/index.html">
+      <img
+        src="${d.photo || ""}"
+        alt="${d.name}, Sri Lanka"
+        loading="lazy"
+        onerror="this.style.display='none'">
       <div class="card-copy">
         <small>${d.category}</small>
         <h3>${d.name}</h3>
         <p>${d.region}</p>
-        <p>${d.intro}</p>
-        <p><strong>Highlights:</strong>
-          ${(d.attractions || []).slice(0, 3).join(" · ")}
-        </p>
       </div>
-    </article>
+    </a>
   `).join("");
 }
 
-function filterDestinations() {
+function filter() {
   const term = (search?.value || "").toLowerCase();
   const selected = category?.value || "";
 
-  const filtered = destinations.filter((d) => {
-    const text = [
-      d.name,
-      d.region,
-      d.category,
-      d.intro
-    ].join(" ").toLowerCase();
-
+  const result = destinations.filter((d) => {
+    const text = `${d.name} ${d.region} ${d.category} ${d.intro}`.toLowerCase();
     return text.includes(term) &&
       (!selected || d.category === selected);
   });
 
-  renderDestinations(filtered);
+  render(result);
 }
 
-async function loadDestinations() {
-  if (!grid) return;
-
+async function start() {
   try {
     const response = await fetch(DATA_URL);
-
-    if (!response.ok) {
-      throw new Error("Unable to load destination data");
-    }
+    if (!response.ok) throw new Error("Destination data unavailable");
 
     destinations = await response.json();
 
@@ -64,29 +86,33 @@ async function loadDestinations() {
       throw new Error("Invalid destination data");
     }
 
-    renderDestinations(destinations);
+    render(destinations);
+
+    for (const d of destinations) {
+      d.photo = await getPhoto(d.name, d.attractions || []);
+      const img = grid?.querySelector(
+        `a[href="destinations/${d.slug}/index.html"] img`
+      );
+      if (img && d.photo) img.src = d.photo;
+    }
   } catch (error) {
     console.error(error);
-    grid.innerHTML =
-      "<p>Destination collection could not load. Please refresh.</p>";
+    grid.innerHTML = "<p>Unable to load destinations. Please refresh.</p>";
   }
 }
 
-search?.addEventListener("input", filterDestinations);
-category?.addEventListener("change", filterDestinations);
+search?.addEventListener("input", filter);
+category?.addEventListener("change", filter);
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+if (year) year.textContent = new Date().getFullYear();
 
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".main-nav");
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
 
-menuButton?.addEventListener("click", () => {
-  const expanded =
-    menuButton.getAttribute("aria-expanded") === "true";
-
-  menuButton.setAttribute("aria-expanded", String(!expanded));
-  navigation?.classList.toggle("is-open", !expanded);
+menu?.addEventListener("click", () => {
+  const open = nav?.classList.toggle("open");
+  menu.setAttribute("aria-expanded", String(!!open));
 });
 
-loadDestinations();
+start();
+
