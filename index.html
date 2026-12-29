@@ -1,24 +1,67 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEYLON ÉLITE | Discover the Extraordinary – Explore Sri Lanka</title>
-<meta name="description" content="A considered guide to Sri Lanka's extraordinary places, heritage, coastlines, wildlife and luxury stays.">
-<meta name="theme-color" content="#0b2c24"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/site.css">
-</head><body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">CE</span><span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span></a>
-<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button><nav class="main-nav"><a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#stays">Luxury stays</a><a href="#about">Our approach</a></nav></header>
-<main>
-<section class="hero"><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">THE PEARL OF THE INDIAN OCEAN</p><h1>Discover the<br><em>extraordinary.</em></h1><p class="hero-lead">A considered journey through the soul, landscapes and remarkable places of Sri Lanka.</p><a class="gold-button" href="#destinations">Explore the island <span>↗</span></a></div><div class="hero-note">SRI LANKA · 6° N / 81° E</div></section>
-<section class="intro section-wrap" id="about"><p class="eyebrow">A NEW PERSPECTIVE ON THE ISLAND</p><h2>Where ancient stories meet<br><em>untamed beauty.</em></h2><p>From mist-covered highlands to palm-fringed shores, discover a country of extraordinary contrasts. CEYLON ÉLITE is an independent discovery guide designed to help curious travellers explore with depth, care and confidence.</p></section>
-<section class="section-wrap" id="destinations"><div class="section-head"><div><p class="eyebrow">THE ISLAND, CURATED</p><h2>Explore <em>Sri Lanka</em></h2></div><p class="section-desc">Twenty distinctive destinations. One remarkable island.</p></div>
-<div class="filters"><input id="search" type="search" placeholder="Search destinations…" aria-label="Search destinations"><select id="category" aria-label="Filter by experience"><option value="">All experiences</option><option>Ancient heritage</option><option>Hill country</option><option>Coastal escape</option><option>Heritage & coast</option><option>Tea country</option><option>Culture & heritage</option><option>Wildlife</option><option>Coastal luxury</option><option>Surf & coast</option><option>East coast</option><option>Boutique beach</option><option>Highland retreat</option><option>Ancient city</option><option>Beach & marine</option><option>Highland wilderness</option><option>Northern culture</option><option>Lagoon & marine</option></select></div>
-<div class="destination-grid" id="destination-grid"><p class="muted">Loading destination collection…</p></div></section>
-<section class="feature-band" id="experiences"><div><p class="eyebrow">TRAVEL WITH CURIOSITY</p><h2>Experiences that<br><em>stay with you.</em></h2></div><div class="experience-list"><article><span>01</span><div><h3>Wild encounters</h3><p>Discover protected landscapes and wildlife with responsible local operators.</p></div></article><article><span>02</span><div><h3>Tea country journeys</h3><p>Follow winding roads and rail lines through the central highlands.</p></div></article><article><span>03</span><div><h3>Living heritage</h3><p>Explore sacred sites, historic towns, craft traditions and regional cuisine.</p></div></article><article><span>04</span><div><h3>Ocean & island life</h3><p>Find beaches, lagoons and marine experiences shaped by the seasons.</p></div></article></div></section>
-<section class="section-wrap stay-section" id="stays"><p class="eyebrow">STAY, DISCOVER, CONNECT</p><h2>Exceptional <em>places to stay.</em></h2><p class="stay-copy">Explore registered accommodation and classified properties through Sri Lanka’s official tourism directory. Property status, facilities and contact details can change; check directly with the official listing and the property before travelling.</p><div class="stay-links"><a class="outline-link" href="https://www.srilanka.travel/accommodation" target="_blank" rel="noopener">Explore official accommodation directory ↗</a><a class="outline-link" href="https://www.sltda.gov.lk/en/register-with-us" target="_blank" rel="noopener">SLTDA classification information ↗</a></div><p class="small-note">CEYLON ÉLITE is an independent travel discovery guide. It does not sell rooms or accept reservations.</p></section>
-<section class="newsletter"><p class="eyebrow">NOTES FROM THE ISLAND</p><h2>Let the journey <em>begin.</em></h2><p>Our editorial collection is being developed with a focus on verified information and responsible discovery.</p></section>
-</main><footer class="footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark">CE</span><span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span></a><p>Showcasing the beauty of Sri Lanka to the world.</p><div class="footer-links"><a href="https://www.srilanka.travel/" target="_blank" rel="noopener">Sri Lanka Tourism</a><a href="https://www.sltda.gov.lk/" target="_blank" rel="noopener">SLTDA</a><a href="SOURCES.md">Sources & image policy</a></div><small>© <span id="year"></span> CEYLON ÉLITE · Independent destination discovery project</small></footer>
-<script src="scripts/app.js" defer></script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udawalawe | CEYLON ÉLITE</title>
+<meta name="description" content="Discover udawalawe in Sri Lanka with CEYLON ÉLITE.">
+<link rel="stylesheet" href="../../styles/site.css">
+<style>
+.destination-detail{max-width:1100px;margin:40px auto;padding:24px;color:#173b32}
+.destination-detail a{color:inherit}
+.destination-hero{padding:48px 28px;background:#123e34;color:#f5e8c7;border-radius:18px;margin:24px 0}
+.destination-hero h1{font-size:clamp(2.4rem,6vw,4.5rem);margin:8px 0}
+.destination-body{display:grid;grid-template-columns:1.3fr .7fr;gap:24px}
+.destination-panel{padding:24px;border:1px solid #d9c99c;border-radius:14px;background:#fffdf7;margin-bottom:18px}
+.destination-panel h2{color:#123e34}
+.destination-map{width:100%;height:320px;border:0;border-radius:12px}
+@media(max-width:700px){.destination-body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="destination-detail">
+<a href="../../index.html">← Back to CEYLON ÉLITE</a>
+<section class="destination-hero">
+<p>CEYLON ÉLITE · SRI LANKA</p>
+<h1 id="name">Loading destination…</h1>
+<p id="region"></p>
+</section>
+<div class="destination-body">
+<section>
+<div class="destination-panel"><h2>Discover</h2><p id="intro">Loading destination guide…</p></div>
+<div class="destination-panel"><h2>Places to Explore</h2><ul id="attractions"></ul></div>
+<div class="destination-panel"><h2>Experiences</h2><p id="activities"></p></div>
+</section>
+<aside>
+<div class="destination-panel"><h2>Explore the Map</h2><iframe id="map" class="destination-map" loading="lazy" title="Destination map" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="destination-panel"><h2>Continue Exploring</h2><p>Discover more remarkable places across Sri Lanka with CEYLON ÉLITE.</p><a href="../../index.html">Explore all destinations →</a></div>
+</aside>
+</div>
+<footer><p>© <span id="year"></span> CEYLON ÉLITE · Discover the Extraordinary – Explore Sri Lanka.</p></footer>
+</main>
+<script>
+(async function(){
+ const slug="udawalawe";
+ try {
+   const response=await fetch("../../data/destinations.json");
+   if(!response.ok) throw new Error("Destination data unavailable");
+   const list=await response.json();
+   const item=list.find(x=>x.slug===slug);
+   if(!item) throw new Error("Destination not found");
+   document.title=item.name+" | CEYLON ÉLITE";
+   document.getElementById("name").textContent=item.name;
+   document.getElementById("region").textContent=item.region+" · "+item.category;
+   document.getElementById("intro").textContent=item.intro;
+   document.getElementById("activities").textContent=item.activities;
+   document.getElementById("attractions").innerHTML=(item.attractions||[]).map(x=>"<li>"+String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</li>").join("");
+   const coords=(item.coords||"").split(",");
+   if(coords.length===2) document.getElementById("map").src="https://www.openstreetmap.org/export/embed.html?bbox="+(Number(coords[1])-.04)+","+(Number(coords[0])-.03)+","+(Number(coords[1])+.04)+","+(Number(coords[0])+.03)+"&layer=mapnik&marker="+coords[0]+","+coords[1];
+ } catch(e) {
+   document.getElementById("name").textContent="Destination guide unavailable";
+   document.getElementById("intro").textContent="Please return to the homepage and try again.";
+ }
+ document.getElementById("year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
