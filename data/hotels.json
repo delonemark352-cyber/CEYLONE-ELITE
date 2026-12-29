@@ -1,0 +1,243 @@
+
+[
+  {
+    "id": "jetwing-vil-uyana",
+    "name": "Jetwing Vil Uyana",
+    "location": "Sigiriya, Central Province",
+    "category": "Eco Luxury Resort",
+    "description": "An exceptional luxury retreat surrounded by wetlands, forests and natural landscapes near Sigiriya Rock Fortress.",
+    "facilities": ["Luxury villas", "Private pools in selected villas", "Spa", "Restaurant", "Nature experiences", "Swimming pool"],
+    "website": "https://www.jetwinghotels.com/jetwingviluyana/",
+    "galleryQueries": [
+      "Jetwing Vil Uyana resort exterior",
+      "Jetwing Vil Uyana luxury villa",
+      "Jetwing Vil Uyana private pool",
+      "Jetwing Vil Uyana bedroom",
+      "Jetwing Vil Uyana restaurant"
+    ]
+  },
+  {
+    "id": "water-garden-sigiriya",
+    "name": "Water Garden Sigiriya",
+    "location": "Sigiriya, Central Province",
+    "category": "Luxury Villa Resort",
+    "description": "A luxury resort featuring elegant villas, landscaped water gardens and views towards the iconic Sigiriya landscape.",
+    "facilities": ["Private pool villas", "Swimming pool", "Restaurant", "Spa", "Garden views", "Luxury accommodation"],
+    "website": "https://www.watergardensigiriya.com/",
+    "galleryQueries": [
+      "Water Garden Sigiriya resort exterior",
+      "Water Garden Sigiriya villa",
+      "Water Garden Sigiriya private pool",
+      "Water Garden Sigiriya bedroom",
+      "Water Garden Sigiriya restaurant"
+    ]
+  },
+  {
+    "id": "heritance-kandalama",
+    "name": "Heritance Kandalama",
+    "location": "Kandalama, Dambulla",
+    "category": "Luxury Heritage Hotel",
+    "description": "An iconic Geoffrey Bawa-designed hotel set within a beautiful natural environment overlooking Kandalama Lake.",
+    "facilities": ["Swimming pools", "Restaurants", "Spa", "Lake views", "Nature experiences", "Fitness facilities"],
+    "website": "https://www.heritancehotels.com/kandalama/",
+    "galleryQueries": [
+      "Heritance Kandalama hotel exterior",
+      "Heritance Kandalama swimming pool",
+      "Heritance Kandalama luxury room",
+      "Heritance Kandalama restaurant",
+      "Heritance Kandalama lake view"
+    ]
+  },
+  {
+    "id": "cape-weligama",
+    "name": "Cape Weligama",
+    "location": "Weligama, Southern Province",
+    "category": "Luxury Coastal Resort",
+    "description": "A luxury clifftop retreat overlooking the Indian Ocean on Sri Lanka's southern coast.",
+    "facilities": ["Ocean-view suites", "Swimming pools", "Restaurants", "Spa", "Ocean activities", "Luxury dining"],
+    "website": "https://www.capeweligama.com/",
+    "galleryQueries": [
+      "Cape Weligama resort exterior",
+      "Cape Weligama infinity pool",
+      "Cape Weligama luxury suite",
+      "Cape Weligama ocean view",
+      "Cape Weligama restaurant"
+    ]
+  },
+  {
+    "id": "wild-coast-tented-lodge",
+    "name": "Wild Coast Tented Lodge",
+    "location": "Yala, Southern Province",
+    "category": "Luxury Safari Lodge",
+    "description": "A distinctive luxury tented lodge beside Yala National Park, combining wilderness experiences with elegant accommodation.",
+    "facilities": ["Luxury tented suites", "Safari experiences", "Swimming pool", "Restaurant", "Spa", "Nature experiences"],
+    "website": "https://www.resplendentceylon.com/wildcoastlodge/",
+    "galleryQueries": [
+      "Wild Coast Tented Lodge exterior",
+      "Wild Coast Tented Lodge luxury cocoon",
+      "Wild Coast Tented Lodge swimming pool",
+      "Wild Coast Tented Lodge restaurant",
+      "Wild Coast Tented Lodge safari"
+    ]
+  },
+  {
+    "id": "uga-ulagalla",
+    "name": "Uga Ulagalla",
+    "location": "Thirappane, Anuradhapura",
+    "category": "Luxury Heritage Resort",
+    "description": "A secluded luxury retreat featuring private pool villas within a historic estate surrounded by nature.",
+    "facilities": ["Private pool villas", "Restaurant", "Spa", "Cycling", "Nature experiences", "Outdoor activities"],
+    "website": "https://www.ugaescapes.com/uga-ulagalla/",
+    "galleryQueries": [
+      "Uga Ulagalla resort exterior",
+      "Uga Ulagalla private pool villa",
+      "Uga Ulagalla bedroom",
+      "Uga Ulagalla swimming pool",
+      "Uga Ulagalla restaurant"
+    ]
+  },
+  {
+    "id": "98-acres-resort",
+    "name": "98 Acres Resort & Spa",
+    "location": "Ella, Uva Province",
+    "category": "Mountain Luxury Resort",
+    "description": "A scenic mountain retreat surrounded by tea plantations and spectacular views of the Ella highlands.",
+    "facilities": ["Mountain-view rooms", "Spa", "Restaurant", "Tea plantation views", "Nature walks", "Outdoor experiences"],
+    "website": "https://www.98acresresort.com/",
+    "galleryQueries": [
+      "98 Acres Resort Ella exterior",
+      "98 Acres Resort mountain view",
+      "98 Acres Resort luxury room",
+      "98 Acres Resort restaurant",
+      "98 Acres Resort swimming pool"
+    ]
+  },
+  {
+    "id": "anantara-kalutara",
+    "name": "Anantara Kalutara Resort",
+    "location": "Kalutara, Western Province",
+    "category": "Luxury Beach Resort",
+    "description": "A luxury coastal resort situated between the Indian Ocean and Kalu Ganga surroundings.",
+    "facilities": ["Swimming pools", "Spa", "Restaurants", "Beach access", "Water activities", "Luxury rooms"],
+    "website": "https://www.anantara.com/en/kalutara",
+    "galleryQueries": [
+      "Anantara Kalutara Resort exterior",
+      "Anantara Kalutara swimming pool",
+      "Anantara Kalutara luxury room",
+      "Anantara Kalutara beach",
+      "Anantara Kalutara restaurant"
+    ]
+  },
+  {
+    "id": "maya-tangalle",
+    "name": "Maya Tangalle",
+    "location": "Tangalle, Southern Province",
+    "category": "Boutique Luxury Villa",
+    "description": "An intimate boutique villa experience in a restored heritage residence surrounded by tropical gardens.",
+    "facilities": ["Heritage accommodation", "Swimming pool", "Garden", "Restaurant", "Private dining", "Personalised experiences"],
+    "website": "https://www.mayatangalle.com/",
+    "galleryQueries": [
+      "Maya Tangalle villa exterior",
+      "Maya Tangalle luxury bedroom",
+      "Maya Tangalle swimming pool",
+      "Maya Tangalle tropical garden",
+      "Maya Tangalle dining"
+    ]
+  },
+  {
+    "id": "karpaha-sands",
+    "name": "Karpaha Sands",
+    "location": "Kalkudah, Eastern Province",
+    "category": "Luxury Beach Retreat",
+    "description": "A secluded beachfront retreat featuring elegant tented accommodation along Sri Lanka's eastern coastline.",
+    "facilities": ["Beachfront suites", "Restaurant", "Swimming pool", "Beach experiences", "Outdoor dining", "Nature activities"],
+    "website": "https://www.karpahasands.com/",
+    "galleryQueries": [
+      "Karpaha Sands resort exterior",
+      "Karpaha Sands luxury tent",
+      "Karpaha Sands beach",
+      "Karpaha Sands swimming pool",
+      "Karpaha Sands restaurant"
+    ]
+  },
+  {
+    "id": "ceylon-tea-trails",
+    "name": "Ceylon Tea Trails",
+    "location": "Hatton, Central Province",
+    "category": "Luxury Tea Estate Bungalow",
+    "description": "A collection of restored colonial tea estate bungalows set amid the beautiful tea country of Sri Lanka.",
+    "facilities": ["Heritage bungalows", "Fine dining", "Swimming pools", "Tea experiences", "Nature walks", "Butler service"],
+    "website": "https://www.resplendentceylon.com/teatrails/",
+    "galleryQueries": [
+      "Ceylon Tea Trails bungalow exterior",
+      "Ceylon Tea Trails luxury bedroom",
+      "Ceylon Tea Trails tea plantation",
+      "Ceylon Tea Trails swimming pool",
+      "Ceylon Tea Trails dining"
+    ]
+  },
+  {
+    "id": "w15-hanthana-estate",
+    "name": "W15 Hanthana Estate",
+    "location": "Hanthana, Kandy",
+    "category": "Boutique Mountain Retreat",
+    "description": "A boutique estate stay surrounded by the scenic mountains and greenery of the Hanthana region.",
+    "facilities": ["Estate accommodation", "Mountain views", "Dining", "Garden surroundings", "Relaxation experiences"],
+    "website": "https://www.w15.lk/",
+    "galleryQueries": [
+      "W15 Hanthana Estate exterior",
+      "W15 Hanthana Estate bedroom",
+      "W15 Hanthana Estate mountain views",
+      "W15 Hanthana Estate dining",
+      "W15 Hanthana Estate garden"
+    ]
+  },
+  {
+    "id": "goatfell",
+    "name": "Goatfell",
+    "location": "Kandapola, Nuwara Eliya",
+    "category": "Luxury Tea Country Bungalow",
+    "description": "An elegant colonial-style estate bungalow surrounded by tea plantations in Sri Lanka's central highlands.",
+    "facilities": ["Luxury rooms", "Swimming pool", "Restaurant", "Tea estate views", "Garden", "Personalised hospitality"],
+    "website": "https://www.teardrop-hotels.com/goatfell/",
+    "galleryQueries": [
+      "Goatfell Nuwara Eliya exterior",
+      "Goatfell luxury bedroom",
+      "Goatfell swimming pool",
+      "Goatfell tea estate",
+      "Goatfell dining"
+    ]
+  },
+  {
+    "id": "malabar-hill",
+    "name": "Malabar Hill",
+    "location": "Weligama, Southern Province",
+    "category": "Luxury Boutique Villa",
+    "description": "A boutique hilltop retreat surrounded by tropical greenery with views across the southern landscape.",
+    "facilities": ["Private villas", "Swimming pool", "Restaurant", "Garden", "Wellness experiences", "Scenic views"],
+    "website": "https://www.malabarhill.com/",
+    "galleryQueries": [
+      "Malabar Hill Weligama exterior",
+      "Malabar Hill luxury villa",
+      "Malabar Hill swimming pool",
+      "Malabar Hill bedroom",
+      "Malabar Hill restaurant"
+    ]
+  },
+  {
+    "id": "haritha-villas",
+    "name": "Haritha Villas & Spa",
+    "location": "Hikkaduwa, Southern Province",
+    "category": "Luxury Boutique Resort",
+    "description": "A secluded boutique luxury retreat with tropical surroundings and contemporary villa accommodation.",
+    "facilities": ["Luxury villas", "Private pools in selected villas", "Spa", "Restaurant", "Garden", "Wellness experiences"],
+    "website": "https://www.haritha-villas.com/",
+    "galleryQueries": [
+      "Haritha Villas Spa exterior",
+      "Haritha Villas luxury villa",
+      "Haritha Villas private pool",
+      "Haritha Villas bedroom",
+      "Haritha Villas restaurant"
+    ]
+  }
+]
