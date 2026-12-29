@@ -1,6 +1,5 @@
 
-const DATA_URL = "../data/destinations.json";
-
+const DATA_URL = "data/destinations.json";
 const grid = document.getElementById("destination-grid");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
