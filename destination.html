@@ -1,65 +1,326 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Discover Sri Lanka | CEYLON ÉLITE</title>
-<meta name="description" content="Explore Sri Lanka's remarkable destinations with CEYLON ÉLITE.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEYLON ÉLITE | Discover Sri Lanka</title>
+<meta name="description" id="meta-description" content="Discover extraordinary destinations in Sri Lanka.">
 <meta name="theme-color" content="#0b2c24">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/site.css">
+
 <style>
-.destination-page{background:#f6f3ec;color:#172c26;min-height:70vh}
-.destination-hero{position:relative;min-height:390px;display:flex;align-items:end;padding:clamp(28px,7vw,76px);background:linear-gradient(0deg,rgba(4,25,20,.88),rgba(4,25,20,.08)),linear-gradient(135deg,#174638,#789184);background-size:cover;background-position:center;color:#fff}
-.destination-hero-copy{position:relative;max-width:850px}.destination-hero .eyebrow{color:#e7c98b;letter-spacing:.18em;font-size:.75rem}
-.destination-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);line-height:.95;margin:.2em 0}
-.destination-hero p{max-width:650px;line-height:1.7}.destination-content{max-width:1100px;margin:auto;padding:48px 22px 72px}
-.destination-back{display:inline-block;color:#8a682f;text-decoration:none;font-weight:700;margin-bottom:28px}
-.destination-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:34px}
-.destination-panel{background:#fff;border:1px solid #e7e0d2;padding:26px;margin:0 0 22px}
-.destination-panel h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#174638;margin:0 0 14px}
-.destination-panel p{line-height:1.8}.destination-list{padding-left:20px;line-height:2}
-.destination-map{width:100%;height:300px;border:0}.destination-related{display:flex;flex-wrap:wrap;gap:10px}
-.destination-related a,.destination-related span{border:1px solid #c9b27d;padding:8px 13px;color:#174638;text-decoration:none}
-.destination-error{text-align:center;padding:90px 20px}.destination-error h1{font-family:'Cormorant Garamond',serif;font-size:3rem}
-@media(max-width:700px){.destination-columns{grid-template-columns:1fr}.destination-hero{min-height:330px}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3ec;color:#172c26;font-family:'DM Sans',sans-serif}
+.destination-hero{
+min-height:440px;display:flex;align-items:end;padding:55px 7%;
+background:linear-gradient(0deg,#071f19e8,transparent 90%),linear-gradient(135deg,#174638,#789184);
+background-size:cover;background-position:center;color:white;
+}
+.hero-copy{max-width:850px}
+.hero-copy .eyebrow{color:#e7c98b;letter-spacing:3px;font-size:12px}
+.hero-copy h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,100px);line-height:1;margin:15px 0}
+.hero-copy p{line-height:1.8;max-width:720px}
+.content{max-width:1150px;margin:auto;padding:45px 22px 80px}
+.back-link{display:inline-block;margin-bottom:25px;color:#94713a;text-decoration:none;font-weight:bold}
+.columns{display:grid;grid-template-columns:1.6fr 1fr;gap:25px}
+.panel{background:white;border:1px solid #e7e0d2;padding:27px;margin-bottom:22px}
+.panel h2,.section-heading{font-family:'Cormorant Garamond',serif;color:#174638;font-size:34px;margin:8px 0 16px}
+.panel p{line-height:1.85}
+.eyebrow{color:#a17c3d;letter-spacing:2px;font-size:11px;font-weight:bold}
+ul{line-height:2;padding-left:22px}
+.related{display:flex;flex-wrap:wrap;gap:9px}
+.related a,.related span{padding:9px 13px;border:1px solid #c9b27d;color:#174638;text-decoration:none}
+.gallery-section{margin-top:55px}
+.gallery-intro{line-height:1.8;color:#66746c}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.photo-card{background:white;border:1px solid #e7e0d2;overflow:hidden}
+.photo-card img{width:100%;height:235px;object-fit:cover;display:block;background:#e7e0d2}
+.photo-card figcaption{padding:13px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.photo-card a{color:#96743c}
+.map-frame{width:100%;height:320px;border:0}
+.notice{background:#f4efe4;padding:15px;line-height:1.7;font-size:13px}
+.loading{padding:30px;background:white;text-align:center}
+.error{padding:70px 20px;text-align:center}
+@media(max-width:700px){
+.columns{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+.photo-card img{height:160px}
+.destination-hero{min-height:350px;padding:30px 22px}
+.content{padding:30px 15px 60px}
+.panel{padding:20px}
+}
+@media(max-width:400px){.gallery{grid-template-columns:1fr}.photo-card img{height:220px}}
+</style>
+</head>
+
 <body>
 <header class="site-header">
-<a class="brand" href="index.html"><span class="brand-mark">CE</span><span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span></a>
-<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-<nav class="main-nav"><a href="index.html#destinations">Destinations</a><a href="index.html#experiences">Experiences</a><a href="index.html#stays">Luxury stays</a><a href="index.html#about">Our approach</a></nav>
+<a class="brand" href="index.html">
+<span class="brand-mark">CE</span>
+<span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span>
+</a>
+<button class="menu-toggle" aria-label="Open menu">☰</button>
+<nav class="main-nav">
+<a href="index.html#destinations">Destinations</a>
+<a href="index.html#experiences">Experiences</a>
+<a href="index.html#stays">Luxury stays</a>
+<a href="index.html#about">Our approach</a>
+</nav>
 </header>
-<main class="destination-page" id="destination"><section class="destination-error"><p>Loading destination…</p></section></main>
-<footer class="footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark">CE</span><span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span></a><p>Showcasing the beauty of Sri Lanka to the world.</p><small>© <span id="year"></span> CEYLON ÉLITE · Independent destination discovery project</small></footer>
+
+<main id="destination">
+<div class="loading">Loading destination...</div>
+</main>
+
+<footer class="footer">
+<a class="brand brand-footer" href="index.html">
+<span class="brand-mark">CE</span>
+<span>CEYLON <b>ÉLITE</b><small>DISCOVER THE EXTRAORDINARY</small></span>
+</a>
+<p>Showcasing the beauty of Sri Lanka to the world.</p>
+<small>© <span id="year"></span> CEYLON ÉLITE</small>
+</footer>
+
 <script>
 (function(){
- const root=document.getElementById("destination"), slug=new URLSearchParams(location.search).get("slug");
- const safe=v=>String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const menu=document.querySelector(".menu-toggle"), nav=document.querySelector(".main-nav");
- menu?.addEventListener("click",()=>nav?.classList.toggle("open"));
- const year=document.getElementById("year"); if(year)year.textContent=new Date().getFullYear();
- function error(title,msg){root.innerHTML='<section class="destination-error"><p class="eyebrow">CEYLON ÉLITE</p><h1>'+safe(title)+'</h1><p>'+safe(msg)+'</p><a class="gold-button" href="index.html#destinations">Back to destinations</a></section>';}
- function render(place,all){
-  const c=String(place.coords||"").split(",");
-  const map=c.length===2?"https://www.openstreetmap.org/export/embed.html?bbox="+(Number(c[1])-.035)+"%2C"+(Number(c[0])-.025)+"%2C"+(Number(c[1])+.035)+"%2C"+(Number(c[0])+.025)+"&layer=mapnik&marker="+c[0]+"%2C"+c[1]:"";
-  const list=(place.attractions||[]).map(x=>"<li>"+safe(x)+"</li>").join("");
-  const related=(place.related||[]).map(name=>{const item=all.find(x=>x.name===name);return item?'<a href="destination.html?slug='+encodeURIComponent(item.slug)+'">'+safe(name)+'</a>':'<span>'+safe(name)+'</span>';}).join("");
-  root.innerHTML='<section class="destination-hero" id="destination-hero"><div class="destination-hero-copy"><p class="eyebrow">'+safe(place.category)+' · '+safe(place.region)+'</p><h1>'+safe(place.name)+'</h1><p>'+safe(place.intro)+'</p></div></section>'+
-  '<div class="destination-content"><a class="destination-back" href="index.html#destinations">← Back to all destinations</a><div class="destination-columns"><div>'+
-  '<section class="destination-panel"><p class="eyebrow">DISCOVER THE PLACE</p><h2>About '+safe(place.name)+'</h2><p>'+safe(place.intro)+'</p></section>'+
-  '<section class="destination-panel"><p class="eyebrow">THE HIGHLIGHTS</p><h2>Places to explore</h2><ul class="destination-list">'+list+'</ul></section>'+
-  '<section class="destination-panel"><p class="eyebrow">MAKE THE MOST OF YOUR VISIT</p><h2>Experiences</h2><p>'+safe(place.activities)+'</p></section></div><aside>'+
-  '<section class="destination-panel"><p class="eyebrow">FIND YOUR WAY</p><h2>Location</h2><p>'+safe(place.region)+'</p>'+(map?'<iframe class="destination-map" title="Map of '+safe(place.name)+'" loading="lazy" src="'+map+'"></iframe>':'<p>Map unavailable.</p>')+'</section>'+
-  '<section class="destination-panel"><p class="eyebrow">CONTINUE EXPLORING</p><h2>Nearby inspiration</h2><div class="destination-related">'+related+'</div></section></aside></div></div>';
-  const hero=document.getElementById("destination-hero");
-  const queries={"sigiriya":"Sigiriya Rock Fortress Sri Lanka","ella":"Ella Nine Arch Bridge Sri Lanka","mirissa":"Mirissa beach Sri Lanka","galle":"Galle Fort Sri Lanka","nuwara-eliya":"Nuwara Eliya tea plantations Sri Lanka","kandy":"Kandy lake Sri Lanka","yala":"Yala National Park Sri Lanka","bentota":"Bentota beach Sri Lanka","arugam-bay":"Arugam Bay Sri Lanka","trincomalee":"Trincomalee Nilaveli beach Sri Lanka","hiriketiya":"Hiriketiya Bay Sri Lanka","haputale":"Haputale Lipton Seat Sri Lanka","anuradhapura":"Anuradhapura Ruwanwelisaya Sri Lanka","polonnaruwa":"Polonnaruwa ancient city Sri Lanka","dambulla":"Dambulla cave temple Sri Lanka","udawalawe":"Udawalawe National Park Sri Lanka","unawatuna":"Unawatuna beach Sri Lanka","horton-plains":"Horton Plains Worlds End Sri Lanka","jaffna":"Jaffna Sri Lanka","kalpitiya":"Kalpitiya lagoon Sri Lanka"};
-  if(place.slug==="hiriketiya"){hero.style.backgroundImage='linear-gradient(0deg,rgba(4,25,20,.88),rgba(4,25,20,.08)),url("https://images.pexels.com/photos/34218746/pexels-photo-34218746/free-photo-of-aerial-view-of-hiriketiya-beach-sri-lanka.jpeg?auto=compress&dpr=1&h=750&w=1260")';}
-  else{const q=encodeURIComponent(queries[place.slug]||place.name+" Sri Lanka"),api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch="+q+"&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*";fetch(api).then(r=>r.ok?r.json():null).then(d=>{const img=Object.values(d?.query?.pages||{})[0]?.imageinfo?.[0]?.thumburl;if(img)hero.style.backgroundImage='linear-gradient(0deg,rgba(4,25,20,.88),rgba(4,25,20,.08)),url("'+img+'")';}).catch(()=>{});}
- }
- async function load(){if(!slug){error("Destination not specified","Please return to the destination collection and choose a place.");return;}
-  try{const r=await fetch("data/destinations.json");if(!r.ok)throw Error();const all=await r.json(),place=all.find(x=>x.slug===slug);if(!place){error("Destination not found","This destination is not in the current collection.");return;}render(place,all);}
-  catch(e){error("Destination could not load","Please check your connection and try again.");}}
- load();
+
+const root=document.getElementById("destination");
+const slug=new URLSearchParams(location.search).get("slug");
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const imageQueries={
+"sigiriya":"Sigiriya Rock Fortress Sri Lanka",
+"ella":"Ella Nine Arch Bridge Sri Lanka",
+"mirissa":"Mirissa beach Sri Lanka",
+"galle":"Galle Fort Sri Lanka",
+"nuwara-eliya":"Nuwara Eliya tea plantations Sri Lanka",
+"kandy":"Kandy Temple of Tooth Sri Lanka",
+"yala":"Yala National Park Sri Lanka",
+"bentota":"Bentota beach Sri Lanka",
+"arugam-bay":"Arugam Bay Sri Lanka",
+"trincomalee":"Trincomalee Nilaveli Sri Lanka",
+"hiriketiya":"Hiriketiya Bay Sri Lanka",
+"haputale":"Haputale Lipton Seat Sri Lanka",
+"anuradhapura":"Anuradhapura Ruwanwelisaya Sri Lanka",
+"polonnaruwa":"Polonnaruwa ancient city Sri Lanka",
+"dambulla":"Dambulla cave temple Sri Lanka",
+"udawalawe":"Udawalawe National Park Sri Lanka",
+"unawatuna":"Unawatuna beach Sri Lanka",
+"horton-plains":"Horton Plains Worlds End Sri Lanka",
+"jaffna":"Jaffna Sri Lanka",
+"kalpitiya":"Kalpitiya lagoon Sri Lanka"
+};
+
+function showError(title,message){
+root.innerHTML=`<section class="error">
+<h1>${safe(title)}</h1>
+<p>${safe(message)}</p>
+<a href="index.html">Back to destinations</a>
+</section>`;
+}
+
+function render(place,all){
+
+document.title=place.name+" | CEYLON ÉLITE";
+document.getElementById("meta-description").content=place.intro||"Discover "+place.name;
+
+const coords=String(place.coords||"").split(",");
+const lat=Number(coords[0]);
+const lon=Number(coords[1]);
+const validCoords=coords.length===2&&Number.isFinite(lat)&&Number.isFinite(lon);
+
+const attractions=(place.attractions||[])
+.map(item=>`<li>${safe(item)}</li>`).join("");
+
+const related=(place.related||[]).map(name=>{
+const item=all.find(x=>x.name===name);
+return item
+?`<a href="destination.html?slug=${encodeURIComponent(item.slug)}">${safe(name)} ↗</a>`
+:`<span>${safe(name)}</span>`;
+}).join("");
+
+const map=validCoords
+?`https://www.openstreetmap.org/export/embed.html?bbox=${lon-.04}%2C${lat-.03}%2C${lon+.04}%2C${lat+.03}&layer=mapnik&marker=${lat}%2C${lon}`
+:"";
+
+root.innerHTML=`
+<section class="destination-hero" id="hero">
+<div class="hero-copy">
+<p class="eyebrow">CEYLON ÉLITE · ${safe(place.category)} · ${safe(place.region)}</p>
+<h1>${safe(place.name)}</h1>
+<p>${safe(place.intro)}</p>
+</div>
+</section>
+
+<div class="content">
+<a class="back-link" href="index.html#destinations">← Back to all destinations</a>
+
+<div class="columns">
+<div>
+<section class="panel">
+<p class="eyebrow">DISCOVER THE PLACE</p>
+<h2>About ${safe(place.name)}</h2>
+<p>${safe(place.intro)}</p>
+</section>
+
+<section class="panel">
+<p class="eyebrow">THE HIGHLIGHTS</p>
+<h2>Places to explore</h2>
+<ul>${attractions}</ul>
+</section>
+
+<section class="panel">
+<p class="eyebrow">MAKE THE MOST OF YOUR VISIT</p>
+<h2>Experiences</h2>
+<p>${safe(place.activities)}</p>
+</section>
+</div>
+
+<aside>
+<section class="panel">
+<p class="eyebrow">FIND YOUR WAY</p>
+<h2>Location</h2>
+<p>${safe(place.region)}</p>
+${map?`<iframe class="map-frame" title="Map of ${safe(place.name)}" loading="lazy" src="${map}"></iframe>`:"<p>Map unavailable.</p>"}
+${validCoords?`<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=12/${lat}/${lon}">Open larger map ↗</a></p>`:""}
+</section>
+
+<section class="panel">
+<p class="eyebrow">CONTINUE EXPLORING</p>
+<h2>Nearby inspiration</h2>
+<div class="related">${related}</div>
+</section>
+</aside>
+</div>
+
+<section class="gallery-section">
+<p class="eyebrow">VISUAL DISCOVERY</p>
+<h2 class="section-heading">Discover ${safe(place.name)} in pictures</h2>
+<p class="gallery-intro">Explore photographs related to this destination. Images are retrieved from Wikimedia Commons. Open each source to review its attribution and licence before reuse.</p>
+<div class="gallery" id="photo-gallery">
+<div class="loading">Finding destination photographs...</div>
+</div>
+</section>
+
+<section class="panel" style="margin-top:45px">
+<p class="eyebrow">LUXURY STAYS</p>
+<h2>Find a considered place to stay</h2>
+<p>Check official accommodation registration and classification before booking.</p>
+<p><a href="https://www.srilanka.travel/accommodation" target="_blank" rel="noopener">Official accommodation directory ↗</a></p>
+<p><a href="https://www.sltda.gov.lk/en/register-with-us" target="_blank" rel="noopener">SLTDA registration information ↗</a></p>
+</section>
+</div>`;
+
+loadPhotos(place);
+}
+
+async function loadPhotos(place){
+
+const gallery=document.getElementById("photo-gallery");
+const hero=document.getElementById("hero");
+if(!gallery)return;
+
+const query=imageQueries[place.slug]||place.name+" Sri Lanka";
+
+try{
+
+const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=24&gsrsearch="+encodeURIComponent(query)+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200&format=json&origin=*";
+
+const response=await fetch(api);
+if(!response.ok)throw Error("Image service unavailable");
+
+const data=await response.json();
+
+const photos=Object.values(data.query?.pages||{})
+.map(page=>{
+const info=page.imageinfo?.[0];
+const meta=info?.extmetadata||{};
+return{
+title:page.title||"Photograph",
+url:info?.thumburl||info?.url,
+page:info?.descriptionurl||"https://commons.wikimedia.org/",
+author:meta.Artist?.value||"Creator not listed",
+license:meta.LicenseShortName?.value||"Check source licence"
+};
+})
+.filter(photo=>photo.url&&/^https?:/.test(photo.url))
+.slice(0,9);
+
+if(!photos.length)throw Error("No photographs found");
+
+hero.style.backgroundImage=
+`linear-gradient(0deg,#071f19e8,transparent 90%),url("${photos[0].url}")`;
+
+gallery.innerHTML=photos.map(photo=>`
+<figure class="photo-card">
+<a href="${safe(photo.page)}" target="_blank" rel="noopener">
+<img loading="lazy" src="${safe(photo.url)}" alt="${safe(photo.title)}">
+</a>
+<figcaption>
+<strong>${safe(photo.title.replace("File:",""))}</strong><br>
+${safe(photo.author)}<br>
+${safe(photo.license)}<br>
+<a href="${safe(photo.page)}" target="_blank" rel="noopener">Image source & licence ↗</a>
+</figcaption>
+</figure>
+`).join("");
+
+}catch(error){
+
+gallery.innerHTML=`
+<div class="notice">
+<strong>Photographs are temporarily unavailable.</strong>
+<p>The image service did not return photographs for this destination. Please try again later. No unrelated image is presented as an authentic destination photograph.</p>
+<a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=${encodeURIComponent(query)}" target="_blank" rel="noopener">Search destination photographs on Wikimedia Commons ↗</a>
+</div>`;
+
+}
+
+}
+
+async function load(){
+
+if(!slug){
+showError("Destination not specified","Please return to the homepage and choose a destination.");
+return;
+}
+
+try{
+const response=await fetch("./data/destinations.json");
+if(!response.ok)throw Error("Data file unavailable");
+
+const all=await response.json();
+const place=all.find(item=>item.slug===slug);
+
+if(!place){
+showError("Destination not found","This destination is not in our current collection.");
+return;
+}
+
+render(place,all);
+
+}catch(error){
+showError("Destination could not load","Please check your internet connection and try again.");
+}
+
+}
+
+const menu=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
+menu?.addEventListener("click",()=>nav?.classList.toggle("open"));
+
+load();
+
 })();
-</script></body></html>
+</script>
+</body>
+</html>
