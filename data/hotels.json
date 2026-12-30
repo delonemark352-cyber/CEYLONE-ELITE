@@ -57,7 +57,10 @@
     "facilities": ["Ocean-view suites", "Swimming pools", "Restaurants", "Spa", "Luxury dining"],
     "experiences": ["Coastal relaxation", "Ocean activities", "Fine dining", "Southern coast exploration"],
     "website": "https://www.capeweligama.com/",
-    "images": [],
+    "images": [
+  "https://www.resplendentceylon.com/wp-content/uploads/2024/11/Pool-View-Junior-Suite-Gallery3-800x685-1.jpg",
+  "https://www.resplendentceylon.com/wp-content/uploads/2024/09/master-suite.jpg"
+],
     "galleryQueries": ["Cape Weligama exterior", "Cape Weligama infinity pool", "Cape Weligama luxury suite", "Cape Weligama ocean view", "Cape Weligama restaurant"]
   },
   {
