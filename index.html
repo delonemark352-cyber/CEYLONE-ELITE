@@ -8,9 +8,7 @@
 <meta name="google-site-verification" content="SPFgDIjVpJLzrRnbGh8mPGK8tytaOXT6wtumFVjJ5Tc">
 
 <title>CEYLON ÉLITE | Discover Luxury Sri Lanka</title>
-
 <meta name="description" content="Discover the extraordinary beauty of Sri Lanka with CEYLON ÉLITE. Explore breathtaking destinations, luxury stays, travel experiences and beautiful island photography.">
-
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#092820">
 
@@ -28,7 +26,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles/site.css">
@@ -38,16 +35,38 @@
   --green:#092820;
   --gold:#c9a96e;
   --ivory:#f5f1e8;
+  --dark:#061b14;
+  --muted:#68736b;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
 body {
   margin:0;
   background:var(--ivory);
   color:#18251e;
   font-family:"DM Sans",sans-serif;
 }
-a { color:inherit; text-decoration:none; }
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input,
+select {
+  font:inherit;
+}
+
+/* PREMIUM STICKY HEADER */
 
 .site-header {
   min-height:82px;
@@ -55,12 +74,17 @@ a { color:inherit; text-decoration:none; }
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:var(--green);
+  background:rgba(9,40,32,.97);
   color:white;
   gap:25px;
-  position:relative;
-  z-index:20;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(201,169,110,.35);
+  box-shadow:0 8px 25px rgba(0,0,0,.12);
+  backdrop-filter:blur(14px);
 }
+
 .brand {
   display:flex;
   align-items:center;
@@ -68,8 +92,13 @@ a { color:inherit; text-decoration:none; }
   font-family:"Cormorant Garamond",serif;
   font-size:23px;
   letter-spacing:2px;
+  flex-shrink:0;
 }
-.brand b { color:var(--gold); }
+
+.brand b {
+  color:var(--gold);
+}
+
 .brand small {
   display:block;
   font:9px "DM Sans",sans-serif;
@@ -77,6 +106,7 @@ a { color:inherit; text-decoration:none; }
   margin-top:4px;
   color:#d4c5a5;
 }
+
 .brand-mark {
   width:43px;
   height:43px;
@@ -85,18 +115,61 @@ a { color:inherit; text-decoration:none; }
   display:grid;
   place-items:center;
   font-size:17px;
+  transition:background .3s ease,color .3s ease;
 }
-.main-nav { display:flex; gap:22px; font-size:12px; }
-.main-nav a:hover { color:var(--gold); }
+
+.brand:hover .brand-mark {
+  background:var(--gold);
+  color:var(--green);
+}
+
+.main-nav {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  font-size:12px;
+}
+
+.main-nav a {
+  position:relative;
+  padding:10px 0;
+  color:#f5f1e8;
+  transition:color .3s ease;
+}
+
+.main-nav a::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:3px;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:width .3s ease;
+}
+
+.main-nav a:hover {
+  color:var(--gold);
+}
+
+.main-nav a:hover::after {
+  width:100%;
+}
+
 .menu-toggle {
   display:none;
   color:white;
   background:none;
-  border:0;
-  font-size:25px;
+  border:1px solid rgba(201,169,110,.5);
+  border-radius:3px;
+  width:42px;
+  height:40px;
+  font-size:23px;
+  cursor:pointer;
 }
 
-/* LUXURY TEA PLANTATION HERO SLIDER */
+/* HERO SLIDER */
+
 .hero {
   min-height:650px;
   position:relative;
@@ -108,11 +181,13 @@ a { color:inherit; text-decoration:none; }
   isolation:isolate;
   background:var(--green);
 }
+
 .hero-slides {
   position:absolute;
   inset:0;
   z-index:-2;
 }
+
 .hero-slide {
   position:absolute;
   inset:0;
@@ -121,14 +196,19 @@ a { color:inherit; text-decoration:none; }
   background-size:cover;
   transition:opacity 1.2s ease;
 }
-.hero-slide.active { opacity:1; }
+
+.hero-slide.active {
+  opacity:1;
+}
 
 .hero-slide:first-child {
   background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
 }
+
 .hero-slide:nth-child(2) {
   background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85");
 }
+
 .hero-slide:nth-child(3) {
   background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85");
 }
@@ -140,38 +220,58 @@ a { color:inherit; text-decoration:none; }
   z-index:-1;
   background:linear-gradient(
     90deg,
-    rgba(3,24,17,.76),
-    rgba(3,24,17,.30) 65%,
-    rgba(3,24,17,.12)
+    rgba(3,24,17,.78),
+    rgba(3,24,17,.38) 65%,
+    rgba(3,24,17,.15)
   );
 }
+
 .hero-copy {
   max-width:720px;
   position:relative;
   z-index:2;
+  animation:heroReveal 1s ease both;
 }
+
+@keyframes heroReveal {
+  from {
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
 .eyebrow {
   color:var(--gold);
   font-size:10px;
   font-weight:700;
   letter-spacing:3px;
 }
+
 .hero h1 {
   font:clamp(55px,8vw,100px)/.95 "Cormorant Garamond",serif;
   margin:25px 0;
 }
-.hero h1 em,.section-wrap h2 em,
-.feature-band h2 em,.newsletter h2 em,
+
+.hero h1 em,
+.section-wrap h2 em,
+.feature-band h2 em,
+.newsletter h2 em,
 .home-gallery h2 em {
   color:var(--gold);
   font-weight:400;
 }
+
 .hero-lead {
   max-width:570px;
   color:#f0eee6;
   line-height:1.9;
   font-size:14px;
 }
+
 .gold-button {
   display:inline-block;
   margin-top:25px;
@@ -181,8 +281,19 @@ a { color:inherit; text-decoration:none; }
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
+  transition:all .3s ease;
 }
-.gold-button span { margin-left:22px; }
+
+.gold-button:hover {
+  background:#ead7ad;
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+
+.gold-button span {
+  margin-left:22px;
+}
+
 .hero-note {
   position:absolute;
   right:5%;
@@ -192,6 +303,7 @@ a { color:inherit; text-decoration:none; }
   color:#e6d6b4;
   z-index:2;
 }
+
 .hero-controls {
   position:absolute;
   left:10%;
@@ -200,6 +312,7 @@ a { color:inherit; text-decoration:none; }
   gap:9px;
   z-index:3;
 }
+
 .hero-dot {
   width:28px;
   height:3px;
@@ -207,118 +320,181 @@ a { color:inherit; text-decoration:none; }
   border:0;
   background:#ffffff70;
   cursor:pointer;
+  transition:background .3s ease,width .3s ease;
 }
-.hero-dot.active { background:var(--gold); }
+
+.hero-dot.active {
+  background:var(--gold);
+  width:42px;
+}
+
+/* INTRO AND DESTINATIONS */
 
 .section-wrap {
   max-width:1200px;
   margin:auto;
   padding:90px 30px;
 }
-.intro { text-align:center; max-width:850px; }
-.section-wrap h2,.feature-band h2,
+
+.intro {
+  text-align:center;
+  max-width:850px;
+}
+
+.section-wrap h2,
+.feature-band h2,
 .newsletter h2 {
   font:clamp(40px,6vw,65px)/1 "Cormorant Garamond",serif;
   margin:15px 0 22px;
 }
-.intro>p:last-child,.stay-copy {
+
+.intro>p:last-child,
+.stay-copy {
   line-height:1.9;
-  color:#68736b;
+  color:var(--muted);
   font-size:14px;
 }
+
 .section-head {
   display:flex;
   align-items:end;
   justify-content:space-between;
   gap:25px;
 }
+
 .section-desc {
   max-width:350px;
-  color:#68736b;
+  color:var(--muted);
   line-height:1.8;
   font-size:13px;
 }
+
 .filters {
   display:flex;
   gap:12px;
   margin:30px 0;
 }
-.filters input,.filters select {
+
+.filters input,
+.filters select {
   padding:15px;
   border:1px solid #d8d4c8;
+  border-radius:3px;
   background:white;
   color:#24362d;
   font:13px "DM Sans",sans-serif;
+  outline:none;
+  transition:border-color .3s ease,box-shadow .3s ease;
 }
-.filters input { flex:1; min-width:0; }
-.filters select { min-width:200px; }
+
+.filters input:focus,
+.filters select:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,169,110,.13);
+}
+
+.filters input {
+  flex:1;
+  min-width:0;
+}
+
+.filters select {
+  min-width:200px;
+}
+
 .destination-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
+  gap:24px;
 }
+
 .destination-card {
   display:block;
   overflow:hidden;
   background:white;
   border:1px solid #e8e2d6;
-  transition:transform .25s,box-shadow .25s;
+  border-radius:5px;
+  box-shadow:0 5px 18px rgba(20,43,29,.05);
+  transition:transform .35s ease,box-shadow .35s ease;
 }
+
 .destination-card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 15px 35px #142b1d20;
+  transform:translateY(-7px);
+  box-shadow:0 18px 38px rgba(20,43,29,.14);
 }
+
 .destination-photo {
   width:100%;
-  height:235px;
+  height:245px;
   display:block;
   object-fit:cover;
   background:#d8dfd5;
+  transition:transform .6s ease;
 }
-.card-copy { padding:20px; }
+
+.destination-card:hover .destination-photo {
+  transform:scale(1.045);
+}
+
+.card-copy {
+  padding:22px;
+  background:white;
+}
+
 .card-copy small {
   color:#a27c42;
   text-transform:uppercase;
   letter-spacing:2px;
   font-size:9px;
 }
+
 .card-copy h3 {
   font:30px "Cormorant Garamond",serif;
   margin:9px 0;
+  color:var(--green);
 }
+
 .card-copy p {
   color:#7a817a;
   font-size:11px;
+  line-height:1.7;
 }
 
 /* HOMEPAGE PHOTO GALLERY */
+
 .home-gallery {
   background:var(--green);
   color:white;
   padding:85px 6%;
 }
+
 .home-gallery-inner {
   max-width:1250px;
   margin:auto;
 }
+
 .home-gallery-heading {
   text-align:center;
   margin-bottom:38px;
 }
+
 .home-gallery h2 {
   font:clamp(42px,6vw,68px)/1 "Cormorant Garamond",serif;
   margin:15px 0;
 }
+
 .home-gallery-heading>p:last-child {
   color:#d0d8d1;
   font-size:13px;
   line-height:1.9;
 }
+
 .home-gallery-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:15px;
 }
+
 .home-gallery-card {
   position:relative;
   display:block;
@@ -326,6 +502,7 @@ a { color:inherit; text-decoration:none; }
   overflow:hidden;
   background:#173d30;
 }
+
 .home-gallery-card img {
   width:100%;
   height:100%;
@@ -333,7 +510,11 @@ a { color:inherit; text-decoration:none; }
   object-fit:cover;
   transition:transform .5s;
 }
-.home-gallery-card:hover img { transform:scale(1.08); }
+
+.home-gallery-card:hover img {
+  transform:scale(1.08);
+}
+
 .home-gallery-card span {
   position:absolute;
   left:0;
@@ -344,10 +525,12 @@ a { color:inherit; text-decoration:none; }
   background:linear-gradient(transparent,#061b14e8);
   font:26px "Cormorant Garamond",serif;
 }
+
 .home-gallery-action {
   text-align:center;
   margin-top:38px;
 }
+
 .home-gallery-button {
   display:inline-block;
   padding:17px 28px;
@@ -356,7 +539,14 @@ a { color:inherit; text-decoration:none; }
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
+  transition:all .3s ease;
 }
+
+.home-gallery-button:hover {
+  background:#ead7ad;
+  transform:translateY(-3px);
+}
+
 .home-gallery-status {
   text-align:center;
   color:#d0d8d1;
@@ -364,15 +554,18 @@ a { color:inherit; text-decoration:none; }
   margin-top:20px;
 }
 
-/* LUXURY HOTELS & RESORTS IMAGE OVERLAY */
+/* LUXURY HOTELS & RESORTS */
+
 .home-hotels {
   background:var(--green);
   padding:85px 6%;
 }
+
 .home-hotels-inner {
   max-width:1350px;
   margin:auto;
 }
+
 .hotel-feature {
   min-height:570px;
   position:relative;
@@ -392,6 +585,7 @@ a { color:inherit; text-decoration:none; }
     url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90")
     center/cover no-repeat;
 }
+
 .hotel-feature::before {
   content:"";
   position:absolute;
@@ -399,27 +593,32 @@ a { color:inherit; text-decoration:none; }
   border:1px solid rgba(226,197,142,.65);
   pointer-events:none;
 }
+
 .hotel-feature-content {
   position:relative;
   z-index:1;
   max-width:780px;
   padding:65px 28px;
 }
+
 .hotel-eyebrow {
   color:#e2c58e;
   font-size:10px;
   font-weight:700;
   letter-spacing:4px;
 }
+
 .hotel-feature h2 {
   font:clamp(48px,7vw,88px)/.98 "Cormorant Garamond",serif;
   margin:24px 0;
   color:white;
 }
+
 .hotel-feature h2 em {
   color:#e2c58e;
   font-weight:400;
 }
+
 .hotel-feature-description {
   max-width:590px;
   margin:0 auto;
@@ -427,12 +626,14 @@ a { color:inherit; text-decoration:none; }
   font-size:14px;
   line-height:2;
 }
+
 .hotel-divider {
   width:65px;
   height:1px;
   background:var(--gold);
   margin:28px auto;
 }
+
 .hotel-explore-button {
   display:inline-block;
   margin-top:12px;
@@ -442,14 +643,17 @@ a { color:inherit; text-decoration:none; }
   font-size:11px;
   font-weight:700;
   letter-spacing:1.5px;
-  transition:background .3s,transform .3s;
+  transition:all .3s ease;
 }
+
 .hotel-explore-button:hover {
   background:#f1dfbb;
   transform:translateY(-3px);
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
 }
 
 /* EXPERIENCES */
+
 .feature-band {
   background:var(--green);
   color:white;
@@ -460,7 +664,6 @@ a { color:inherit; text-decoration:none; }
   align-items:center;
 }
 
-/* NEW EXPERIENCES IMAGE */
 .experience-visual {
   width:100%;
   height:270px;
@@ -470,6 +673,7 @@ a { color:inherit; text-decoration:none; }
   border:1px solid rgba(201,169,110,.65);
   background:#173d30;
 }
+
 .experience-visual img {
   display:block;
   width:100%;
@@ -478,20 +682,19 @@ a { color:inherit; text-decoration:none; }
   object-position:center;
   transition:transform .6s ease;
 }
+
 .experience-visual:hover img {
   transform:scale(1.05);
 }
+
 .experience-visual::after {
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(
-    0deg,
-    rgba(3,20,14,.55),
-    transparent 65%
-  );
+  background:linear-gradient(0deg,rgba(3,20,14,.55),transparent 65%);
   pointer-events:none;
 }
+
 .experience-visual-caption {
   position:absolute;
   left:20px;
@@ -508,20 +711,27 @@ a { color:inherit; text-decoration:none; }
   padding:20px 0;
   border-bottom:1px solid #ffffff30;
 }
+
 .experience-list article>span {
   color:var(--gold);
   font:25px "Cormorant Garamond",serif;
 }
+
 .experience-list h3 {
   font:25px "Cormorant Garamond",serif;
   margin:0 0 8px;
 }
+
 .experience-list p {
   color:#c9d0c9;
   font-size:12px;
   line-height:1.7;
 }
-.experience-page-action { margin-top:28px; }
+
+.experience-page-action {
+  margin-top:28px;
+}
+
 .experience-page-button {
   display:inline-block;
   padding:15px 24px;
@@ -530,11 +740,25 @@ a { color:inherit; text-decoration:none; }
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
+  transition:all .3s ease;
+}
+
+.experience-page-button:hover {
+  background:#ead7ad;
+  transform:translateY(-3px);
 }
 
 /* LUXURY STAYS */
-.stay-section { text-align:center; }
-.stay-copy { max-width:700px; margin:20px auto; }
+
+.stay-section {
+  text-align:center;
+}
+
+.stay-copy {
+  max-width:700px;
+  margin:20px auto;
+}
+
 .stay-links {
   display:flex;
   justify-content:center;
@@ -542,97 +766,275 @@ a { color:inherit; text-decoration:none; }
   flex-wrap:wrap;
   margin-top:25px;
 }
+
 .outline-link {
   border:1px solid var(--gold);
   padding:14px 20px;
   font-size:11px;
   color:#755b31;
+  transition:all .3s ease;
 }
+
+.outline-link:hover {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+  transform:translateY(-2px);
+}
+
 .small-note {
   color:#81877f;
   font-size:10px;
   margin-top:25px;
 }
+
+/* NEWSLETTER */
+
 .newsletter {
   background:#e8e1d2;
   padding:75px 20px;
   text-align:center;
 }
-.newsletter h2 { color:var(--green); }
+
+.newsletter h2 {
+  color:var(--green);
+}
+
+/* FOOTER */
+
 .footer {
   background:#061b14;
   color:white;
   text-align:center;
   padding:45px 20px;
 }
-.brand-footer { justify-content:center; }
-.footer>p { color:#b8c1b9; font-size:12px; margin:22px 0; }
+
+.brand-footer {
+  justify-content:center;
+}
+
+.footer>p {
+  color:#b8c1b9;
+  font-size:12px;
+  margin:22px 0;
+}
+
 .footer-links {
   display:flex;
   justify-content:center;
   gap:25px;
+  flex-wrap:wrap;
   margin:25px 0;
   font-size:11px;
 }
-.footer>small { color:#8c9b90; font-size:9px; }
+
+.footer-links a {
+  transition:color .3s ease;
+}
+
+.footer-links a:hover {
+  color:var(--gold);
+}
+
+.footer>small {
+  color:#8c9b90;
+  font-size:9px;
+}
+
+/* TABLET */
 
 @media(max-width:900px) {
-  .main-nav { gap:12px; font-size:11px; }
-  .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main-nav {
+    gap:12px;
+    font-size:11px;
+  }
+
+  .home-gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .destination-grid {
+    gap:16px;
+  }
 }
+
+/* MOBILE */
+
 @media(max-width:760px) {
-  .site-header { padding:13px 5%; }
-  .menu-toggle { display:block; }
+  .site-header {
+    min-height:72px;
+    padding:12px 5%;
+  }
+
+  .brand {
+    font-size:20px;
+  }
+
+  .brand-mark {
+    width:39px;
+    height:39px;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
   .main-nav {
     display:none;
     position:absolute;
-    top:70px;
+    top:100%;
     left:0;
     right:0;
-    padding:22px;
+    padding:18px 7% 24px;
     background:var(--green);
-    z-index:10;
+    border-top:1px solid rgba(201,169,110,.3);
+    box-shadow:0 12px 22px rgba(0,0,0,.18);
+    z-index:100;
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
+    font-size:13px;
+  }
+
+  .main-nav.open {
+    display:flex;
+  }
+
+  .main-nav a {
+    padding:12px 0;
+  }
+
+  .main-nav a::after {
+    display:none;
+  }
+
+  .hero {
+    min-height:570px;
+    padding:60px 7%;
+  }
+
+  .hero-controls {
+    left:7%;
+  }
+
+  .hero-note {
+    right:7%;
+    font-size:8px;
+  }
+
+  .section-wrap {
+    padding:65px 20px;
+  }
+
+  .section-head {
+    display:block;
+  }
+
+  .destination-grid {
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+
+  .destination-photo {
+    height:175px;
+  }
+
+  .card-copy {
+    padding:15px;
+  }
+
+  .card-copy h3 {
+    font-size:24px;
+  }
+
+  .filters {
     flex-direction:column;
   }
-  .main-nav.open { display:flex; }
-  .hero { min-height:570px; padding:60px 7%; }
-  .hero-controls { left:7%; }
-  .hero-note { right:7%; font-size:8px; }
-  .section-wrap { padding:65px 20px; }
-  .section-head { display:block; }
-  .destination-grid { grid-template-columns:1fr 1fr; gap:12px; }
-  .destination-photo { height:165px; }
-  .card-copy { padding:13px; }
-  .card-copy h3 { font-size:24px; }
-  .filters { flex-direction:column; }
-  .filters select { width:100%; }
-  .home-hotels { padding:55px 18px; }
-  .hotel-feature { min-height:480px; }
-  .hotel-feature::before { inset:12px; }
-  .hotel-feature-content { padding:55px 22px; }
-  .hotel-feature-description { font-size:13px; }
-  .hotel-explore-button { padding:16px 22px; }
+
+  .filters select {
+    width:100%;
+  }
+
+  .home-hotels {
+    padding:55px 18px;
+  }
+
+  .hotel-feature {
+    min-height:480px;
+  }
+
+  .hotel-feature::before {
+    inset:12px;
+  }
+
+  .hotel-feature-content {
+    padding:55px 22px;
+  }
+
+  .hotel-feature-description {
+    font-size:13px;
+  }
+
+  .hotel-explore-button {
+    padding:16px 22px;
+  }
+
   .feature-band {
     grid-template-columns:1fr;
     padding:65px 7%;
     gap:25px;
   }
+
   .experience-visual {
     height:230px;
     margin-bottom:25px;
   }
-  .home-gallery { padding:65px 18px; }
-  .home-gallery-card { height:185px; }
+
+  .home-gallery {
+    padding:65px 18px;
+  }
+
+  .home-gallery-card {
+    height:185px;
+  }
 }
+
+/* SMALL MOBILE */
+
 @media(max-width:440px) {
-  .destination-grid { grid-template-columns:1fr; }
-  .destination-photo { height:220px; }
-  .home-gallery-card { height:155px; }
-  .experience-visual { height:200px; }
+  .destination-grid {
+    grid-template-columns:1fr;
+  }
+
+  .destination-photo {
+    height:220px;
+  }
+
+  .home-gallery-card {
+    height:155px;
+  }
+
+  .experience-visual {
+    height:200px;
+  }
+
+  .hero h1 {
+    font-size:55px;
+  }
+
+  .footer-links {
+    gap:15px;
+  }
 }
+
+/* ACCESSIBILITY */
+
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior:auto!important;
+    animation:none!important;
     transition:none!important;
   }
 }
@@ -663,7 +1065,6 @@ a { color:inherit; text-decoration:none; }
 
 <main>
 
-<!-- LUXURY TEA PLANTATION HERO -->
 <section class="hero">
 
   <div class="hero-slides" aria-hidden="true">
@@ -748,7 +1149,6 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- HOMEPAGE PHOTO GALLERY -->
 <section class="home-gallery" id="photo-gallery">
   <div class="home-gallery-inner">
 
@@ -778,7 +1178,6 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- LUXURY HOTELS & RESORTS FEATURE -->
 <section class="home-hotels" id="hotels">
   <div class="home-hotels-inner">
 
@@ -812,7 +1211,6 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- EXPERIENCES WITH IMAGE -->
 <section class="feature-band" id="experiences">
 
   <div>
