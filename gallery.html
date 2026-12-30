@@ -7,8 +7,7 @@
 
 <title>Sri Lanka Photo Gallery | Destinations, Culture & Wildlife | CEYLON ÉLITE</title>
 
-<meta name="description" content="Explore Sri Lanka through beautiful photographs of destinations, beaches, mountains, waterfalls, wildlife, culture, festivals, traditional food and heritage with CEYLON ÉLITE.">
-
+<meta name="description" content="Explore Sri Lanka through photographs and detailed guides to its beautiful destinations, beaches, mountains, waterfalls, wildlife, culture, food and heritage.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#092820">
 
@@ -17,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CEYLON ÉLITE">
 <meta property="og:title" content="Sri Lanka Photo Gallery | CEYLON ÉLITE">
-<meta property="og:description" content="Discover the beauty of Sri Lanka through photographs of its destinations, wildlife, culture, food and heritage.">
+<meta property="og:description" content="Explore Sri Lanka's beautiful destinations, nature, culture, wildlife and heritage.">
 <meta property="og:url" content="https://delonemark352-cyber.github.io/CEYLONE-ELITE/gallery.html">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Sri Lanka Photo Gallery | CEYLON ÉLITE">
-<meta name="twitter:description" content="Explore beautiful Sri Lankan destinations, culture, wildlife, food and heritage through photography.">
+<meta name="twitter:description" content="Discover the beauty of Sri Lanka through photography and destination guides.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,16 +35,13 @@
   --ivory:#f7f3ea;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* {margin:0;padding:0;box-sizing:border-box;}
 
 body {
   font-family:'DM Sans',sans-serif;
   background:var(--ivory);
   color:#17251e;
+  line-height:1.7;
 }
 
 header {
@@ -107,7 +103,6 @@ header a {
   margin:22px auto 0;
   color:#eee9df;
   font-size:14px;
-  line-height:1.9;
 }
 
 main {
@@ -121,7 +116,7 @@ main {
   margin-bottom:35px;
 }
 
-.intro h2 {
+.intro h2,.guide h2 {
   font-family:'Cormorant Garamond',serif;
   font-size:43px;
   color:var(--green);
@@ -152,14 +147,9 @@ main {
   outline:none;
 }
 
-.search:focus {
-  border-color:var(--gold);
-}
+.search:focus {border-color:var(--gold);}
 
-.count {
-  font-size:12px;
-  color:#777;
-}
+.count {font-size:12px;color:#777;}
 
 .categories {
   display:flex;
@@ -178,8 +168,7 @@ main {
   letter-spacing:.5px;
 }
 
-.category-btn:hover,
-.category-btn.active {
+.category-btn:hover,.category-btn.active {
   background:var(--green);
   color:white;
   border-color:var(--green);
@@ -230,9 +219,7 @@ main {
   transition:transform .6s;
 }
 
-.photo:hover img {
-  transform:scale(1.07);
-}
+.photo:hover img {transform:scale(1.07);}
 
 .photo-info {
   position:absolute;
@@ -266,6 +253,56 @@ main {
   color:#777;
 }
 
+.guide {
+  margin-top:65px;
+  padding:40px;
+  background:#fff;
+  border:1px solid #e8e0d1;
+}
+
+.guide h2 {
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.guide-intro {
+  max-width:850px;
+  margin:0 auto 30px;
+  text-align:center;
+  color:#68736a;
+  font-size:14px;
+}
+
+.guide-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+
+.guide-card {
+  padding:22px;
+  background:#f8f6f0;
+  border-left:3px solid var(--gold);
+}
+
+.guide-card h3 {
+  color:var(--green);
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.guide-card p {
+  color:#606c62;
+  font-size:13px;
+}
+
+.guide a {
+  color:#80612e;
+  text-decoration:none;
+  font-weight:600;
+}
+
 footer {
   background:var(--deep);
   color:#aeb9b0;
@@ -291,9 +328,7 @@ footer strong {
   padding:20px;
 }
 
-.lightbox.open {
-  display:flex;
-}
+.lightbox.open {display:flex;}
 
 .lightbox img {
   max-width:95%;
@@ -310,9 +345,7 @@ footer strong {
   max-width:90%;
 }
 
-.lightbox-caption a {
-  color:var(--gold);
-}
+.lightbox-caption a {color:var(--gold);}
 
 .close {
   position:absolute;
@@ -326,9 +359,7 @@ footer strong {
 }
 
 @media(max-width:1000px) {
-  .gallery {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
+  .gallery {grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 
 @media(max-width:650px) {
@@ -336,7 +367,9 @@ footer strong {
   .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
   .photo {height:190px;}
   .hero {min-height:320px;padding:60px 5%;}
-  .intro h2 {font-size:35px;}
+  .intro h2,.guide h2 {font-size:35px;}
+  .guide {padding:22px;}
+  .guide-grid {grid-template-columns:1fr;}
 }
 
 @media(max-width:380px) {
@@ -372,13 +405,9 @@ footer strong {
   </div>
 
   <div class="toolbar">
-    <input
-      class="search"
-      id="search"
-      type="search"
-      placeholder="Search places, culture, food..."
-    >
-    <div class="count" id="count">Preparing photographs...</div>
+    <input class="search" id="search" type="search"
+      placeholder="Search places, culture, food..." aria-label="Search photographs">
+    <div class="count" id="count">Loading photographs...</div>
   </div>
 
   <div class="categories">
@@ -396,12 +425,91 @@ footer strong {
     <button class="category-btn" data-category="heritage">HERITAGE</button>
   </div>
 
-  <div class="status" id="status">
+  <div class="status" id="status" role="status" aria-live="polite">
     Loading Sri Lanka photographs...
-    <div class="progress"><span id="progress"></span></div>
+    <div class="progress">
+      <span id="progress"></span>
+    </div>
   </div>
 
-  <div class="gallery" id="gallery"></div>
+  <div class="gallery" id="gallery">
+    <div class="empty">Loading photographs of Sri Lanka...</div>
+  </div>
+
+  <!-- Search-engine-readable destination information -->
+
+  <section class="guide">
+    <h2>Explore the Beauty of Sri Lanka</h2>
+
+    <p class="guide-intro">
+      Sri Lanka is an island of remarkable landscapes, ancient heritage,
+      tropical beaches and rich cultural traditions. Explore some of its
+      most fascinating places and discover the stories behind the island.
+    </p>
+
+    <div class="guide-grid">
+
+      <article class="guide-card">
+        <h3>Sigiriya – The Ancient Rock Fortress</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Sigiriya">Sigiriya</a>
+          is one of Sri Lanka's best-known historical landmarks.
+          Its dramatic rock formation, ancient gardens and historic
+          frescoes make it an important destination for visitors
+          interested in history and architecture.
+        </p>
+      </article>
+
+      <article class="guide-card">
+        <h3>Ella – Mountains and Scenic Views</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Ella,_Sri_Lanka">Ella</a>
+          is a beautiful hill-country destination surrounded by
+          green mountains, tea plantations and scenic railway journeys.
+          Visitors enjoy its natural landscapes and relaxed atmosphere.
+        </p>
+      </article>
+
+      <article class="guide-card">
+        <h3>Galle – Coastal History and Heritage</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Galle_Fort">Galle Fort</a>
+          is a historic coastal landmark known for its colonial-era
+          architecture, charming streets and ocean views.
+          It represents an important part of Sri Lanka's heritage.
+        </p>
+      </article>
+
+      <article class="guide-card">
+        <h3>Yala – Wildlife and Nature</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Yala_National_Park">Yala National Park</a>
+          is known for its diverse wildlife and natural habitats.
+          Its landscapes include forests, grasslands, lagoons and
+          coastal environments.
+        </p>
+      </article>
+
+      <article class="guide-card">
+        <h3>Mirissa – Tropical Beach Experiences</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Mirissa">Mirissa</a>
+          is a popular southern coastal destination with sandy beaches,
+          ocean views and opportunities to enjoy the tropical coastline.
+        </p>
+      </article>
+
+      <article class="guide-card">
+        <h3>Nuwara Eliya – The Tea Country</h3>
+        <p>
+          <a href="https://en.wikipedia.org/wiki/Nuwara_Eliya">Nuwara Eliya</a>
+          is celebrated for its cool climate, green tea estates,
+          mountain scenery and distinctive hill-country atmosphere.
+        </p>
+      </article>
+
+    </div>
+  </section>
 
 </main>
 
@@ -412,7 +520,7 @@ footer strong {
 </footer>
 
 <div class="lightbox" id="lightbox">
-  <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
+  <button class="close" id="closeLightbox" aria-label="Close">×</button>
   <img id="lightboxImage" src="" alt="">
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
@@ -442,7 +550,7 @@ const gallery = document.getElementById("gallery");
 const statusBox = document.getElementById("status");
 const countBox = document.getElementById("count");
 const searchBox = document.getElementById("search");
-const progress = document.getElementById("progress");
+const progressBar = document.getElementById("progress");
 
 function cleanText(value) {
   const div = document.createElement("div");
@@ -455,7 +563,6 @@ function safeTitle(title) {
 }
 
 async function fetchCollection(collection) {
-
   const params = new URLSearchParams({
     action:"query",
     generator:"search",
@@ -483,38 +590,33 @@ async function fetchCollection(collection) {
 
   const pages = Object.values(data.query?.pages || {});
 
-  return pages
-    .filter(page => {
-      const info = page.imageinfo?.[0];
-      return info && info.url &&
-        (!info.mime || info.mime.startsWith("image/"));
-    })
-    .map(page => {
+  return pages.filter(page => {
+    const info = page.imageinfo?.[0];
+    return info && info.url &&
+      (!info.mime || info.mime.startsWith("image/"));
+  }).map(page => {
+    const info = page.imageinfo[0];
+    const meta = info.extmetadata || {};
 
-      const info = page.imageinfo[0];
-      const meta = info.extmetadata || {};
-
-      return {
-        id:page.pageid,
-        title:safeTitle(page.title),
-        image:info.thumburl || info.url,
-        original:info.url,
-        category:collection.id,
-        categoryName:collection.name,
-        source:"https://commons.wikimedia.org/wiki/" +
-          encodeURIComponent(page.title.replace(/ /g,"_")),
-        artist:cleanText(meta.Artist?.value || ""),
-        license:cleanText(meta.LicenseShortName?.value || "")
-      };
-    });
+    return {
+      id:page.pageid,
+      title:safeTitle(page.title),
+      image:info.thumburl || info.url,
+      original:info.url,
+      category:collection.id,
+      categoryName:collection.name,
+      source:"https://commons.wikimedia.org/wiki/" +
+        encodeURIComponent(page.title.replace(/ /g,"_")),
+      artist:cleanText(meta.Artist?.value || ""),
+      license:cleanText(meta.LicenseShortName?.value || "")
+    };
+  });
 }
 
 function renderGallery() {
-
   const term = searchBox.value.toLowerCase().trim();
 
   const filtered = photos.filter(photo => {
-
     const categoryMatch =
       activeCategory === "all" ||
       photo.category === activeCategory;
@@ -527,7 +629,6 @@ function renderGallery() {
   });
 
   gallery.innerHTML = "";
-
   countBox.textContent = filtered.length + " photographs";
 
   if (!filtered.length) {
@@ -539,7 +640,6 @@ function renderGallery() {
   const fragment = document.createDocumentFragment();
 
   filtered.forEach(photo => {
-
     const card = document.createElement("article");
     card.className = "photo";
 
@@ -568,7 +668,6 @@ function renderGallery() {
     card.append(img,info);
 
     card.addEventListener("click", () => {
-
       document.getElementById("lightboxImage").src = photo.original;
       document.getElementById("lightboxImage").alt = photo.title;
 
@@ -586,7 +685,6 @@ function renderGallery() {
       link.textContent = "View source and licence";
 
       caption.append(titleText,link);
-
       document.getElementById("lightbox").classList.add("open");
     });
 
@@ -597,16 +695,13 @@ function renderGallery() {
 }
 
 async function loadPhotos() {
-
   let completed = 0;
   let errors = 0;
 
   statusBox.style.display = "block";
 
   const jobs = collections.map(async collection => {
-
     try {
-
       const results = await fetchCollection(collection);
 
       results.forEach(photo => {
@@ -614,24 +709,18 @@ async function loadPhotos() {
           photos.push(photo);
         }
       });
-
     } catch (error) {
-
       errors++;
       console.error("Photo API error:",collection.name,error);
-
     }
 
     completed++;
 
-    progress.style.width =
+    progressBar.style.width =
       (completed / collections.length * 100) + "%";
 
-    countBox.textContent =
-      photos.length + " photographs found";
-
+    countBox.textContent = photos.length + " photographs found";
     renderGallery();
-
   });
 
   await Promise.all(jobs);
@@ -639,11 +728,9 @@ async function loadPhotos() {
   statusBox.style.display = "none";
 
   if (!photos.length) {
-
     statusBox.style.display = "block";
     statusBox.textContent =
       "No photographs could be loaded. Please refresh and try again.";
-
   }
 
   renderGallery();
@@ -653,20 +740,15 @@ async function loadPhotos() {
 }
 
 document.querySelectorAll(".category-btn").forEach(button => {
-
   button.addEventListener("click", () => {
-
     document.querySelectorAll(".category-btn").forEach(btn => {
       btn.classList.remove("active");
     });
 
     button.classList.add("active");
     activeCategory = button.dataset.category;
-
     renderGallery();
-
   });
-
 });
 
 searchBox.addEventListener("input",renderGallery);
