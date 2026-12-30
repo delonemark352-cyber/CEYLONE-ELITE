@@ -39,9 +39,7 @@
   --muted:#68736b;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 html {
   scroll-behavior:smooth;
@@ -60,13 +58,9 @@ a {
   text-decoration:none;
 }
 
-button,
-input,
-select {
-  font:inherit;
-}
+button,input,select { font:inherit; }
 
-/* PREMIUM STICKY HEADER */
+/* HEADER */
 
 .site-header {
   min-height:82px;
@@ -95,9 +89,7 @@ select {
   flex-shrink:0;
 }
 
-.brand b {
-  color:var(--gold);
-}
+.brand b { color:var(--gold); }
 
 .brand small {
   display:block;
@@ -115,7 +107,7 @@ select {
   display:grid;
   place-items:center;
   font-size:17px;
-  transition:background .3s ease,color .3s ease;
+  transition:background .3s,color .3s;
 }
 
 .brand:hover .brand-mark {
@@ -134,7 +126,7 @@ select {
   position:relative;
   padding:10px 0;
   color:#f5f1e8;
-  transition:color .3s ease;
+  transition:color .3s;
 }
 
 .main-nav a::after {
@@ -145,16 +137,11 @@ select {
   width:0;
   height:1px;
   background:var(--gold);
-  transition:width .3s ease;
+  transition:width .3s;
 }
 
-.main-nav a:hover {
-  color:var(--gold);
-}
-
-.main-nav a:hover::after {
-  width:100%;
-}
+.main-nav a:hover { color:var(--gold); }
+.main-nav a:hover::after { width:100%; }
 
 .menu-toggle {
   display:none;
@@ -168,7 +155,7 @@ select {
   cursor:pointer;
 }
 
-/* HERO SLIDER */
+/* HERO */
 
 .hero {
   min-height:650px;
@@ -197,9 +184,7 @@ select {
   transition:opacity 1.2s ease;
 }
 
-.hero-slide.active {
-  opacity:1;
-}
+.hero-slide.active { opacity:1; }
 
 .hero-slide:first-child {
   background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
@@ -234,14 +219,8 @@ select {
 }
 
 @keyframes heroReveal {
-  from {
-    opacity:0;
-    transform:translateY(22px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
 .eyebrow {
@@ -253,7 +232,8 @@ select {
 
 .hero h1 {
   font:clamp(55px,8vw,100px)/.95 "Cormorant Garamond",serif;
-  margin:25px 0;
+  margin:22px 0;
+  max-width:700px;
 }
 
 .hero h1 em,
@@ -266,22 +246,22 @@ select {
 }
 
 .hero-lead {
-  max-width:570px;
+  max-width:510px;
   color:#f0eee6;
-  line-height:1.9;
-  font-size:14px;
+  line-height:1.8;
+  font-size:13px;
 }
 
 .gold-button {
   display:inline-block;
-  margin-top:25px;
+  margin-top:22px;
   background:var(--gold);
   color:#10251d;
   padding:16px 24px;
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
-  transition:all .3s ease;
+  transition:all .3s;
 }
 
 .gold-button:hover {
@@ -290,9 +270,7 @@ select {
   box-shadow:0 8px 22px rgba(0,0,0,.2);
 }
 
-.gold-button span {
-  margin-left:22px;
-}
+.gold-button span { margin-left:22px; }
 
 .hero-note {
   position:absolute;
@@ -320,7 +298,7 @@ select {
   border:0;
   background:#ffffff70;
   cursor:pointer;
-  transition:background .3s ease,width .3s ease;
+  transition:background .3s,width .3s;
 }
 
 .hero-dot.active {
@@ -384,7 +362,7 @@ select {
   color:#24362d;
   font:13px "DM Sans",sans-serif;
   outline:none;
-  transition:border-color .3s ease,box-shadow .3s ease;
+  transition:border-color .3s,box-shadow .3s;
 }
 
 .filters input:focus,
@@ -393,14 +371,8 @@ select {
   box-shadow:0 0 0 3px rgba(201,169,110,.13);
 }
 
-.filters input {
-  flex:1;
-  min-width:0;
-}
-
-.filters select {
-  min-width:200px;
-}
+.filters input { flex:1; min-width:0; }
+.filters select { min-width:200px; }
 
 .destination-grid {
   display:grid;
@@ -415,7 +387,7 @@ select {
   border:1px solid #e8e2d6;
   border-radius:5px;
   box-shadow:0 5px 18px rgba(20,43,29,.05);
-  transition:transform .35s ease,box-shadow .35s ease;
+  transition:transform .35s,box-shadow .35s;
 }
 
 .destination-card:hover {
@@ -429,7 +401,7 @@ select {
   display:block;
   object-fit:cover;
   background:#d8dfd5;
-  transition:transform .6s ease;
+  transition:transform .6s;
 }
 
 .destination-card:hover .destination-photo {
@@ -460,7 +432,7 @@ select {
   line-height:1.7;
 }
 
-/* HOMEPAGE PHOTO GALLERY */
+/* PHOTO GALLERY */
 
 .home-gallery {
   background:var(--green);
@@ -511,9 +483,7 @@ select {
   transition:transform .5s;
 }
 
-.home-gallery-card:hover img {
-  transform:scale(1.08);
-}
+.home-gallery-card:hover img { transform:scale(1.08); }
 
 .home-gallery-card span {
   position:absolute;
@@ -539,7 +509,7 @@ select {
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
-  transition:all .3s ease;
+  transition:all .3s;
 }
 
 .home-gallery-button:hover {
@@ -552,104 +522,6 @@ select {
   color:#d0d8d1;
   font-size:12px;
   margin-top:20px;
-}
-
-/* LUXURY HOTELS & RESORTS */
-
-.home-hotels {
-  background:var(--green);
-  padding:85px 6%;
-}
-
-.home-hotels-inner {
-  max-width:1350px;
-  margin:auto;
-}
-
-.hotel-feature {
-  min-height:570px;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(3,20,14,.62),
-      rgba(3,20,14,.34),
-      rgba(3,20,14,.62)
-    ),
-    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90")
-    center/cover no-repeat;
-}
-
-.hotel-feature::before {
-  content:"";
-  position:absolute;
-  inset:18px;
-  border:1px solid rgba(226,197,142,.65);
-  pointer-events:none;
-}
-
-.hotel-feature-content {
-  position:relative;
-  z-index:1;
-  max-width:780px;
-  padding:65px 28px;
-}
-
-.hotel-eyebrow {
-  color:#e2c58e;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:4px;
-}
-
-.hotel-feature h2 {
-  font:clamp(48px,7vw,88px)/.98 "Cormorant Garamond",serif;
-  margin:24px 0;
-  color:white;
-}
-
-.hotel-feature h2 em {
-  color:#e2c58e;
-  font-weight:400;
-}
-
-.hotel-feature-description {
-  max-width:590px;
-  margin:0 auto;
-  color:#f2eee5;
-  font-size:14px;
-  line-height:2;
-}
-
-.hotel-divider {
-  width:65px;
-  height:1px;
-  background:var(--gold);
-  margin:28px auto;
-}
-
-.hotel-explore-button {
-  display:inline-block;
-  margin-top:12px;
-  padding:18px 34px;
-  background:var(--gold);
-  color:#092820;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  transition:all .3s ease;
-}
-
-.hotel-explore-button:hover {
-  background:#f1dfbb;
-  transform:translateY(-3px);
-  box-shadow:0 8px 22px rgba(0,0,0,.2);
 }
 
 /* EXPERIENCES */
@@ -680,12 +552,10 @@ select {
   height:100%;
   object-fit:cover;
   object-position:center;
-  transition:transform .6s ease;
+  transition:transform .6s;
 }
 
-.experience-visual:hover img {
-  transform:scale(1.05);
-}
+.experience-visual:hover img { transform:scale(1.05); }
 
 .experience-visual::after {
   content:"";
@@ -728,9 +598,7 @@ select {
   line-height:1.7;
 }
 
-.experience-page-action {
-  margin-top:28px;
-}
+.experience-page-action { margin-top:28px; }
 
 .experience-page-button {
   display:inline-block;
@@ -740,7 +608,7 @@ select {
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
-  transition:all .3s ease;
+  transition:all .3s;
 }
 
 .experience-page-button:hover {
@@ -750,9 +618,7 @@ select {
 
 /* LUXURY STAYS */
 
-.stay-section {
-  text-align:center;
-}
+.stay-section { text-align:center; }
 
 .stay-copy {
   max-width:700px;
@@ -772,7 +638,7 @@ select {
   padding:14px 20px;
   font-size:11px;
   color:#755b31;
-  transition:all .3s ease;
+  transition:all .3s;
 }
 
 .outline-link:hover {
@@ -796,9 +662,7 @@ select {
   text-align:center;
 }
 
-.newsletter h2 {
-  color:var(--green);
-}
+.newsletter h2 { color:var(--green); }
 
 /* FOOTER */
 
@@ -809,9 +673,7 @@ select {
   padding:45px 20px;
 }
 
-.brand-footer {
-  justify-content:center;
-}
+.brand-footer { justify-content:center; }
 
 .footer>p {
   color:#b8c1b9;
@@ -828,13 +690,8 @@ select {
   font-size:11px;
 }
 
-.footer-links a {
-  transition:color .3s ease;
-}
-
-.footer-links a:hover {
-  color:var(--gold);
-}
+.footer-links a { transition:color .3s; }
+.footer-links a:hover { color:var(--gold); }
 
 .footer>small {
   color:#8c9b90;
@@ -844,18 +701,9 @@ select {
 /* TABLET */
 
 @media(max-width:900px) {
-  .main-nav {
-    gap:12px;
-    font-size:11px;
-  }
-
-  .home-gallery-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .destination-grid {
-    gap:16px;
-  }
+  .main-nav { gap:12px; font-size:11px; }
+  .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .destination-grid { gap:16px; }
 }
 
 /* MOBILE */
@@ -866,18 +714,14 @@ select {
     padding:12px 5%;
   }
 
-  .brand {
-    font-size:20px;
-  }
+  .brand { font-size:20px; }
 
   .brand-mark {
     width:39px;
     height:39px;
   }
 
-  .menu-toggle {
-    display:block;
-  }
+  .menu-toggle { display:block; }
 
   .main-nav {
     display:none;
@@ -896,88 +740,36 @@ select {
     font-size:13px;
   }
 
-  .main-nav.open {
-    display:flex;
-  }
-
-  .main-nav a {
-    padding:12px 0;
-  }
-
-  .main-nav a::after {
-    display:none;
-  }
+  .main-nav.open { display:flex; }
+  .main-nav a { padding:12px 0; }
+  .main-nav a::after { display:none; }
 
   .hero {
     min-height:570px;
     padding:60px 7%;
   }
 
-  .hero-controls {
-    left:7%;
-  }
+  .hero-controls { left:7%; }
 
   .hero-note {
     right:7%;
     font-size:8px;
   }
 
-  .section-wrap {
-    padding:65px 20px;
-  }
-
-  .section-head {
-    display:block;
-  }
+  .section-wrap { padding:65px 20px; }
+  .section-head { display:block; }
 
   .destination-grid {
     grid-template-columns:1fr 1fr;
     gap:14px;
   }
 
-  .destination-photo {
-    height:175px;
-  }
+  .destination-photo { height:175px; }
+  .card-copy { padding:15px; }
+  .card-copy h3 { font-size:24px; }
 
-  .card-copy {
-    padding:15px;
-  }
-
-  .card-copy h3 {
-    font-size:24px;
-  }
-
-  .filters {
-    flex-direction:column;
-  }
-
-  .filters select {
-    width:100%;
-  }
-
-  .home-hotels {
-    padding:55px 18px;
-  }
-
-  .hotel-feature {
-    min-height:480px;
-  }
-
-  .hotel-feature::before {
-    inset:12px;
-  }
-
-  .hotel-feature-content {
-    padding:55px 22px;
-  }
-
-  .hotel-feature-description {
-    font-size:13px;
-  }
-
-  .hotel-explore-button {
-    padding:16px 22px;
-  }
+  .filters { flex-direction:column; }
+  .filters select { width:100%; }
 
   .feature-band {
     grid-template-columns:1fr;
@@ -990,49 +782,25 @@ select {
     margin-bottom:25px;
   }
 
-  .home-gallery {
-    padding:65px 18px;
-  }
-
-  .home-gallery-card {
-    height:185px;
-  }
+  .home-gallery { padding:65px 18px; }
+  .home-gallery-card { height:185px; }
 }
 
 /* SMALL MOBILE */
 
 @media(max-width:440px) {
-  .destination-grid {
-    grid-template-columns:1fr;
-  }
-
-  .destination-photo {
-    height:220px;
-  }
-
-  .home-gallery-card {
-    height:155px;
-  }
-
-  .experience-visual {
-    height:200px;
-  }
-
-  .hero h1 {
-    font-size:55px;
-  }
-
-  .footer-links {
-    gap:15px;
-  }
+  .destination-grid { grid-template-columns:1fr; }
+  .destination-photo { height:220px; }
+  .home-gallery-card { height:155px; }
+  .experience-visual { height:200px; }
+  .hero h1 { font-size:55px; }
+  .footer-links { gap:15px; }
 }
 
 /* ACCESSIBILITY */
 
 @media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
+  *,*::before,*::after {
     scroll-behavior:auto!important;
     animation:none!important;
     transition:none!important;
@@ -1044,7 +812,7 @@ select {
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html">
+  <a class="brand" href="./index.html">
     <span class="brand-mark">CE</span>
     <span>CEYLON <b>ÉLITE</b>
       <small>DISCOVER THE EXTRAORDINARY</small>
@@ -1056,14 +824,15 @@ select {
   <nav class="main-nav">
     <a href="#destinations">Destinations</a>
     <a href="#photo-gallery">Photo Gallery</a>
-    <a href="#hotels">Hotels &amp; Resorts</a>
-    <a href="experiences.html">Experiences</a>
-    <a href="#stays">Luxury stays</a>
+    <a href="./experiences.html">Experiences</a>
+    <a href="./luxury-stays.html">Luxury Stays</a>
     <a href="#about">Our approach</a>
   </nav>
 </header>
 
 <main>
+
+<!-- PREMIUM HERO -->
 
 <section class="hero">
 
@@ -1074,53 +843,75 @@ select {
   </div>
 
   <div class="hero-copy">
-    <p class="eyebrow" id="hero-eyebrow">THE TEA COUNTRY · SRI LANKA</p>
 
-    <h1 id="hero-title">Discover the <em>Extraordinary.</em></h1>
+    <p class="eyebrow" id="hero-eyebrow">
+      THE BEAUTY OF SRI LANKA
+    </p>
+
+    <h1 id="hero-title">
+      Discover <em>Sri Lanka.</em>
+    </h1>
 
     <p class="hero-lead" id="hero-description">
-      Wander through emerald tea gardens, discover timeless traditions
-      and experience the extraordinary beauty of Sri Lanka's highlands.
+      Explore the extraordinary beauty of our island.
     </p>
 
     <a class="gold-button" href="#destinations">
       Explore Sri Lanka <span>→</span>
     </a>
+
   </div>
 
   <div class="hero-controls" aria-label="Choose hero photograph">
-    <button class="hero-dot active" aria-label="Show tea plantation photograph" data-slide="0"></button>
+    <button class="hero-dot active" aria-label="Show first photograph" data-slide="0"></button>
     <button class="hero-dot" aria-label="Show second photograph" data-slide="1"></button>
     <button class="hero-dot" aria-label="Show third photograph" data-slide="2"></button>
   </div>
 
   <div class="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
+
 </section>
 
+<!-- INTRO -->
+
 <section class="section-wrap intro" id="about">
+
   <p class="eyebrow">THE CEYLON ÉLITE JOURNEY</p>
+
   <h2>An island of <em>many worlds.</em></h2>
+
   <p>
     Discover Sri Lanka through its remarkable landscapes, living culture,
     ancient cities and beautiful coastlines. Explore each destination
     and find inspiration for your next journey.
   </p>
+
 </section>
 
+<!-- DESTINATIONS -->
+
 <section class="section-wrap" id="destinations">
+
   <div class="section-head">
+
     <div>
       <p class="eyebrow">EXPLORE THE ISLAND</p>
       <h2>Exceptional <em>destinations.</em></h2>
     </div>
+
     <p class="section-desc">
       Explore our destination collection, from celebrated landmarks
       to peaceful coastal escapes.
     </p>
+
   </div>
 
   <div class="filters">
-    <input id="search" type="search" placeholder="Search destinations..." aria-label="Search destinations">
+
+    <input id="search" type="search"
+      placeholder="Search destinations..."
+      aria-label="Search destinations">
+
     <select id="category" aria-label="Filter by category">
       <option value="">All experiences</option>
       <option>Ancient heritage</option>
@@ -1142,23 +933,32 @@ select {
       <option>Northern culture</option>
       <option>Lagoon &amp; marine</option>
     </select>
+
   </div>
 
   <div class="destination-grid" id="destination-grid" aria-live="polite">
     <p>Loading Sri Lanka destinations…</p>
   </div>
+
 </section>
 
+<!-- PHOTO GALLERY -->
+
 <section class="home-gallery" id="photo-gallery">
+
   <div class="home-gallery-inner">
 
     <div class="home-gallery-heading">
+
       <p class="eyebrow">THE BEAUTY OF SRI LANKA</p>
+
       <h2>Island <em>Photo Collection.</em></h2>
+
       <p>
         Explore breathtaking landscapes, beautiful beaches,
         rich culture and unforgettable moments across Sri Lanka.
       </p>
+
     </div>
 
     <div class="home-gallery-grid" id="home-gallery-grid">
@@ -1170,52 +970,23 @@ select {
     </p>
 
     <div class="home-gallery-action">
-      <a href="gallery.html" class="home-gallery-button">
+      <a href="./gallery.html" class="home-gallery-button">
         EXPLORE FULL PHOTO GALLERY →
       </a>
     </div>
 
   </div>
+
 </section>
 
-<section class="home-hotels" id="hotels">
-  <div class="home-hotels-inner">
-
-    <div class="hotel-feature">
-      <div class="hotel-feature-content">
-
-        <p class="hotel-eyebrow">
-          STAY SOMEWHERE EXTRAORDINARY
-        </p>
-
-        <h2>
-          Luxury <em>Hotels &amp; Resorts.</em>
-        </h2>
-
-        <div class="hotel-divider"></div>
-
-        <p class="hotel-feature-description">
-          Discover Sri Lanka's remarkable collection of luxury hotels,
-          private villas and beautiful resort escapes. From breathtaking
-          oceanfront retreats to peaceful hideaways surrounded by nature,
-          find your perfect place to stay.
-        </p>
-
-        <a class="hotel-explore-button" href="hotels.html">
-          EXPLORE HOTELS &amp; RESORTS →
-        </a>
-
-      </div>
-    </div>
-
-  </div>
-</section>
+<!-- EXPERIENCES -->
 
 <section class="feature-band" id="experiences">
 
   <div>
 
     <div class="experience-visual">
+
       <img
         src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
         alt="Beautiful scenic landscape representing Sri Lanka travel experiences"
@@ -1223,9 +994,11 @@ select {
         width="1200"
         height="700"
       >
+
       <span class="experience-visual-caption">
         Discover the beauty of Sri Lanka
       </span>
+
     </div>
 
     <p class="eyebrow">BEYOND THE ORDINARY</p>
@@ -1247,6 +1020,7 @@ select {
   </div>
 
   <div class="experience-list">
+
     <article>
       <span>01</span>
       <div>
@@ -1254,6 +1028,7 @@ select {
         <p>Ancient cities, sacred places and stories shaped over centuries.</p>
       </div>
     </article>
+
     <article>
       <span>02</span>
       <div>
@@ -1261,6 +1036,7 @@ select {
         <p>Golden beaches, ocean views and laid-back seaside towns.</p>
       </div>
     </article>
+
     <article>
       <span>03</span>
       <div>
@@ -1268,62 +1044,93 @@ select {
         <p>Highland landscapes, forest trails and responsible wildlife encounters.</p>
       </div>
     </article>
+
   </div>
 
 </section>
 
+<!-- LUXURY STAYS -->
+
 <section class="section-wrap stay-section" id="stays">
+
   <p class="eyebrow">REST, REFINED</p>
+
   <h2>Discover <em>luxury stays.</em></h2>
+
   <p class="stay-copy">
     Find inspiration for memorable stays across Sri Lanka,
     from intimate boutique retreats to distinctive coastal and
-    highland hideaways. Always confirm facilities and availability
-    directly with each property.
+    highland hideaways. Explore our visual collection of beautiful
+    luxury spaces, pools, interiors and extraordinary destinations.
   </p>
+
   <div class="stay-links">
-    <a class="outline-link" href="https://www.srilanka.travel/" target="_blank" rel="noopener">Sri Lanka Travel</a>
-    <a class="outline-link" href="#destinations">Explore destinations</a>
+
+    <a class="outline-link" href="./luxury-stays.html">
+      EXPLORE LUXURY PHOTO GALAXY →
+    </a>
+
+    <a class="outline-link" href="#destinations">
+      EXPLORE DESTINATIONS
+    </a>
+
   </div>
+
   <p class="small-note">
     Accommodation details and availability should be verified with providers before booking.
   </p>
+
 </section>
 
+<!-- NEWSLETTER -->
+
 <section class="newsletter">
+
   <p class="eyebrow">YOUR ISLAND INSPIRATION</p>
+
   <h2>Let the journey <em>begin.</em></h2>
+
   <p>Discover the extraordinary. Explore Sri Lanka.</p>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
-  <a class="brand brand-footer" href="index.html">
+
+  <a class="brand brand-footer" href="./index.html">
     <span class="brand-mark">CE</span>
     <span>CEYLON <b>ÉLITE</b>
       <small>DISCOVER THE EXTRAORDINARY</small>
     </span>
   </a>
+
   <p>Showcasing the beauty of Sri Lanka to the world.</p>
+
   <div class="footer-links">
     <a href="#destinations">Destinations</a>
     <a href="#photo-gallery">Photo Gallery</a>
-    <a href="#hotels">Hotels &amp; Resorts</a>
-    <a href="experiences.html">Experiences</a>
-    <a href="#stays">Luxury stays</a>
+    <a href="./experiences.html">Experiences</a>
+    <a href="./luxury-stays.html">Luxury Stays</a>
   </div>
+
   <small>
     © <span id="year"></span> CEYLON ÉLITE ·
     Discover the Extraordinary – Explore Sri Lanka.
   </small>
+
 </footer>
 
 <script src="scripts/app.js" defer></script>
 
 <script>
+
 /* HERO PHOTO SLIDER */
+
 (function () {
+
   const slides = document.querySelectorAll(".hero-slide");
   const dots = document.querySelectorAll(".hero-dot");
   const eyebrow = document.getElementById("hero-eyebrow");
@@ -1332,19 +1139,19 @@ select {
 
   const content = [
     {
-      eyebrow:"THE TEA COUNTRY · SRI LANKA",
-      title:"Discover the <em>Extraordinary.</em>",
-      description:"Wander through emerald tea gardens, discover timeless traditions and experience the extraordinary beauty of Sri Lanka's highlands."
+      eyebrow:"THE BEAUTY OF SRI LANKA",
+      title:"Discover <em>Sri Lanka.</em>",
+      description:"Explore the extraordinary beauty of our island."
     },
     {
       eyebrow:"MISTY MORNINGS · ISLAND BEAUTY",
       title:"Find your <em>Serenity.</em>",
-      description:"Explore breathtaking natural scenery, peaceful landscapes and the unforgettable beauty of the island."
+      description:"Discover breathtaking natural scenery and peaceful landscapes."
     },
     {
       eyebrow:"A WORLD OF DISCOVERY · SRI LANKA",
       title:"Experience <em>Wonder.</em>",
-      description:"From lush green landscapes to beautiful coastal escapes, discover a destination full of extraordinary moments."
+      description:"From lush green landscapes to beautiful coastal escapes, explore Sri Lanka."
     }
   ];
 
@@ -1352,6 +1159,7 @@ select {
   let timer;
 
   function showSlide(index) {
+
     current = index;
 
     slides.forEach((slide, i) => {
@@ -1365,30 +1173,41 @@ select {
     eyebrow.textContent = content[index].eyebrow;
     title.innerHTML = content[index].title;
     description.textContent = content[index].description;
+
   }
 
   function startSlider() {
+
     clearInterval(timer);
+
     timer = setInterval(() => {
       showSlide((current + 1) % slides.length);
     }, 6500);
+
   }
 
   dots.forEach(dot => {
+
     dot.addEventListener("click", () => {
       showSlide(Number(dot.dataset.slide));
       startSlider();
     });
+
   });
 
   showSlide(0);
   startSlider();
+
 })();
 
+
 /* HOMEPAGE PHOTO GALLERY */
+
 (async function loadHomeGallery() {
+
   const grid = document.getElementById("home-gallery-grid");
   const status = document.getElementById("home-gallery-status");
+
   const API = "https://commons.wikimedia.org/w/api.php";
 
   const searches = [
@@ -1403,6 +1222,7 @@ select {
   ];
 
   async function getPhoto(item) {
+
     const params = new URLSearchParams({
       action:"query",
       generator:"search",
@@ -1417,16 +1237,22 @@ select {
     });
 
     const response = await fetch(API + "?" + params.toString());
-    if (!response.ok) throw new Error("Photo service unavailable");
+
+    if (!response.ok) {
+      throw new Error("Photo service unavailable");
+    }
 
     const data = await response.json();
     const pages = Object.values(data.query?.pages || {});
 
     const valid = pages.filter(page => {
+
       const info = page.imageinfo?.[0];
+
       return info &&
         (info.thumburl || info.url) &&
         (!info.mime || info.mime.startsWith("image/"));
+
     });
 
     if (!valid.length) return null;
@@ -1437,9 +1263,11 @@ select {
       name:item.name,
       url:info.thumburl || info.url
     };
+
   }
 
   try {
+
     const results = await Promise.allSettled(
       searches.map(item => getPhoto(item))
     );
@@ -1452,11 +1280,14 @@ select {
     grid.replaceChildren();
 
     photos.forEach(photo => {
+
       const card = document.createElement("a");
+
       card.className = "home-gallery-card";
-      card.href = "gallery.html";
+      card.href = "./gallery.html";
 
       const img = document.createElement("img");
+
       img.src = photo.url;
       img.alt = photo.name + " - Sri Lanka";
       img.loading = "lazy";
@@ -1466,6 +1297,7 @@ select {
 
       card.append(img, title);
       grid.appendChild(card);
+
     });
 
     status.textContent = photos.length
@@ -1473,38 +1305,60 @@ select {
       : "Please visit our full gallery to explore photographs.";
 
   } catch (error) {
+
     console.error("Homepage gallery error:", error);
+
     status.textContent =
       "Our photographs are temporarily unavailable. Please visit the full gallery.";
+
   }
+
 })();
 
+
 /* MOBILE NAVIGATION */
+
 document.addEventListener("DOMContentLoaded", function () {
+
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
 
   if (toggle && nav) {
+
     toggle.addEventListener("click", function () {
+
       const isOpen = nav.classList.toggle("open");
+
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       toggle.textContent = isOpen ? "×" : "☰";
+
     });
 
     nav.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", function () {
+
         nav.classList.remove("open");
+
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open menu");
         toggle.textContent = "☰";
+
       });
+
     });
+
   }
 
   const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
 });
+
 </script>
 
 </body>
