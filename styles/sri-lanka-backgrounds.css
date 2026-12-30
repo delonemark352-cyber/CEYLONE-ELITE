@@ -1,1 +1,114 @@
 
+
+/* =====================================
+   CEYLON ÉLITE
+   SRI LANKA LUXURY BACKGROUNDS
+===================================== */
+
+:root {
+  --ceylon-green: #092820;
+  --ceylon-gold: #c6a66b;
+  --ceylon-ivory: #f7f5ef;
+}
+
+/* COMMON BACKGROUND */
+
+body.home-page,
+body.experiences-page,
+body.stays-page,
+body.gallery-page {
+  background-color: var(--ceylon-ivory);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* HOME - SIGIRIYA & ISLAND NATURE */
+
+body.home-page {
+  background-image:
+    linear-gradient(
+      rgba(247,245,239,.91),
+      rgba(247,245,239,.94)
+    ),
+    url("https://images.unsplash.com/photo-1588598198321-9735fd5f7f8e?auto=format&fit=crop&w=2000&q=85");
+}
+
+/* EXPERIENCES - ELLA & GREEN HIGHLANDS */
+
+body.experiences-page {
+  background-image:
+    linear-gradient(
+      rgba(247,245,239,.89),
+      rgba(247,245,239,.94)
+    ),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85");
+}
+
+/* LUXURY STAYS - TROPICAL VILLAS */
+
+body.stays-page {
+  background-image:
+    linear-gradient(
+      rgba(247,245,239,.90),
+      rgba(247,245,239,.95)
+    ),
+    url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85");
+}
+
+/* GALLERY - SRI LANKAN NATURE */
+
+body.gallery-page {
+  background-image:
+    linear-gradient(
+      rgba(247,245,239,.89),
+      rgba(247,245,239,.95)
+    ),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85");
+}
+
+/* LUXURY SECTION DETAILS */
+
+body.home-page main,
+body.experiences-page main,
+body.stays-page main,
+body.gallery-page main {
+  position: relative;
+}
+
+body.home-page section,
+body.experiences-page section,
+body.stays-page section,
+body.gallery-page section {
+  position: relative;
+}
+
+/* SUBTLE GOLD DECORATION */
+
+.ceylon-section-label {
+  color: var(--ceylon-gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* LUXURY GOLD DIVIDER */
+
+.ceylon-divider {
+  width: 65px;
+  height: 2px;
+  background: var(--ceylon-gold);
+  margin: 20px auto;
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 768px) {
+  body.home-page,
+  body.experiences-page,
+  body.stays-page,
+  body.gallery-page {
+    background-attachment: scroll;
+    background-size: auto 100%;
+  }
+}
