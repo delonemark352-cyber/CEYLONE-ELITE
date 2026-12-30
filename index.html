@@ -342,94 +342,9 @@ a { color:inherit; text-decoration:none; }
   margin-top:20px;
 }
 
-/* HOMEPAGE HOTEL PHOTO FEATURE */
-.home-hotels {
-  background:var(--green);
-  padding:85px 6%;
-}
-.home-hotels-inner {
-  max-width:1350px;
-  margin:auto;
-}
-.hotel-feature {
-  min-height:570px;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:white;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(3,20,14,.62),
-      rgba(3,20,14,.34),
-      rgba(3,20,14,.62)
-    ),
-    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90")
-    center/cover no-repeat;
-}
-.hotel-feature::before {
-  content:"";
-  position:absolute;
-  inset:18px;
-  border:1px solid rgba(226,197,142,.65);
-  pointer-events:none;
-}
-.hotel-feature-content {
-  position:relative;
-  z-index:1;
-  max-width:780px;
-  padding:65px 28px;
-}
-.hotel-eyebrow {
-  color:#e2c58e;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:4px;
-}
-.hotel-feature h2 {
-  font:clamp(48px,7vw,88px)/.98 "Cormorant Garamond",serif;
-  margin:24px 0;
-  color:white;
-}
-.hotel-feature h2 em {
-  color:#e2c58e;
-  font-weight:400;
-}
-.hotel-feature-description {
-  max-width:590px;
-  margin:0 auto;
-  color:#f2eee5;
-  font-size:14px;
-  line-height:2;
-}
-.hotel-divider {
-  width:65px;
-  height:1px;
-  background:var(--gold);
-  margin:28px auto;
-}
-.hotel-explore-button {
-  display:inline-block;
-  margin-top:12px;
-  padding:18px 34px;
-  background:var(--gold);
-  color:#092820;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  transition:background .3s,transform .3s;
-}
-.hotel-explore-button:hover {
-  background:#f1dfbb;
-  transform:translateY(-3px);
-}
-
 /* LUXURY POOL AREA */
 .home-luxury-pool {
-  padding:0 6% 85px;
+  padding:85px 6%;
   background:var(--green);
 }
 .home-luxury-pool-inner {
@@ -626,14 +541,8 @@ a { color:inherit; text-decoration:none; }
   .card-copy h3 { font-size:24px; }
   .filters { flex-direction:column; }
   .filters select { width:100%; }
-  .home-hotels { padding:55px 18px; }
-  .hotel-feature { min-height:480px; }
-  .hotel-feature::before { inset:12px; }
-  .hotel-feature-content { padding:55px 22px; }
-  .hotel-feature-description { font-size:13px; }
-  .hotel-explore-button { padding:16px 22px; }
 
-  .home-luxury-pool { padding:0 18px 55px; }
+  .home-luxury-pool { padding:55px 18px; }
   .pool-feature { min-height:480px; }
   .pool-feature::before { inset:12px; }
   .pool-feature-content { padding:55px 22px; }
@@ -679,7 +588,7 @@ a { color:inherit; text-decoration:none; }
     <a href="#photo-gallery">Photo Gallery</a>
     <a href="#luxury-pool">Luxury Escapes</a>
     <a href="experiences.html">Experiences</a>
-    <a href="#stays">Luxury stays</a>
+    <a href="luxury-stays.html">Luxury Photo Galaxy</a>
     <a href="#about">Our approach</a>
   </nav>
 </header>
@@ -795,28 +704,6 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- HOMEPAGE HOTEL PHOTO FEATURE -->
-<section class="home-hotels" id="hotels">
-  <div class="home-hotels-inner">
-    <div class="hotel-feature">
-      <div class="hotel-feature-content">
-        <p class="hotel-eyebrow">STAY SOMEWHERE EXTRAORDINARY</p>
-        <h2>Luxury <em>Hotels &amp; Resorts.</em></h2>
-        <div class="hotel-divider"></div>
-        <p class="hotel-feature-description">
-          Discover Sri Lanka's remarkable collection of luxury hotels,
-          private villas and beautiful resort escapes. From breathtaking
-          oceanfront retreats to peaceful hideaways surrounded by nature,
-          find your perfect place to stay.
-        </p>
-        <a class="hotel-explore-button" href="luxury-stays.html">
-          EXPLORE LUXURY PHOTO GALLERY →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- LUXURY POOL AREA -->
 <section class="home-luxury-pool" id="luxury-pool">
   <div class="home-luxury-pool-inner">
@@ -831,7 +718,7 @@ a { color:inherit; text-decoration:none; }
           of serenity in the beauty of Sri Lanka.
         </p>
         <a class="pool-explore-button" href="luxury-stays.html">
-          EXPLORE LUXURY STAYS →
+          EXPLORE LUXURY PHOTO GALAXY →
         </a>
       </div>
     </div>
@@ -880,17 +767,17 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- LUXURY STAYS -->
+<!-- LUXURY STAYS LINK -->
 <section class="section-wrap stay-section" id="stays">
   <p class="eyebrow">REST, REFINED</p>
   <h2>Discover <em>luxury stays.</em></h2>
   <p class="stay-copy">
     Find inspiration for memorable stays across Sri Lanka,
     from intimate boutique retreats to distinctive coastal and
-    highland hideaways. Always confirm facilities and availability
-    directly with each property.
+    highland hideaways. Explore our Luxury Photo Galaxy.
   </p>
   <div class="stay-links">
+    <a class="outline-link" href="luxury-stays.html">EXPLORE LUXURY PHOTO GALAXY →</a>
     <a class="outline-link" href="https://www.srilanka.travel/" target="_blank" rel="noopener">Sri Lanka Travel</a>
     <a class="outline-link" href="#destinations">Explore destinations</a>
   </div>
@@ -920,7 +807,7 @@ a { color:inherit; text-decoration:none; }
     <a href="#photo-gallery">Photo Gallery</a>
     <a href="#luxury-pool">Luxury Escapes</a>
     <a href="experiences.html">Experiences</a>
-    <a href="#stays">Luxury stays</a>
+    <a href="luxury-stays.html">Luxury Photo Galaxy</a>
   </div>
   <small>
     © <span id="year"></span> CEYLON ÉLITE ·
