@@ -35,8 +35,7 @@ styles.textContent = `
   cursor:zoom-in;
   transition:transform .5s;
 }
-.hotel-card:hover .hotel-card-photo img {
-  transform:scale(1.04);
+
 }
 .hotel-card-photo:after {
   content:"";
