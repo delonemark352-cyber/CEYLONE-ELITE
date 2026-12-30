@@ -11,88 +11,136 @@ let hotels = [];
 
 const styles = document.createElement("style");
 styles.textContent = `
+.hotel-card {
+  background:#17332b;
+  border:1px solid rgba(201,171,112,.45);
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.12);
+  transition:transform .3s,box-shadow .3s;
+}
+.hotel-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(0,0,0,.2);
+}
 .hotel-card-photo {
   position:relative;
-  height:260px;
+  height:270px;
   overflow:hidden;
-  background:#18251f;
+  background:#172b25;
 }
 .hotel-card-photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+  width:100%;height:100%;
+  object-fit:cover;display:block;
   cursor:zoom-in;
+  transition:transform .5s;
+}
+.hotel-card:hover .hotel-card-photo img {
+  transform:scale(1.04);
 }
 .hotel-card-photo:after {
   content:"";
-  position:absolute;
-  inset:35% 0 0;
+  position:absolute;inset:35% 0 0;
   background:linear-gradient(transparent,rgba(0,0,0,.85));
   pointer-events:none;
 }
 .hotel-card-photo h3 {
-  position:absolute;
-  z-index:2;
-  bottom:15px;
-  left:16px;
-  right:12px;
-  color:#fff;
-  font-size:21px;
-  margin:0;
-  text-shadow:0 2px 8px #000;
-}
-.hotel-gallery {
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:12px 0;
-}
-.hotel-gallery img {
-  width:105px;
-  height:78px;
-  object-fit:cover;
-  border-radius:6px;
-  cursor:zoom-in;
-  flex-shrink:0;
+  position:absolute;z-index:2;
+  bottom:17px;left:18px;right:15px;
+  color:#f0d49a;font-family:Georgia,serif;
+  font-size:23px;font-weight:500;
+  margin:0;text-shadow:0 2px 8px #000;
 }
 .hotel-no-photo {
-  height:260px;
-  display:grid;
-  place-items:center;
-  color:#e5c77d;
-  background:#18251f;
-  text-align:center;
+  height:100%;
+  display:grid;place-content:center;
+  text-align:center;padding:20px;
+  color:#d9bd83;background:
+  radial-gradient(ellipse at center,#315044,#142820);
+  font-family:Georgia,serif;
+}
+.hotel-card-body {
+  padding:21px;
+  color:#f4eddf;
+  background:#17332b;
+}
+.hotel-card-body p {
+  line-height:1.7;
+  font-size:14px;
+  margin:10px 0;
+  color:#e4dfd2;
+}
+.hotel-card-body .hotel-tagline {
+  color:#d9bd83;
+  font-family:Georgia,serif;
+  font-size:17px;
+}
+.hotel-category-label {
+  color:#d9bd83!important;
+  font-size:11px!important;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hotel-section-title {
+  color:#e6ca91;
+  font-family:Georgia,serif;
+  font-size:17px;
+  margin:20px 0 8px;
+}
+.hotel-tags {
+  display:flex;flex-wrap:wrap;gap:7px;
+  margin:12px 0;
+}
+.hotel-tag {
+  padding:6px 10px;
+  border:1px solid rgba(217,189,131,.4);
+  border-radius:20px;
+  background:#29483c;
+  color:#f0dfbd;
+  font-size:11px;
+}
+.hotel-gallery {
+  display:flex;gap:9px;
+  overflow-x:auto;padding:12px 0;
+}
+.hotel-gallery img {
+  width:110px;height:80px;
+  object-fit:cover;border-radius:7px;
+  cursor:zoom-in;flex-shrink:0;
+}
+.hotel-photo-note {
+  color:#d9bd83!important;font-size:12px!important;
+}
+.hotel-website-link {
+  display:inline-block;
+  margin-top:16px;padding:11px 17px;
+  border-radius:4px;
+  background:#d9bd83;color:#17332b!important;
+  text-decoration:none;font-size:12px;
+  font-weight:bold;letter-spacing:.5px;
+}
+.hotel-website-link:hover {
+  background:#f1dfb7;
 }
 .hotel-viewer {
-  position:fixed;
-  inset:0;
-  z-index:99999;
+  position:fixed;inset:0;z-index:99999;
   background:rgba(0,0,0,.96);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+  display:none;align-items:center;
+  justify-content:center;padding:20px;
 }
 .hotel-viewer img {
-  max-width:95%;
-  max-height:85vh;
+  max-width:95%;max-height:85vh;
   object-fit:contain;
 }
 .hotel-viewer button {
-  position:absolute;
-  top:20px;
-  right:24px;
-  background:#d6b56e;
-  border:0;
-  padding:10px 16px;
-  font-size:20px;
-  cursor:pointer;
+  position:absolute;top:20px;right:24px;
+  background:#d9bd83;color:#17332b;
+  border:0;padding:10px 16px;
+  font-size:20px;cursor:pointer;
 }
-.hotel-photo-note {
-  color:#d6b56e;
-  font-size:13px;
-  padding:8px 0;
+@media(max-width:600px) {
+  .hotel-card-photo {height:225px}
+  .hotel-card-body {padding:16px}
 }
 `;
 document.head.appendChild(styles);
@@ -125,20 +173,35 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeViewer();
 });
 
-function makeImage(src, alt, className = "") {
+function makeImage(src, alt) {
   const img = document.createElement("img");
   img.src = src;
   img.alt = alt;
   img.loading = "lazy";
-  img.className = className;
-
   img.addEventListener("click", () => openViewer(src));
+  img.addEventListener("error", () => img.remove());
+  return img;
+}
 
-  img.addEventListener("error", () => {
-    img.style.display = "none";
+function addSection(parent, heading, items) {
+  if (!Array.isArray(items) || !items.length) return;
+
+  const title = document.createElement("h4");
+  title.className = "hotel-section-title";
+  title.textContent = heading;
+  parent.appendChild(title);
+
+  const tags = document.createElement("div");
+  tags.className = "hotel-tags";
+
+  items.forEach(item => {
+    const tag = document.createElement("span");
+    tag.className = "hotel-tag";
+    tag.textContent = item;
+    tags.appendChild(tag);
   });
 
-  return img;
+  parent.appendChild(tags);
 }
 
 function createCard(hotel) {
@@ -146,7 +209,10 @@ function createCard(hotel) {
   card.className = "hotel-card";
 
   const images = Array.isArray(hotel.images)
-    ? [...new Set(hotel.images.filter(Boolean))]
+    ? [...new Set(hotel.images.filter(url =>
+        typeof url === "string" &&
+        /^https?:\/\//i.test(url)
+      ))].slice(0, 10)
     : [];
 
   const cover = document.createElement("div");
@@ -157,57 +223,76 @@ function createCard(hotel) {
   } else {
     const placeholder = document.createElement("div");
     placeholder.className = "hotel-no-photo";
-    placeholder.textContent = "Official hotel photos coming soon";
+    placeholder.textContent = "CEYLON ÉLITE | Luxury Collection";
     cover.appendChild(placeholder);
   }
 
   const heading = document.createElement("h3");
   heading.textContent = hotel.name;
   cover.appendChild(heading);
-
   card.appendChild(cover);
 
   const body = document.createElement("div");
   body.className = "hotel-card-body";
 
-  const location = document.createElement("p");
-  location.textContent = hotel.location || "";
-
   const category = document.createElement("p");
-  category.textContent = hotel.category || "";
+  category.className = "hotel-category-label";
+  category.textContent = hotel.category || "Luxury Collection";
+  body.appendChild(category);
+
+  const location = document.createElement("p");
+  location.textContent = "⌖ " + (hotel.location || "");
+  body.appendChild(location);
+
+  if (hotel.tagline) {
+    const tagline = document.createElement("p");
+    tagline.className = "hotel-tagline";
+    tagline.textContent = hotel.tagline;
+    body.appendChild(tagline);
+  }
 
   const description = document.createElement("p");
   description.textContent = hotel.description || "";
+  body.appendChild(description);
 
-  body.append(category, location, description);
-
-  if (Array.isArray(hotel.facilities)) {
-    const facilities = document.createElement("p");
-    facilities.textContent = hotel.facilities.join(" • ");
-    body.appendChild(facilities);
+  if (hotel.overview) {
+    const overview = document.createElement("p");
+    overview.textContent = hotel.overview;
+    body.appendChild(overview);
   }
 
+  addSection(body, "HIGHLIGHTS", hotel.highlights);
+  addSection(body, "FACILITIES", hotel.facilities);
+  addSection(body, "EXPERIENCES", hotel.experiences);
+
   if (images.length > 1) {
+    const title = document.createElement("h4");
+    title.className = "hotel-section-title";
+    title.textContent = "PHOTO GALLERY";
+    body.appendChild(title);
+
     const gallery = document.createElement("div");
     gallery.className = "hotel-gallery";
 
-    images.slice(1, 10).forEach(src => {
+    images.slice(1).forEach(src => {
       gallery.appendChild(makeImage(src, hotel.name));
     });
 
     body.appendChild(gallery);
+
     const note = document.createElement("p");
     note.className = "hotel-photo-note";
-    note.textContent = `${images.length} photos`;
+    note.textContent = `${images.length} photographs`;
     body.appendChild(note);
   }
 
   if (hotel.website) {
     const link = document.createElement("a");
+    link.className = "hotel-website-link";
     link.href = hotel.website;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Visit Official Website";
+    link.textContent = "EXPLORE OFFICIAL WEBSITE →";
     body.appendChild(link);
   }
 
@@ -238,19 +323,15 @@ function renderHotels() {
   const location = locationSelect?.value || "";
 
   const filtered = hotels.filter(h => {
-    const matchesSearch =
-      `${h.name} ${h.location} ${h.description}`.toLowerCase().includes(query);
+    const text = `${h.name} ${h.location} ${h.description}`.toLowerCase();
 
-    return matchesSearch &&
+    return text.includes(query) &&
       (!category || h.category === category) &&
       (!location || h.location === location);
   });
 
   grid.replaceChildren();
-
-  filtered.forEach(hotel => {
-    grid.appendChild(createCard(hotel));
-  });
+  filtered.forEach(hotel => grid.appendChild(createCard(hotel)));
 
   status.textContent = `${filtered.length} luxury hotels`;
 }
