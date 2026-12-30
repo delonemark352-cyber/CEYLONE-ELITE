@@ -275,12 +275,14 @@ button,input,select{font:inherit}
   left:10%;
   bottom:28px;
   display:flex;
+  flex-wrap:wrap;
   gap:9px;
+  max-width:75%;
   z-index:3;
 }
 
 .hero-dot{
-  width:28px;
+  width:20px;
   height:3px;
   padding:0;
   border:0;
@@ -291,7 +293,7 @@ button,input,select{font:inherit}
 
 .hero-dot.active{
   background:var(--gold);
-  width:42px;
+  width:32px;
 }
 
 /* INTRO AND DESTINATIONS */
@@ -777,10 +779,20 @@ button,input,select{font:inherit}
     max-width:100%;
   }
 
-  .hero-controls{left:7%}
+  .hero-controls{
+    left:7%;
+    right:7%;
+    bottom:25px;
+    max-width:86%;
+    gap:8px;
+  }
+
+  .hero-dot{width:17px}
+  .hero-dot.active{width:27px}
 
   .hero-note{
     right:7%;
+    bottom:55px;
     font-size:8px;
   }
 
@@ -869,12 +881,18 @@ button,input,select{font:inherit}
 
 <main>
 
-<!-- FOUR PHOTO HERO SLIDER -->
+<!-- TEN PHOTO HERO SLIDER -->
 
 <section class="hero">
 
   <div class="hero-slides" aria-hidden="true">
     <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
@@ -905,6 +923,12 @@ button,input,select{font:inherit}
     <button class="hero-dot" aria-label="Show Ella photograph" data-slide="1"></button>
     <button class="hero-dot" aria-label="Show Galle photograph" data-slide="2"></button>
     <button class="hero-dot" aria-label="Show Mirissa photograph" data-slide="3"></button>
+    <button class="hero-dot" aria-label="Show Nuwara Eliya photograph" data-slide="4"></button>
+    <button class="hero-dot" aria-label="Show Yala photograph" data-slide="5"></button>
+    <button class="hero-dot" aria-label="Show Trincomalee photograph" data-slide="6"></button>
+    <button class="hero-dot" aria-label="Show Anuradhapura photograph" data-slide="7"></button>
+    <button class="hero-dot" aria-label="Show Horton Plains photograph" data-slide="8"></button>
+    <button class="hero-dot" aria-label="Show Arugam Bay photograph" data-slide="9"></button>
   </div>
 
   <div class="hero-note" id="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
@@ -1163,7 +1187,7 @@ button,input,select{font:inherit}
 
 <script>
 
-/* FOUR PHOTO HERO SLIDER */
+/* TEN PHOTO HERO SLIDER */
 
 (function(){
 
@@ -1207,6 +1231,54 @@ button,input,select{font:inherit}
       description:"Find golden shores, turquoise waters and the magic of island life.",
       note:"THE BEAUTY OF THE SOUTHERN COAST",
       query:"Mirissa beach Sri Lanka"
+    },
+
+    {
+      eyebrow:"THE ELEGANCE OF TEA COUNTRY",
+      title:"Discover <em>Nuwara Eliya.</em>",
+      description:"Explore cool mountain air and beautiful tea gardens.",
+      note:"LITTLE ENGLAND OF SRI LANKA",
+      query:"Nuwara Eliya tea plantation Sri Lanka"
+    },
+
+    {
+      eyebrow:"WILD SRI LANKA",
+      title:"Explore <em>Yala.</em>",
+      description:"Discover the island's remarkable wildlife and wilderness.",
+      note:"A WORLD OF WILDLIFE",
+      query:"Yala National Park Sri Lanka"
+    },
+
+    {
+      eyebrow:"THE BEAUTY OF THE EAST",
+      title:"Escape to <em>Trincomalee.</em>",
+      description:"Discover turquoise waters and beautiful eastern shores.",
+      note:"EAST COAST PARADISE",
+      query:"Trincomalee Nilaveli beach Sri Lanka"
+    },
+
+    {
+      eyebrow:"ANCIENT KINGDOMS",
+      title:"Explore <em>Anuradhapura.</em>",
+      description:"Discover sacred heritage and the stories of an ancient kingdom.",
+      note:"THE HERITAGE OF CEYLON",
+      query:"Anuradhapura ancient city Sri Lanka"
+    },
+
+    {
+      eyebrow:"ABOVE THE CLOUDS",
+      title:"Discover <em>Horton Plains.</em>",
+      description:"Experience breathtaking highland scenery and open wilderness.",
+      note:"THE HIGHLANDS OF SRI LANKA",
+      query:"Horton Plains Sri Lanka"
+    },
+
+    {
+      eyebrow:"SURF AND SUNSHINE",
+      title:"Experience <em>Arugam Bay.</em>",
+      description:"Enjoy beautiful beaches and the relaxed spirit of the east coast.",
+      note:"THE SPIRIT OF THE EAST",
+      query:"Arugam Bay Sri Lanka"
     }
 
   ];
