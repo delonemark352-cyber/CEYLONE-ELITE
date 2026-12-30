@@ -341,13 +341,58 @@ function renderHotels() {
   input?.addEventListener("change", renderHotels);
 });
 
+
+async function loadHotelPhotos(hotel) {
+  const params = new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrsearch: `"${hotel.name}" Sri Lanka`,
+    gsrnamespace: "6",
+    gsrlimit: "10",
+    prop: "imageinfo",
+    iiprop: "url",
+    iiurlwidth: "1000",
+    format: "json",
+    origin: "*"
+  });
+
+  try {
+    const response = await fetch(
+      `https://commons.wikimedia.org/w/api.php?${params}`
+    );
+
+    if (!response.ok) return [];
+
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || {});
+
+    return [...new Set(
+      pages
+        .map(page => page.imageinfo?.[0]?.thumburl)
+        .filter(Boolean)
+    )].slice(0, 10);
+  } catch (error) {
+    console.error("Photo search failed:", hotel.name, error);
+    return [];
+  }
+}
+
 fetch(DATA_URL)
   .then(response => {
     if (!response.ok) throw new Error("Hotel data could not load");
     return response.json();
   })
-  .then(data => {
+  .then(async data => {
     hotels = data;
+
+    await Promise.all(
+      hotels.map(async hotel => {
+        if (!hotel.images?.length) {
+          hotel.images = await loadHotelPhotos(hotel);
+        }
+      })
+    );
+
     populateFilters();
     renderHotels();
   })
