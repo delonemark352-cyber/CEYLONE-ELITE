@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luxury Stays | CEYLON ÉLITE</title>
-<meta name="description" content="Explore beautiful luxury hotels, resorts, pools, villas and interiors across Sri Lanka.">
+<meta name="description" content="Explore luxury hotels, resorts, pools, villas and beautiful interiors across Sri Lanka.">
 <meta name="theme-color" content="#092820">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +15,8 @@
 <style>
 :root {
   --green:#092820;
-  --green2:#123c30;
   --gold:#c8a96a;
   --ivory:#f6f2e9;
-  --muted:#a9b6ae;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -121,7 +119,7 @@ main{padding:35px 5% 80px}
   color:#10251d;
 }
 .status{
-  color:var(--muted);
+  color:#a9b6ae;
   font-size:12px;
   margin:15px 0 25px;
 }
@@ -139,8 +137,6 @@ main{padding:35px 5% 80px}
   background:#17362c;
   cursor:pointer;
   overflow:hidden;
-  position:relative;
-  min-height:130px;
 }
 .photo img{
   display:block;
@@ -151,9 +147,6 @@ main{padding:35px 5% 80px}
   transition:transform .6s;
 }
 .photo:hover img{transform:scale(1.045)}
-.photo img:not([src]){
-  visibility:hidden;
-}
 #more{
   display:block;
   margin:35px auto 0;
@@ -169,7 +162,7 @@ main{padding:35px 5% 80px}
 .empty{
   text-align:center;
   padding:50px 15px;
-  color:var(--muted);
+  color:#a9b6ae;
 }
 footer{
   border-top:1px solid #294238;
@@ -261,9 +254,7 @@ footer{
 
   <div class="status" id="status">Preparing your photo gallery...</div>
   <div class="gallery" id="gallery"></div>
-
   <div class="empty" id="empty" hidden>No matching photos found.</div>
-
   <button id="more" hidden>LOAD MORE PHOTOS</button>
 </main>
 
@@ -283,18 +274,73 @@ const API = "https://commons.wikimedia.org/w/api.php";
 const searches = [
   "Sri Lanka luxury hotel",
   "Sri Lanka luxury resort",
-  "Sri Lanka resort swimming pool",
-  "Sri Lanka hotel swimming pool",
-  "Sri Lanka hotel interior",
-  "Sri Lanka hotel bedroom",
+  "Sri Lanka five star hotel",
+  "Sri Lanka boutique hotel",
   "Sri Lanka luxury villa",
+  "Sri Lanka luxury accommodation",
+  "Sri Lanka resort swimming pool",
+  "Sri Lanka infinity pool hotel",
+  "Sri Lanka private pool villa",
+  "Sri Lanka rooftop pool resort",
+  "Sri Lanka tropical swimming pool",
+  "Sri Lanka hotel pool view",
+  "Sri Lanka luxury hotel bedroom",
+  "Sri Lanka luxury hotel suite",
+  "Sri Lanka resort interior",
+  "Sri Lanka hotel lobby",
+  "Sri Lanka luxury bathroom",
+  "Sri Lanka villa interior design",
+  "Sri Lanka luxury bedroom design",
+  "Sri Lanka hotel living room",
+  "Sri Lanka hotel balcony view",
   "Sri Lanka resort aerial view",
-  "Sri Lanka beach resort",
-  "Sri Lanka hotel architecture",
-  "Sri Lanka resort restaurant",
-  "Sri Lanka tropical resort garden",
-  "Sri Lanka ocean villa",
-  "Sri Lanka luxury hotel exterior"
+  "Sri Lanka luxury hotel drone",
+  "Sri Lanka resort drone photography",
+  "Sri Lanka beach resort aerial",
+  "Sri Lanka coastal villa aerial",
+  "Sri Lanka ocean view resort",
+  "Sri Lanka luxury beach hotel",
+  "Sri Lanka private beach villa",
+  "Sri Lanka tropical ocean resort",
+  "Sri Lanka luxury coastal resort",
+  "Sri Lanka seaside hotel",
+  "Sri Lanka modern hotel architecture",
+  "Sri Lanka luxury resort architecture",
+  "Sri Lanka hotel exterior",
+  "Sri Lanka tropical resort building",
+  "Sri Lanka boutique hotel architecture",
+  "Sri Lanka luxury villa architecture",
+  "Sri Lanka resort garden",
+  "Sri Lanka tropical garden villa",
+  "Sri Lanka luxury hotel restaurant",
+  "Sri Lanka fine dining resort",
+  "Sri Lanka hotel dining terrace",
+  "Sri Lanka luxury resort breakfast",
+  "Sri Lanka hotel spa",
+  "Sri Lanka luxury wellness retreat",
+  "Sri Lanka jungle lodge",
+  "Sri Lanka luxury nature resort",
+  "Sri Lanka mountain resort",
+  "Sri Lanka tea estate bungalow",
+  "Sri Lanka lakeside resort",
+  "Sri Lanka luxury safari lodge",
+  "Sri Lanka waterfall resort",
+  "Sri Lanka tropical villa",
+  "Jetwing Vil Uyana Sri Lanka",
+  "Water Garden Sigiriya hotel",
+  "Heritance Kandalama hotel",
+  "Cape Weligama resort",
+  "Wild Coast Tented Lodge",
+  "Uga Ulagalla Sri Lanka",
+  "Ceylon Tea Trails bungalow",
+  "98 Acres Resort Sri Lanka",
+  "Anantara Kalutara Resort",
+  "Haritha Villas Sri Lanka",
+  "Karpaha Sands Sri Lanka",
+  "Goatfell Sri Lanka hotel",
+  "Malabar Hill Sri Lanka",
+  "Maya Tangalle Sri Lanka",
+  "Sri Lanka luxury hotel photography"
 ];
 
 const gallery = document.getElementById("gallery");
@@ -319,7 +365,7 @@ function getCategory(title) {
   if (/beach|ocean|sea|coast|shore/.test(t)) return "beach";
   if (/architecture|building|hotel exterior|resort exterior/.test(t)) return "architecture";
   if (/restaurant|dining|food|bar|cuisine/.test(t)) return "dining";
-  if (/garden|forest|mountain|nature|landscape|tea plantation/.test(t)) return "nature";
+  if (/garden|forest|mountain|nature|landscape|tea plantation|waterfall/.test(t)) return "nature";
 
   return "all";
 }
@@ -340,7 +386,10 @@ async function fetchSearch(term) {
   });
 
   const response = await fetch(API + "?" + params.toString());
-  if (!response.ok) throw new Error("Image search failed");
+
+  if (!response.ok) {
+    throw new Error("Image search failed");
+  }
 
   const data = await response.json();
   const pages = data.query && data.query.pages
@@ -349,7 +398,9 @@ async function fetchSearch(term) {
 
   return pages.map(page => {
     const info = page.imageinfo && page.imageinfo[0];
-    if (!info || !info.thumburl || (info.mime && !info.mime.startsWith("image/"))) {
+
+    if (!info || !info.thumburl ||
+        (info.mime && !info.mime.startsWith("image/"))) {
       return null;
     }
 
@@ -358,10 +409,9 @@ async function fetchSearch(term) {
       title: page.title || "",
       image: info.thumburl,
       original: info.url || info.thumburl,
-      source: page.fullurl || (
+      source: page.fullurl ||
         "https://commons.wikimedia.org/wiki/" +
-        encodeURIComponent(page.title || "")
-      ),
+        encodeURIComponent(page.title || ""),
       category: getCategory(page.title || "")
     };
   }).filter(Boolean);
@@ -369,19 +419,24 @@ async function fetchSearch(term) {
 
 async function loadPhotos() {
   if (loading) return;
-  loading = true;
-  statusText.textContent = "Loading photographs from multiple searches...";
 
+  loading = true;
+  statusText.textContent = "Searching more luxury photographs...";
+  moreButton.hidden = true;
+
+  const collected = new Map();
   let completed = 0;
   let failed = 0;
-  const collected = new Map();
   let next = 0;
 
   async function worker() {
-    while (next < searches.length) {
+    while (true) {
       const index = next++;
+      if (index >= searches.length) break;
+
       try {
         const results = await fetchSearch(searches[index]);
+
         results.forEach(photo => {
           if (!collected.has(photo.id)) {
             collected.set(photo.id, photo);
@@ -390,9 +445,12 @@ async function loadPhotos() {
       } catch (error) {
         failed++;
       }
+
       completed++;
+
       statusText.textContent =
-        "Searching photo collections... " + completed + "/" + searches.length;
+        "Searching photo collections: " +
+        completed + " / " + searches.length;
     }
   }
 
@@ -400,12 +458,13 @@ async function loadPhotos() {
     worker(),
     worker(),
     worker(),
+    worker(),
     worker()
   ]);
 
   photos = Array.from(collected.values());
-  loading = false;
 
+  loading = false;
   applyFilters();
 
   if (photos.length === 0) {
@@ -423,11 +482,10 @@ function applyFilters() {
 
   filtered = photos.filter(photo => {
     const matchesText = photo.title.toLowerCase().includes(term);
+
     const matchesCategory =
       activeCategory === "all" ||
-      photo.category === activeCategory ||
-      (activeCategory === "architecture" &&
-        photo.category === "all");
+      photo.category === activeCategory;
 
     return matchesText && matchesCategory;
   });
@@ -452,12 +510,11 @@ function renderMore() {
     img.loading = "lazy";
     img.decoding = "async";
 
-    img.onerror = () => {
-      button.remove();
-    };
+    img.onerror = () => button.remove();
 
     button.appendChild(img);
     button.addEventListener("click", () => openViewer(photo));
+
     gallery.appendChild(button);
   });
 
@@ -466,12 +523,9 @@ function renderMore() {
   moreButton.hidden = shown >= filtered.length;
   empty.hidden = filtered.length !== 0;
 
-  if (filtered.length === 0) {
-    statusText.textContent = "0 matching photographs";
-  } else {
-    statusText.textContent =
-      "Showing " + shown + " of " + filtered.length + " photographs";
-  }
+  statusText.textContent = filtered.length === 0
+    ? "0 matching photographs"
+    : "Showing " + shown + " of " + filtered.length + " photographs";
 }
 
 function openViewer(photo) {
