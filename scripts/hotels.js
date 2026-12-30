@@ -343,40 +343,54 @@ function renderHotels() {
 
 
 async function loadHotelPhotos(hotel) {
-  const params = new URLSearchParams({
-    action: "query",
-    generator: "search",
-    gsrsearch: `"${hotel.name}" Sri Lanka`,
-    gsrnamespace: "6",
-    gsrlimit: "10",
-    prop: "imageinfo",
-    iiprop: "url",
-    iiurlwidth: "1000",
-    format: "json",
-    origin: "*"
-  });
+  const queries = [
+    hotel.name + " Sri Lanka",
+    ...(hotel.galleryQueries || [])
+  ];
 
-  try {
-    const response = await fetch(
-      `https://commons.wikimedia.org/w/api.php?${params}`
-    );
+  const photos = [];
 
-    if (!response.ok) return [];
+  for (const query of queries) {
+    if (photos.length >= 10) break;
 
-    const data = await response.json();
-    const pages = Object.values(data.query?.pages || {});
+    try {
+      const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: query,
+        gsrnamespace: "6",
+        gsrlimit: "10",
+        prop: "imageinfo",
+        iiprop: "url",
+        iiurlwidth: "1000",
+        format: "json",
+        origin: "*"
+      });
 
-    return [...new Set(
-      pages
-        .map(page => page.imageinfo?.[0]?.thumburl)
-        .filter(Boolean)
-    )].slice(0, 10);
-  } catch (error) {
-    console.error("Photo search failed:", hotel.name, error);
-    return [];
+      const response = await fetch(
+        `https://commons.wikimedia.org/w/api.php?${params}`
+      );
+
+      if (!response.ok) continue;
+
+      const data = await response.json();
+      const pages = Object.values(data.query?.pages || {});
+
+      pages.forEach(page => {
+        const url = page.imageinfo?.[0]?.thumburl;
+
+        if (url && !photos.includes(url)) {
+          photos.push(url);
+        }
+      });
+
+    } catch (error) {
+      console.error("Photo search:", query, error);
+    }
   }
-}
 
+  return photos.slice(0, 10);
+}
 fetch(DATA_URL)
   .then(response => {
     if (!response.ok) throw new Error("Hotel data could not load");
