@@ -1,1 +1,149 @@
 
+name: Build Unsplash Luxury Gallery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unsplash-gallery
+  cancel-in-progress: false
+
+jobs:
+  build-gallery:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Download Unsplash photos
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const key = process.env.UNSPLASH_ACCESS_KEY;
+
+          if (!key) {
+            throw new Error("UNSPLASH_ACCESS_KEY is missing.");
+          }
+
+          const searches = [
+            ["Pools", "luxury resort infinity pool"],
+            ["Interiors", "luxury hotel room interior"],
+            ["Aerial Views", "luxury tropical resort aerial view"],
+            ["Beach & Ocean", "luxury beach resort tropical ocean"],
+            ["Architecture", "luxury hotel architecture"],
+            ["Dining", "luxury hotel fine dining"],
+            ["Nature", "tropical luxury resort nature"],
+            ["Pools", "private villa swimming pool"],
+            ["Interiors", "luxury hotel suite bedroom"],
+            ["Aerial Views", "tropical island resort aerial"],
+            ["Beach & Ocean", "luxury beachfront villa"],
+            ["Architecture", "modern luxury resort design"]
+          ];
+
+          const photos = new Map();
+
+          for (const [category, query] of searches) {
+            const url = new URL(
+              "https://api.unsplash.com/search/photos"
+            );
+
+            url.searchParams.set("query", query);
+            url.searchParams.set("per_page", "30");
+            url.searchParams.set("orientation", "landscape");
+
+            const response = await fetch(url, {
+              headers: {
+                Authorization: `Client-ID ${key}`,
+                "Accept-Version": "v1"
+              }
+            });
+
+            if (!response.ok) {
+              throw new Error(
+                `Unsplash API error ${response.status}: ${query}`
+              );
+            }
+
+            const data = await response.json();
+
+            for (const photo of data.results || []) {
+              if (!photo.id || !photo.urls?.regular) continue;
+
+              if (photos.has(photo.id)) {
+                const existing = photos.get(photo.id);
+                if (!existing.categories.includes(category)) {
+                  existing.categories.push(category);
+                }
+                continue;
+              }
+
+              photos.set(photo.id, {
+                id: photo.id,
+                image: photo.urls.regular,
+                thumbnail: photo.urls.small,
+                description:
+                  photo.alt_description ||
+                  photo.description ||
+                  "Luxury travel photograph",
+                categories: [category],
+                photographer: photo.user?.name || "Unsplash photographer",
+                photographer_url: photo.user?.links?.html || "",
+                photo_url: photo.links?.html || "",
+                download_location:
+                  photo.links?.download_location || "",
+                width: photo.width,
+                height: photo.height,
+                source: "Unsplash"
+              });
+            }
+
+            console.log(
+              `Completed: ${query} | Unique photos: ${photos.size}`
+            );
+
+            await new Promise(resolve => setTimeout(resolve, 300));
+          }
+
+          const result = {
+            source: "Unsplash",
+            updated: new Date().toISOString(),
+            total: photos.size,
+            photos: [...photos.values()]
+          };
+
+          fs.mkdirSync("data", { recursive: true });
+
+          fs.writeFileSync(
+            "data/unsplash-gallery.json",
+            JSON.stringify(result, null, 2)
+          );
+
+          console.log(`Gallery created with ${photos.size} unique photos.`);
+          NODE
+
+      - name: Commit gallery data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/unsplash-gallery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Unsplash luxury gallery"
+            git push
+          else
+            echo "No gallery changes to commit."
+          fi
+
