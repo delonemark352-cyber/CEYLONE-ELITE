@@ -1,11 +1,11 @@
-```html
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CEYLON ÉLITE | Luxury Sri Lanka Travel</title>
-<meta name="description" content="Discover extraordinary destinations, luxury hotels and unforgettable experiences across Sri Lanka.">
+<meta name="description" content="Discover extraordinary destinations, luxury hotels, photographs and unforgettable experiences across Sri Lanka.">
 <meta name="theme-color" content="#092820">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +65,7 @@ a { color:inherit; text-decoration:none; }
   place-items:center;
   font-size:17px;
 }
-.main-nav { display:flex; gap:28px; font-size:12px; }
+.main-nav { display:flex; gap:22px; font-size:12px; }
 .main-nav a:hover { color:var(--gold); }
 .menu-toggle {
   display:none;
@@ -74,7 +74,6 @@ a { color:inherit; text-decoration:none; }
   border:0;
   font-size:25px;
 }
-
 .hero {
   min-height:570px;
   position:relative;
@@ -98,7 +97,8 @@ a { color:inherit; text-decoration:none; }
   margin:25px 0;
 }
 .hero h1 em,.section-wrap h2 em,
-.feature-band h2 em,.newsletter h2 em {
+.feature-band h2 em,.newsletter h2 em,
+.home-gallery h2 em {
   color:var(--gold);
   font-weight:400;
 }
@@ -127,7 +127,6 @@ a { color:inherit; text-decoration:none; }
   letter-spacing:3px;
   color:#e6d6b4;
 }
-
 .section-wrap {
   max-width:1200px;
   margin:auto;
@@ -156,7 +155,6 @@ a { color:inherit; text-decoration:none; }
   line-height:1.8;
   font-size:13px;
 }
-
 .filters {
   display:flex;
   gap:12px;
@@ -171,7 +169,6 @@ a { color:inherit; text-decoration:none; }
 }
 .filters input { flex:1; min-width:0; }
 .filters select { min-width:200px; }
-
 .destination-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -209,6 +206,81 @@ a { color:inherit; text-decoration:none; }
 .card-copy p {
   color:#7a817a;
   font-size:11px;
+}
+
+/* HOMEPAGE PHOTO GALLERY */
+.home-gallery {
+  background:var(--green);
+  color:white;
+  padding:85px 6%;
+}
+.home-gallery-inner {
+  max-width:1250px;
+  margin:auto;
+}
+.home-gallery-heading {
+  text-align:center;
+  margin-bottom:38px;
+}
+.home-gallery h2 {
+  font:clamp(42px,6vw,68px)/1 "Cormorant Garamond",serif;
+  margin:15px 0;
+}
+.home-gallery-heading>p:last-child {
+  color:#d0d8d1;
+  font-size:13px;
+  line-height:1.9;
+}
+.home-gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+.home-gallery-card {
+  position:relative;
+  display:block;
+  height:245px;
+  overflow:hidden;
+  background:#173d30;
+}
+.home-gallery-card img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .5s;
+}
+.home-gallery-card:hover img {
+  transform:scale(1.08);
+}
+.home-gallery-card span {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:40px 15px 17px;
+  color:white;
+  background:linear-gradient(transparent,#061b14e8);
+  font:26px "Cormorant Garamond",serif;
+}
+.home-gallery-action {
+  text-align:center;
+  margin-top:38px;
+}
+.home-gallery-button {
+  display:inline-block;
+  padding:17px 28px;
+  background:var(--gold);
+  color:var(--green);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.home-gallery-status {
+  text-align:center;
+  color:#d0d8d1;
+  font-size:12px;
+  margin-top:20px;
 }
 
 /* HOMEPAGE HOTEL COLLECTION */
@@ -277,9 +349,7 @@ a { color:inherit; text-decoration:none; }
   padding:17px 27px;
   font-size:11px;
   letter-spacing:1px;
-  transition:background .2s;
 }
-.home-hotels-button:hover { background:#174638; }
 .home-hotel-status {
   color:#68736b;
   font-size:12px;
@@ -316,11 +386,7 @@ a { color:inherit; text-decoration:none; }
   font-size:12px;
   line-height:1.7;
 }
-
-/* EXPERIENCES PAGE BUTTON */
-.experience-page-action {
-  margin-top:28px;
-}
+.experience-page-action { margin-top:28px; }
 .experience-page-button {
   display:inline-block;
   padding:15px 24px;
@@ -329,10 +395,6 @@ a { color:inherit; text-decoration:none; }
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
-  transition:background .2s;
-}
-.experience-page-button:hover {
-  background:#e0c58f;
 }
 
 /* LUXURY STAYS */
@@ -356,14 +418,12 @@ a { color:inherit; text-decoration:none; }
   font-size:10px;
   margin-top:25px;
 }
-
 .newsletter {
   background:#e8e1d2;
   padding:75px 20px;
   text-align:center;
 }
 .newsletter h2 { color:var(--green); }
-
 .footer {
   background:#061b14;
   color:white;
@@ -382,8 +442,9 @@ a { color:inherit; text-decoration:none; }
 .footer>small { color:#8c9b90; font-size:9px; }
 
 @media(max-width:900px) {
-  .main-nav { gap:15px; font-size:11px; }
+  .main-nav { gap:12px; font-size:11px; }
   .home-hotel-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:760px) {
   .site-header { padding:13px 5%; }
@@ -418,11 +479,14 @@ a { color:inherit; text-decoration:none; }
     padding:65px 7%;
     gap:25px;
   }
+  .home-gallery { padding:65px 18px; }
+  .home-gallery-card { height:185px; }
 }
 @media(max-width:440px) {
   .destination-grid { grid-template-columns:1fr; }
   .destination-photo { height:220px; }
   .home-hotel-grid { grid-template-columns:1fr; }
+  .home-gallery-card { height:155px; }
 }
 </style>
 </head>
@@ -441,6 +505,7 @@ a { color:inherit; text-decoration:none; }
 
   <nav class="main-nav">
     <a href="#destinations">Destinations</a>
+    <a href="#photo-gallery">Photo Gallery</a>
     <a href="#hotels">Hotels &amp; Resorts</a>
     <a href="experiences.html">Experiences</a>
     <a href="#stays">Luxury stays</a>
@@ -517,6 +582,36 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
+<!-- HOMEPAGE PHOTO GALLERY -->
+<section class="home-gallery" id="photo-gallery">
+  <div class="home-gallery-inner">
+
+    <div class="home-gallery-heading">
+      <p class="eyebrow">THE BEAUTY OF SRI LANKA</p>
+      <h2>Island <em>Photo Collection.</em></h2>
+      <p>
+        Explore breathtaking landscapes, beautiful beaches,
+        rich culture and unforgettable moments across Sri Lanka.
+      </p>
+    </div>
+
+    <div class="home-gallery-grid" id="home-gallery-grid">
+      <p>Loading beautiful photographs...</p>
+    </div>
+
+    <p class="home-gallery-status" id="home-gallery-status" aria-live="polite">
+      Discover the beauty of our island.
+    </p>
+
+    <div class="home-gallery-action">
+      <a href="gallery.html" class="home-gallery-button">
+        EXPLORE FULL PHOTO GALLERY →
+      </a>
+    </div>
+
+  </div>
+</section>
+
 <!-- HOTELS & RESORTS COLLECTION -->
 <section class="home-hotels" id="hotels">
   <div class="home-hotels-inner">
@@ -554,7 +649,6 @@ a { color:inherit; text-decoration:none; }
       and enjoy the natural beauty of the island. Let every journey
       reveal a different side of Sri Lanka.
     </p>
-
     <div class="experience-page-action">
       <a class="experience-page-button" href="./experiences.html">
         EXPLORE ALL EXPERIENCES →
@@ -623,6 +717,7 @@ a { color:inherit; text-decoration:none; }
   <p>Showcasing the beauty of Sri Lanka to the world.</p>
   <div class="footer-links">
     <a href="#destinations">Destinations</a>
+    <a href="#photo-gallery">Photo Gallery</a>
     <a href="#hotels">Hotels &amp; Resorts</a>
     <a href="experiences.html">Experiences</a>
     <a href="#stays">Luxury stays</a>
@@ -663,7 +758,7 @@ a { color:inherit; text-decoration:none; }
 
       const number = document.createElement("span");
       number.className = "home-hotel-number";
-      number.textContent = "COLLECTION  " + String(index + 1).padStart(2, "0");
+      number.textContent = "COLLECTION " + String(index + 1).padStart(2, "0");
 
       const name = document.createElement("h3");
       name.textContent = hotel.name || "Luxury property";
@@ -689,6 +784,108 @@ a { color:inherit; text-decoration:none; }
   } catch (error) {
     console.error("Homepage hotel collection:", error);
     grid.innerHTML = "<p>Our hotel collection is temporarily unavailable. Please visit the Hotels &amp; Resorts page.</p>";
+  }
+})();
+
+/* HOMEPAGE PHOTO GALLERY */
+(async function loadHomeGallery() {
+  const grid = document.getElementById("home-gallery-grid");
+  const status = document.getElementById("home-gallery-status");
+
+  const API = "https://commons.wikimedia.org/w/api.php";
+
+  const searches = [
+    { name:"Sigiriya", query:"Sigiriya Sri Lanka" },
+    { name:"Ella", query:"Nine Arch Bridge Ella Sri Lanka" },
+    { name:"Beautiful Beaches", query:"Sri Lanka tropical beach" },
+    { name:"Tea Country", query:"Sri Lanka tea plantation" },
+    { name:"Wildlife", query:"Sri Lanka elephant wildlife" },
+    { name:"Galle Fort", query:"Galle Fort Sri Lanka" },
+    { name:"Waterfalls", query:"Sri Lanka waterfall" },
+    { name:"Island Culture", query:"Sri Lanka traditional culture" }
+  ];
+
+  async function getPhoto(item) {
+    const params = new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:item.query,
+      gsrnamespace:"6",
+      gsrlimit:"10",
+      prop:"imageinfo",
+      iiprop:"url|mime",
+      iiurlwidth:"900",
+      format:"json",
+      origin:"*"
+    });
+
+    const response = await fetch(API + "?" + params.toString());
+
+    if (!response.ok) {
+      throw new Error("Photo service unavailable");
+    }
+
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || {});
+
+    const valid = pages.filter(page => {
+      const info = page.imageinfo?.[0];
+      return info &&
+        (info.thumburl || info.url) &&
+        (!info.mime || info.mime.startsWith("image/"));
+    });
+
+    if (!valid.length) return null;
+
+    const info = valid[0].imageinfo[0];
+
+    return {
+      name:item.name,
+      url:info.thumburl || info.url
+    };
+  }
+
+  try {
+    const results = await Promise.allSettled(
+      searches.map(item => getPhoto(item))
+    );
+
+    const photos = results
+      .filter(result => result.status === "fulfilled")
+      .map(result => result.value)
+      .filter(Boolean);
+
+    grid.replaceChildren();
+
+    photos.forEach(photo => {
+      const card = document.createElement("a");
+      card.className = "home-gallery-card";
+      card.href = "gallery.html";
+
+      const img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = photo.name + " - Sri Lanka";
+      img.loading = "lazy";
+
+      const title = document.createElement("span");
+      title.textContent = photo.name;
+
+      card.append(img, title);
+      grid.appendChild(card);
+    });
+
+    if (photos.length) {
+      status.textContent =
+        photos.length + " photographs from the beauty of Sri Lanka.";
+    } else {
+      status.textContent =
+        "Please visit our full gallery to explore photographs.";
+    }
+
+  } catch (error) {
+    console.error("Homepage gallery error:", error);
+    status.textContent =
+      "Our photographs are temporarily unavailable. Please visit the full gallery.";
   }
 })();
 
@@ -720,4 +917,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </body>
 </html>
-```
