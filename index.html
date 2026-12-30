@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#092820">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/site.css">
 
@@ -74,18 +75,61 @@ a { color:inherit; text-decoration:none; }
   border:0;
   font-size:25px;
 }
+
+/* LUXURY TEA PLANTATION HERO SLIDER */
 .hero {
-  min-height:570px;
+  min-height:650px;
   position:relative;
   display:flex;
   align-items:center;
   padding:75px 10%;
   color:white;
-  background:
-  linear-gradient(90deg,rgba(4,25,19,.88),rgba(4,25,19,.28)),
-  url("https://images.unsplash.com/photo-1588598198321-9735fd5c1c5b?auto=format&fit=crop&w=2000&q=85") center/cover;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--green);
 }
-.hero-copy { max-width:690px; position:relative; }
+.hero-slides {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+}
+.hero-slide {
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background-position:center;
+  background-size:cover;
+  transition:opacity 1.2s ease;
+}
+.hero-slide.active { opacity:1; }
+
+.hero-slide:first-child {
+  background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
+}
+.hero-slide:nth-child(2) {
+  background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85");
+}
+.hero-slide:nth-child(3) {
+  background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85");
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    90deg,
+    rgba(3,24,17,.76),
+    rgba(3,24,17,.30) 65%,
+    rgba(3,24,17,.12)
+  );
+}
+.hero-copy {
+  max-width:720px;
+  position:relative;
+  z-index:2;
+}
 .eyebrow {
   color:var(--gold);
   font-size:10px;
@@ -104,7 +148,7 @@ a { color:inherit; text-decoration:none; }
 }
 .hero-lead {
   max-width:570px;
-  color:#e5e1d8;
+  color:#f0eee6;
   line-height:1.9;
   font-size:14px;
 }
@@ -122,11 +166,30 @@ a { color:inherit; text-decoration:none; }
 .hero-note {
   position:absolute;
   right:5%;
-  bottom:25px;
+  bottom:35px;
   font-size:9px;
   letter-spacing:3px;
   color:#e6d6b4;
+  z-index:2;
 }
+.hero-controls {
+  position:absolute;
+  left:10%;
+  bottom:28px;
+  display:flex;
+  gap:9px;
+  z-index:3;
+}
+.hero-dot {
+  width:28px;
+  height:3px;
+  padding:0;
+  border:0;
+  background:#ffffff70;
+  cursor:pointer;
+}
+.hero-dot.active { background:var(--gold); }
+
 .section-wrap {
   max-width:1200px;
   margin:auto;
@@ -250,9 +313,7 @@ a { color:inherit; text-decoration:none; }
   object-fit:cover;
   transition:transform .5s;
 }
-.home-gallery-card:hover img {
-  transform:scale(1.08);
-}
+.home-gallery-card:hover img { transform:scale(1.08); }
 .home-gallery-card span {
   position:absolute;
   left:0;
@@ -461,7 +522,9 @@ a { color:inherit; text-decoration:none; }
     flex-direction:column;
   }
   .main-nav.open { display:flex; }
-  .hero { min-height:520px; padding:60px 7%; }
+  .hero { min-height:570px; padding:60px 7%; }
+  .hero-controls { left:7%; }
+  .hero-note { right:7%; font-size:8px; }
   .section-wrap { padding:65px 20px; }
   .section-head { display:block; }
   .destination-grid { grid-template-columns:1fr 1fr; gap:12px; }
@@ -487,6 +550,12 @@ a { color:inherit; text-decoration:none; }
   .destination-photo { height:220px; }
   .home-hotel-grid { grid-template-columns:1fr; }
   .home-gallery-card { height:155px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -515,18 +584,36 @@ a { color:inherit; text-decoration:none; }
 
 <main>
 
+<!-- LUXURY TEA PLANTATION HERO -->
 <section class="hero">
+
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+
   <div class="hero-copy">
-    <p class="eyebrow">A PRIVATE VIEW OF PARADISE · SRI LANKA</p>
-    <h1>Discover the <em>Extraordinary.</em></h1>
-    <p class="hero-lead">
-      From timeless heritage and emerald highlands to secluded shores,
-      discover the places and experiences that make Sri Lanka unforgettable.
+    <p class="eyebrow" id="hero-eyebrow">THE TEA COUNTRY · SRI LANKA</p>
+
+    <h1 id="hero-title">Discover the <em>Extraordinary.</em></h1>
+
+    <p class="hero-lead" id="hero-description">
+      Wander through emerald tea gardens, discover timeless traditions
+      and experience the extraordinary beauty of Sri Lanka's highlands.
     </p>
+
     <a class="gold-button" href="#destinations">
       Explore Sri Lanka <span>→</span>
     </a>
   </div>
+
+  <div class="hero-controls" aria-label="Choose hero photograph">
+    <button class="hero-dot active" aria-label="Show tea plantation photograph" data-slide="0"></button>
+    <button class="hero-dot" aria-label="Show second photograph" data-slide="1"></button>
+    <button class="hero-dot" aria-label="Show third photograph" data-slide="2"></button>
+  </div>
+
   <div class="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
 </section>
 
@@ -731,6 +818,69 @@ a { color:inherit; text-decoration:none; }
 <script src="scripts/app.js" defer></script>
 
 <script>
+/* HERO PHOTO SLIDER */
+(function () {
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".hero-dot");
+  const eyebrow = document.getElementById("hero-eyebrow");
+  const title = document.getElementById("hero-title");
+  const description = document.getElementById("hero-description");
+
+  const content = [
+    {
+      eyebrow:"THE TEA COUNTRY · SRI LANKA",
+      title:"Discover the <em>Extraordinary.</em>",
+      description:"Wander through emerald tea gardens, discover timeless traditions and experience the extraordinary beauty of Sri Lanka's highlands."
+    },
+    {
+      eyebrow:"MISTY MORNINGS · ISLAND BEAUTY",
+      title:"Find your <em>Serenity.</em>",
+      description:"Explore breathtaking natural scenery, peaceful landscapes and the unforgettable beauty of the island."
+    },
+    {
+      eyebrow:"A WORLD OF DISCOVERY · SRI LANKA",
+      title:"Experience <em>Wonder.</em>",
+      description:"From lush green landscapes to beautiful coastal escapes, discover a destination full of extraordinary moments."
+    }
+  ];
+
+  let current = 0;
+  let timer;
+
+  function showSlide(index) {
+    current = index;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+
+    eyebrow.textContent = content[index].eyebrow;
+    title.innerHTML = content[index].title;
+    description.textContent = content[index].description;
+  }
+
+  function startSlider() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      showSlide((current + 1) % slides.length);
+    }, 6500);
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.slide));
+      startSlider();
+    });
+  });
+
+  showSlide(0);
+  startSlider();
+})();
+
 /* HOMEPAGE HOTEL PREVIEW */
 (async function loadHomeHotels() {
   const grid = document.getElementById("home-hotel-grid");
@@ -739,9 +889,7 @@ a { color:inherit; text-decoration:none; }
   try {
     const response = await fetch("./data/hotels.json");
 
-    if (!response.ok) {
-      throw new Error("Hotel data could not load");
-    }
+    if (!response.ok) throw new Error("Hotel data could not load");
 
     const hotels = await response.json();
 
@@ -791,7 +939,6 @@ a { color:inherit; text-decoration:none; }
 (async function loadHomeGallery() {
   const grid = document.getElementById("home-gallery-grid");
   const status = document.getElementById("home-gallery-status");
-
   const API = "https://commons.wikimedia.org/w/api.php";
 
   const searches = [
@@ -820,10 +967,7 @@ a { color:inherit; text-decoration:none; }
     });
 
     const response = await fetch(API + "?" + params.toString());
-
-    if (!response.ok) {
-      throw new Error("Photo service unavailable");
-    }
+    if (!response.ok) throw new Error("Photo service unavailable");
 
     const data = await response.json();
     const pages = Object.values(data.query?.pages || {});
@@ -874,13 +1018,9 @@ a { color:inherit; text-decoration:none; }
       grid.appendChild(card);
     });
 
-    if (photos.length) {
-      status.textContent =
-        photos.length + " photographs from the beauty of Sri Lanka.";
-    } else {
-      status.textContent =
-        "Please visit our full gallery to explore photographs.";
-    }
+    status.textContent = photos.length
+      ? photos.length + " photographs from the beauty of Sri Lanka."
+      : "Please visit our full gallery to explore photographs.";
 
   } catch (error) {
     console.error("Homepage gallery error:", error);
