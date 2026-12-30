@@ -155,7 +155,7 @@ button,input,select { font:inherit; }
   cursor:pointer;
 }
 
-/* HERO */
+/* FOUR PHOTO HERO SLIDER */
 
 .hero {
   min-height:650px;
@@ -181,22 +181,12 @@ button,input,select { font:inherit; }
   opacity:0;
   background-position:center;
   background-size:cover;
+  background-repeat:no-repeat;
+  background-color:#173d30;
   transition:opacity 1.2s ease;
 }
 
 .hero-slide.active { opacity:1; }
-
-.hero-slide:first-child {
-  background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
-}
-
-.hero-slide:nth-child(2) {
-  background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85");
-}
-
-.hero-slide:nth-child(3) {
-  background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85");
-}
 
 .hero::after {
   content:"";
@@ -209,10 +199,11 @@ button,input,select { font:inherit; }
     rgba(3,24,17,.38) 65%,
     rgba(3,24,17,.15)
   );
+  pointer-events:none;
 }
 
 .hero-copy {
-  max-width:720px;
+  max-width:650px;
   position:relative;
   z-index:2;
   animation:heroReveal 1s ease both;
@@ -231,9 +222,10 @@ button,input,select { font:inherit; }
 }
 
 .hero h1 {
-  font:clamp(55px,8vw,100px)/.95 "Cormorant Garamond",serif;
+  font:clamp(48px,6.5vw,82px)/1.02 "Cormorant Garamond",serif;
   margin:22px 0;
-  max-width:700px;
+  max-width:650px;
+  letter-spacing:-1px;
 }
 
 .hero h1 em,
@@ -749,6 +741,12 @@ button,input,select { font:inherit; }
     padding:60px 7%;
   }
 
+  .hero h1 {
+    font-size:46px;
+    line-height:1.06;
+    max-width:100%;
+  }
+
   .hero-controls { left:7%; }
 
   .hero-note {
@@ -793,7 +791,7 @@ button,input,select { font:inherit; }
   .destination-photo { height:220px; }
   .home-gallery-card { height:155px; }
   .experience-visual { height:200px; }
-  .hero h1 { font-size:55px; }
+  .hero h1 { font-size:43px; }
   .footer-links { gap:15px; }
 }
 
@@ -832,12 +830,13 @@ button,input,select { font:inherit; }
 
 <main>
 
-<!-- PREMIUM HERO -->
+<!-- FOUR PHOTO HERO SLIDER -->
 
 <section class="hero">
 
   <div class="hero-slides" aria-hidden="true">
     <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
   </div>
@@ -863,12 +862,13 @@ button,input,select { font:inherit; }
   </div>
 
   <div class="hero-controls" aria-label="Choose hero photograph">
-    <button class="hero-dot active" aria-label="Show first photograph" data-slide="0"></button>
-    <button class="hero-dot" aria-label="Show second photograph" data-slide="1"></button>
-    <button class="hero-dot" aria-label="Show third photograph" data-slide="2"></button>
+    <button class="hero-dot active" aria-label="Show Sigiriya photograph" data-slide="0"></button>
+    <button class="hero-dot" aria-label="Show Ella photograph" data-slide="1"></button>
+    <button class="hero-dot" aria-label="Show Galle photograph" data-slide="2"></button>
+    <button class="hero-dot" aria-label="Show Mirissa photograph" data-slide="3"></button>
   </div>
 
-  <div class="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
+  <div class="hero-note" id="hero-note">ISLAND OF ENDLESS DISCOVERY</div>
 
 </section>
 
@@ -1127,7 +1127,7 @@ button,input,select { font:inherit; }
 
 <script>
 
-/* HERO PHOTO SLIDER */
+/* FOUR PHOTO HERO SLIDER */
 
 (function () {
 
@@ -1136,22 +1136,36 @@ button,input,select { font:inherit; }
   const eyebrow = document.getElementById("hero-eyebrow");
   const title = document.getElementById("hero-title");
   const description = document.getElementById("hero-description");
+  const note = document.getElementById("hero-note");
 
   const content = [
     {
-      eyebrow:"THE BEAUTY OF SRI LANKA",
-      title:"Discover <em>Sri Lanka.</em>",
-      description:"Explore the extraordinary beauty of our island."
+      eyebrow:"THE WONDER OF ANCIENT CEYLON",
+      title:"Discover <em>Sigiriya.</em>",
+      description:"Explore the timeless wonder of Sri Lanka's ancient kingdom.",
+      note:"THE WONDER OF ANCIENT CEYLON",
+      query:"Sigiriya rock fortress Sri Lanka"
     },
     {
-      eyebrow:"MISTY MORNINGS · ISLAND BEAUTY",
-      title:"Find your <em>Serenity.</em>",
-      description:"Discover breathtaking natural scenery and peaceful landscapes."
+      eyebrow:"WHERE NATURE MEETS SERENITY",
+      title:"Escape to <em>Ella.</em>",
+      description:"Breathe in the beauty of misty mountains and emerald tea country.",
+      note:"MISTY MOUNTAINS · ENDLESS SERENITY",
+      query:"Ella Nine Arch Bridge Sri Lanka"
     },
     {
-      eyebrow:"A WORLD OF DISCOVERY · SRI LANKA",
-      title:"Experience <em>Wonder.</em>",
-      description:"From lush green landscapes to beautiful coastal escapes, explore Sri Lanka."
+      eyebrow:"TIMELESS COASTAL ELEGANCE",
+      title:"Experience <em>Galle.</em>",
+      description:"Discover historic charm, ocean views and the elegance of the southern coast.",
+      note:"HERITAGE · OCEAN · ELEGANCE",
+      query:"Galle Fort lighthouse Sri Lanka"
+    },
+    {
+      eyebrow:"DISCOVER TROPICAL PARADISE",
+      title:"Welcome to <em>Mirissa.</em>",
+      description:"Find golden shores, turquoise waters and the magic of island life.",
+      note:"THE BEAUTY OF THE SOUTHERN COAST",
+      query:"Mirissa beach Sri Lanka"
     }
   ];
 
@@ -1173,6 +1187,7 @@ button,input,select { font:inherit; }
     eyebrow.textContent = content[index].eyebrow;
     title.innerHTML = content[index].title;
     description.textContent = content[index].description;
+    note.textContent = content[index].note;
 
   }
 
@@ -1182,7 +1197,7 @@ button,input,select { font:inherit; }
 
     timer = setInterval(() => {
       showSlide((current + 1) % slides.length);
-    }, 6500);
+    }, 5000);
 
   }
 
@@ -1193,6 +1208,73 @@ button,input,select { font:inherit; }
       startSlider();
     });
 
+  });
+
+  /*
+    Load real photographs from Wikimedia Commons.
+    If a search fails, the slide keeps its dark green fallback.
+  */
+
+  async function loadHeroPhoto(item, index) {
+
+    const API = "https://commons.wikimedia.org/w/api.php";
+
+    const params = new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:item.query,
+      gsrnamespace:"6",
+      gsrlimit:"12",
+      prop:"imageinfo",
+      iiprop:"url|mime",
+      iiurlwidth:"2000",
+      format:"json",
+      origin:"*"
+    });
+
+    try {
+
+      const response = await fetch(API + "?" + params.toString());
+
+      if (!response.ok) {
+        throw new Error("Photo request failed");
+      }
+
+      const data = await response.json();
+      const pages = Object.values(data.query?.pages || {});
+
+      const valid = pages.filter(page => {
+        const info = page.imageinfo?.[0];
+
+        return info &&
+          (info.thumburl || info.url) &&
+          (!info.mime || info.mime.startsWith("image/"));
+      });
+
+      if (!valid.length) return;
+
+      const info = valid[0].imageinfo[0];
+      const imageUrl = info.thumburl || info.url;
+
+      const image = new Image();
+
+      image.onload = () => {
+        slides[index].style.backgroundImage =
+          'url("' + imageUrl.replace(/"/g, "%22") + '")';
+      };
+
+      image.src = imageUrl;
+
+    } catch (error) {
+
+      console.error("Hero photograph could not load:", item.query, error);
+
+    }
+
+  }
+
+  content.forEach((item, index) => {
+    loadHeroPhoto(item, index);
   });
 
   showSlide(0);
