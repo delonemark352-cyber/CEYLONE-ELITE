@@ -76,7 +76,7 @@ a { color:inherit; text-decoration:none; }
   font-size:25px;
 }
 
-/* LUXURY TEA PLANTATION HERO SLIDER */
+/* HERO SLIDER */
 .hero {
   min-height:650px;
   position:relative;
@@ -102,7 +102,6 @@ a { color:inherit; text-decoration:none; }
   transition:opacity 1.2s ease;
 }
 .hero-slide.active { opacity:1; }
-
 .hero-slide:first-child {
   background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
 }
@@ -112,7 +111,6 @@ a { color:inherit; text-decoration:none; }
 .hero-slide:nth-child(3) {
   background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85");
 }
-
 .hero::after {
   content:"";
   position:absolute;
@@ -344,7 +342,7 @@ a { color:inherit; text-decoration:none; }
   margin-top:20px;
 }
 
-/* LUXURY HOTELS & RESORTS IMAGE OVERLAY */
+/* LUXURY HOTELS & RESORTS */
 .home-hotels {
   background:var(--green);
   padding:85px 6%;
@@ -425,6 +423,91 @@ a { color:inherit; text-decoration:none; }
   transition:background .3s,transform .3s;
 }
 .hotel-explore-button:hover {
+  background:#f1dfbb;
+  transform:translateY(-3px);
+}
+
+/* NEW LUXURY POOL AREA FEATURE */
+.home-luxury-pool {
+  padding:0 6% 85px;
+  background:var(--green);
+}
+.home-luxury-pool-inner {
+  max-width:1350px;
+  margin:auto;
+}
+.pool-feature {
+  min-height:570px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3,20,14,.68),
+      rgba(3,20,14,.30),
+      rgba(3,20,14,.62)
+    ),
+    url("https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=2000&q=90")
+    center/cover no-repeat;
+}
+.pool-feature::before {
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid rgba(226,197,142,.7);
+  pointer-events:none;
+}
+.pool-feature-content {
+  position:relative;
+  z-index:1;
+  max-width:780px;
+  padding:65px 28px;
+}
+.pool-eyebrow {
+  color:#e2c58e;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:4px;
+}
+.pool-feature h2 {
+  font:clamp(48px,7vw,88px)/.98 "Cormorant Garamond",serif;
+  margin:24px 0;
+  color:white;
+}
+.pool-feature h2 em {
+  color:#e2c58e;
+  font-weight:400;
+}
+.pool-feature-description {
+  max-width:590px;
+  margin:0 auto;
+  color:#f2eee5;
+  font-size:14px;
+  line-height:2;
+}
+.pool-divider {
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:28px auto;
+}
+.pool-explore-button {
+  display:inline-block;
+  margin-top:12px;
+  padding:18px 34px;
+  background:var(--gold);
+  color:#092820;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  transition:background .3s,transform .3s;
+}
+.pool-explore-button:hover {
   background:#f1dfbb;
   transform:translateY(-3px);
 }
@@ -549,6 +632,14 @@ a { color:inherit; text-decoration:none; }
   .hotel-feature-content { padding:55px 22px; }
   .hotel-feature-description { font-size:13px; }
   .hotel-explore-button { padding:16px 22px; }
+
+  .home-luxury-pool { padding:0 18px 55px; }
+  .pool-feature { min-height:480px; }
+  .pool-feature::before { inset:12px; }
+  .pool-feature-content { padding:55px 22px; }
+  .pool-feature-description { font-size:13px; }
+  .pool-explore-button { padding:16px 22px; }
+
   .feature-band {
     grid-template-columns:1fr;
     padding:65px 7%;
@@ -595,9 +686,8 @@ a { color:inherit; text-decoration:none; }
 
 <main>
 
-<!-- LUXURY TEA PLANTATION HERO -->
+<!-- HERO -->
 <section class="hero">
-
   <div class="hero-slides" aria-hidden="true">
     <div class="hero-slide active"></div>
     <div class="hero-slide"></div>
@@ -606,14 +696,11 @@ a { color:inherit; text-decoration:none; }
 
   <div class="hero-copy">
     <p class="eyebrow" id="hero-eyebrow">THE TEA COUNTRY · SRI LANKA</p>
-
     <h1 id="hero-title">Discover the <em>Extraordinary.</em></h1>
-
     <p class="hero-lead" id="hero-description">
       Wander through emerald tea gardens, discover timeless traditions
       and experience the extraordinary beauty of Sri Lanka's highlands.
     </p>
-
     <a class="gold-button" href="#destinations">
       Explore Sri Lanka <span>→</span>
     </a>
@@ -680,10 +767,9 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- HOMEPAGE PHOTO GALLERY -->
+<!-- PHOTO GALLERY -->
 <section class="home-gallery" id="photo-gallery">
   <div class="home-gallery-inner">
-
     <div class="home-gallery-heading">
       <p class="eyebrow">THE BEAUTY OF SRI LANKA</p>
       <h2>Island <em>Photo Collection.</em></h2>
@@ -706,44 +792,53 @@ a { color:inherit; text-decoration:none; }
         EXPLORE FULL PHOTO GALLERY →
       </a>
     </div>
-
   </div>
 </section>
 
-<!-- LUXURY HOTELS & RESORTS FEATURE -->
+<!-- HOTELS & RESORTS -->
 <section class="home-hotels" id="hotels">
   <div class="home-hotels-inner">
-
     <div class="hotel-feature">
       <div class="hotel-feature-content">
-
-        <p class="hotel-eyebrow">
-          STAY SOMEWHERE EXTRAORDINARY
-        </p>
-
-        <h2>
-          Luxury <em>Hotels &amp; Resorts.</em>
-        </h2>
-
+        <p class="hotel-eyebrow">STAY SOMEWHERE EXTRAORDINARY</p>
+        <h2>Luxury <em>Hotels &amp; Resorts.</em></h2>
         <div class="hotel-divider"></div>
-
         <p class="hotel-feature-description">
           Discover Sri Lanka's remarkable collection of luxury hotels,
           private villas and beautiful resort escapes. From breathtaking
           oceanfront retreats to peaceful hideaways surrounded by nature,
           find your perfect place to stay.
         </p>
-
         <a class="hotel-explore-button" href="hotels.html">
           EXPLORE HOTELS &amp; RESORTS →
         </a>
-
       </div>
     </div>
-
   </div>
 </section>
 
+<!-- NEW LUXURY POOL AREA -->
+<section class="home-luxury-pool" id="luxury-pool">
+  <div class="home-luxury-pool-inner">
+    <div class="pool-feature">
+      <div class="pool-feature-content">
+        <p class="pool-eyebrow">A PRIVATE PARADISE · SRI LANKA</p>
+        <h2>Escape Into <em>Extraordinary.</em></h2>
+        <div class="pool-divider"></div>
+        <p class="pool-feature-description">
+          Discover extraordinary places to stay, from tranquil poolside
+          retreats to breathtaking luxury escapes. Find your own moment
+          of serenity in the beauty of Sri Lanka.
+        </p>
+        <a class="pool-explore-button" href="luxury-stays.html">
+          EXPLORE LUXURY STAYS →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
 <section class="feature-band" id="experiences">
   <div>
     <p class="eyebrow">BEYOND THE ORDINARY</p>
@@ -785,6 +880,7 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
+<!-- LUXURY STAYS -->
 <section class="section-wrap stay-section" id="stays">
   <p class="eyebrow">REST, REFINED</p>
   <h2>Discover <em>luxury stays.</em></h2>
