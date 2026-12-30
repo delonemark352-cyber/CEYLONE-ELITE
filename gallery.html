@@ -1,1 +1,634 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sri Lanka Photo Galaxy | CEYLON ÉLITE</title>
+<meta name="description" content="Explore the beauty, culture, food, wildlife and extraordinary destinations of Sri Lanka through our photo gallery.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#092820;
+  --deep:#061c16;
+  --gold:#c8a66a;
+  --ivory:#f7f3ea;
+  --muted:#a9b5ac;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--ivory);
+  color:#17251e;
+}
+
+header {
+  background:var(--green);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  letter-spacing:3px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+header a {
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.hero {
+  min-height:390px;
+  padding:85px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(3,20,14,.82),rgba(3,20,14,.38)),
+    url('https://images.unsplash.com/photo-1588598198321-9735fd5f1c4b?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width:850px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,8vw,88px);
+  line-height:1;
+  font-weight:500;
+}
+
+.hero p {
+  margin:22px auto 0;
+  max-width:600px;
+  color:#eee9df;
+  line-height:1.8;
+  font-size:14px;
+}
+
+main {
+  max-width:1500px;
+  margin:auto;
+  padding:55px 5%;
+}
+
+.intro {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.intro h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  color:var(--green);
+}
+
+.intro p {
+  color:#777;
+  margin-top:10px;
+  font-size:13px;
+}
+
+.toolbar {
+  display:flex;
+  gap:12px;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.search {
+  flex:1;
+  min-width:220px;
+  padding:15px 18px;
+  border:1px solid #ddd8cc;
+  background:white;
+  border-radius:3px;
+  font-size:13px;
+  outline:none;
+}
+
+.search:focus {
+  border-color:var(--gold);
+}
+
+.count {
+  font-size:12px;
+  color:#777;
+}
+
+.categories {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.category-btn {
+  border:1px solid #d9d2c3;
+  background:transparent;
+  padding:10px 15px;
+  color:#34463b;
+  cursor:pointer;
+  font-size:11px;
+  letter-spacing:.4px;
+  transition:.25s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+
+.status {
+  text-align:center;
+  padding:30px 10px;
+  color:#647267;
+  font-size:13px;
+}
+
+.progress {
+  height:3px;
+  background:#e4dfd4;
+  margin:10px auto;
+  max-width:300px;
+  overflow:hidden;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--gold);
+  transition:width .3s;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.photo {
+  position:relative;
+  height:260px;
+  overflow:hidden;
+  background:#d9ded7;
+  cursor:pointer;
+  border-radius:2px;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .6s;
+}
+
+.photo:hover img {
+  transform:scale(1.07);
+}
+
+.photo-info {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:35px 13px 13px;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));
+  color:white;
+}
+
+.photo-info h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-weight:500;
+}
+
+.photo-info span {
+  font-size:9px;
+  color:#e3c68e;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:60px 10px;
+  color:#777;
+}
+
+footer {
+  background:var(--deep);
+  text-align:center;
+  color:#aeb9b0;
+  padding:35px 15px;
+  font-size:11px;
+  line-height:2;
+}
+
+footer strong {
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.94);
+  z-index:1000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox img {
+  max-width:95%;
+  max-height:80vh;
+  object-fit:contain;
+}
+
+.close {
+  position:absolute;
+  top:18px;
+  right:25px;
+  font-size:35px;
+  color:white;
+  background:none;
+  border:0;
+  cursor:pointer;
+}
+
+.lightbox-caption {
+  position:absolute;
+  bottom:25px;
+  color:white;
+  font-size:12px;
+  text-align:center;
+}
+
+@media(max-width:1000px) {
+  .gallery {grid-template-columns:repeat(3,1fr);}
+  .photo {height:230px;}
+}
+
+@media(max-width:650px) {
+  main {padding:40px 4%;}
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .photo {height:190px;}
+  .photo-info h3 {font-size:17px;}
+  .hero {min-height:320px;padding:65px 5%;}
+  .intro h2 {font-size:34px;}
+}
+
+@media(max-width:380px) {
+  .photo {height:160px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">CEYLON ÉLITE</div>
+  <a href="./index.html">← BACK TO MAIN WEBSITE</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE PEARL OF THE INDIAN OCEAN</div>
+    <h1>Sri Lanka<br>Photo Galaxy</h1>
+    <p>
+      Discover the extraordinary beauty of Sri Lanka.
+      Explore breathtaking destinations, timeless culture,
+      authentic flavours and unforgettable experiences.
+    </p>
+  </div>
+</section>
+
+<main>
+
+  <div class="intro">
+    <h2>A World of Wonder</h2>
+    <p>Explore the island through our growing collection of photography.</p>
+  </div>
+
+  <div class="toolbar">
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search places, culture, food..."
+    >
+    <div class="count" id="count">Preparing photo collection...</div>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="category-btn active" data-category="all">ALL PHOTOS</button>
+    <button class="category-btn" data-category="destinations">DESTINATIONS</button>
+    <button class="category-btn" data-category="beaches">BEACHES</button>
+    <button class="category-btn" data-category="mountains">MOUNTAINS</button>
+    <button class="category-btn" data-category="waterfalls">WATERFALLS</button>
+    <button class="category-btn" data-category="wildlife">WILDLIFE</button>
+    <button class="category-btn" data-category="culture">CULTURE</button>
+    <button class="category-btn" data-category="festivals">FESTIVALS</button>
+    <button class="category-btn" data-category="food">FOOD</button>
+    <button class="category-btn" data-category="fruits">FRUITS</button>
+    <button class="category-btn" data-category="tea">TEA & NATURE</button>
+    <button class="category-btn" data-category="heritage">HERITAGE</button>
+  </div>
+
+  <div class="status" id="status">
+    Loading Sri Lanka photographs...
+    <div class="progress"><span id="progress"></span></div>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+</main>
+
+<footer>
+  <strong>CEYLON ÉLITE</strong><br>
+  DISCOVER THE EXTRAORDINARY · EXPLORE SRI LANKA<br>
+  <span>Celebrating the beauty, heritage and soul of Sri Lanka.</span>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
+  <img id="lightboxImage" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+const API = "https://commons.wikimedia.org/w/api.php";
+
+const collections = [
+  {id:"destinations",name:"Destinations",query:"Sri Lanka scenic landscape"},
+  {id:"beaches",name:"Beaches",query:"Sri Lanka beach coast"},
+  {id:"mountains",name:"Mountains",query:"Sri Lanka mountains hill country"},
+  {id:"waterfalls",name:"Waterfalls",query:"Sri Lanka waterfall"},
+  {id:"wildlife",name:"Wildlife",query:"Sri Lanka wildlife elephant leopard birds"},
+  {id:"culture",name:"Culture & Traditions",query:"Sri Lanka traditional culture"},
+  {id:"festivals",name:"Festivals",query:"Sri Lanka traditional festival dance"},
+  {id:"food",name:"Sri Lankan Food",query:"Sri Lankan traditional food rice curry hoppers"},
+  {id:"fruits",name:"Fruits & Markets",query:"Sri Lanka tropical fruits market"},
+  {id:"tea",name:"Tea & Nature",query:"Sri Lanka tea plantation"},
+  {id:"heritage",name:"Heritage",query:"Sri Lanka ancient historical temple"},
+  {id:"destinations",name:"Island Beauty",query:"Sri Lanka nature village scenery"}
+];
+
+let photos = [];
+let activeCategory = "all";
+
+const gallery = document.getElementById("gallery");
+const statusBox = document.getElementById("status");
+const countBox = document.getElementById("count");
+const searchBox = document.getElementById("search");
+const progress = document.getElementById("progress");
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+async function fetchCollection(collection) {
+  const params = new URLSearchParams({
+    action:"query",
+    generator:"search",
+    gsrsearch:"filetype:bitmap " + collection.query,
+    gsrlimit:"25",
+    gsrsort:"relevance",
+    prop:"imageinfo",
+    iiprop:"url|extmetadata",
+    iiurlwidth:"700",
+    format:"json",
+    origin:"*"
+  });
+
+  const response = await fetch(API + "?" + params);
+
+  if (!response.ok) {
+    throw new Error("Photo source unavailable");
+  }
+
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages || {});
+
+  return pages
+    .filter(page => {
+      const info = page.imageinfo?.[0];
+      return info && info.mime && info.mime.startsWith("image/");
+    })
+    .map(page => {
+      const info = page.imageinfo[0];
+      const meta = info.extmetadata || {};
+
+      return {
+        id:page.pageid,
+        title:page.title.replace(/^File:/,""),
+        image:info.thumburl || info.url,
+        original:info.url,
+        category:collection.id,
+        categoryName:collection.name,
+        source:"https://commons.wikimedia.org/wiki/" +
+          encodeURIComponent(page.title.replace(/ /g,"_")),
+        artist:meta.Artist?.value || "",
+        license:meta.LicenseShortName?.value || ""
+      };
+    });
+}
+
+function renderGallery() {
+  const term = searchBox.value.toLowerCase().trim();
+
+  const filtered = photos.filter(photo => {
+    const categoryMatch =
+      activeCategory === "all" || photo.category === activeCategory;
+
+    const searchMatch =
+      photo.title.toLowerCase().includes(term) ||
+      photo.categoryName.toLowerCase().includes(term);
+
+    return categoryMatch && searchMatch;
+  });
+
+  gallery.innerHTML = "";
+
+  countBox.textContent = filtered.length + " photographs";
+
+  if (!filtered.length) {
+    gallery.innerHTML =
+      '<div class="empty">No photographs found. Try another search.</div>';
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  filtered.forEach(photo => {
+    const card = document.createElement("article");
+    card.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = photo.image;
+    img.alt = photo.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    const info = document.createElement("div");
+    info.className = "photo-info";
+
+    const title = document.createElement("h3");
+    title.textContent = photo.title;
+
+    const category = document.createElement("span");
+    category.textContent = photo.categoryName;
+
+    info.append(title, category);
+    card.append(img, info);
+
+    card.addEventListener("click", () => {
+      document.getElementById("lightboxImage").src = photo.original;
+      document.getElementById("lightboxImage").alt = photo.title;
+      document.getElementById("lightboxCaption").innerHTML =
+        escapeHTML(photo.title) +
+        " · " +
+        escapeHTML(photo.categoryName) +
+        ' · <a style="color:#e2c58c" target="_blank" rel="noopener" href="' +
+        escapeHTML(photo.source) +
+        '">Photo source & license</a>';
+
+      document.getElementById("lightbox").classList.add("open");
+    });
+
+    fragment.appendChild(card);
+  });
+
+  gallery.appendChild(fragment);
+}
+
+async function loadPhotos() {
+  let completed = 0;
+
+  statusBox.style.display = "block";
+
+  const jobs = collections.map(async collection => {
+    try {
+      const results = await fetchCollection(collection);
+
+      results.forEach(photo => {
+        if (!photos.some(item => item.id === photo.id)) {
+          photos.push(photo);
+        }
+      });
+
+    } catch (error) {
+      console.warn("Could not load:", collection.name, error);
+    }
+
+    completed++;
+    progress.style.width =
+      (completed / collections.length * 100) + "%";
+
+    countBox.textContent = photos.length + " photographs loaded";
+
+    renderGallery();
+  });
+
+  await Promise.all(jobs);
+
+  statusBox.style.display = "none";
+
+  if (!photos.length) {
+    statusBox.style.display = "block";
+    statusBox.textContent =
+      "Photos could not be loaded. Please check your internet connection and refresh the page.";
+  } else {
+    renderGallery();
+  }
+}
+
+document.querySelectorAll(".category-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category-btn").forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderGallery();
+  });
+});
+
+searchBox.addEventListener("input", renderGallery);
+
+document.getElementById("closeLightbox").addEventListener("click", () => {
+  document.getElementById("lightbox").classList.remove("open");
+});
+
+document.getElementById("lightbox").addEventListener("click", event => {
+  if (event.target.id === "lightbox") {
+    event.currentTarget.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+});
+
+loadPhotos();
+</script>
+
+</body>
+</html>
+
