@@ -1,1 +1,4 @@
-User-agent: *\nAllow: /\nSitemap: https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/sitemap.xml\n
+User-agent: *
+Allow: /
+
+Sitemap: https://delonemark352-cyber.github.io/CEYLONE-ELITE/sitemap.xml
