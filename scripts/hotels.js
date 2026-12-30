@@ -392,24 +392,34 @@ async function loadHotelPhotos(hotel) {
 }
 fetch(DATA_URL)
   .then(response => {
-    if (!response.ok) throw new Error("Hotel data could not load");
+    if (!response.ok) {
+      throw new Error("Hotel data could not load");
+    }
     return response.json();
   })
   .then(async data => {
     hotels = data;
 
-    await Promise.all(
-      hotels.map(async hotel => {
-        if (!hotel.images?.length) {
-          hotel.images = await loadHotelPhotos(hotel);
-        }
-      })
-    );
+    for (let i = 0; i < hotels.length; i += 3) {
+      const batch = hotels.slice(i, i + 3);
+
+      status.textContent =
+        `Loading hotel photos ${Math.min(i + 3, hotels.length)} of ${hotels.length}...`;
+
+      await Promise.all(
+        batch.map(async hotel => {
+          if (!hotel.images?.length) {
+            hotel.images = await loadHotelPhotos(hotel);
+          }
+        })
+      );
+    }
 
     populateFilters();
     renderHotels();
   })
   .catch(error => {
     console.error(error);
-    status.textContent = "Hotel collection could not load. Please refresh.";
+    status.textContent =
+      "Hotel collection could not load. Please refresh.";
   });
