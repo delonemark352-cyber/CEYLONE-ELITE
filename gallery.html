@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Sri Lanka Photo Galaxy | CEYLON ÉLITE</title>
-<meta name="description" content="Explore Sri Lanka's destinations, beaches, culture, food, wildlife and heritage through photography.">
+<meta name="description" content="Explore Sri Lanka's beautiful destinations, culture, food, wildlife and heritage.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,13 +66,9 @@ header a {
   text-align:center;
   color:white;
   background:
-    linear-gradient(rgba(3,20,14,.62),rgba(3,20,14,.78)),
+    linear-gradient(rgba(3,20,14,.55),rgba(3,20,14,.78)),
     url('https://images.unsplash.com/photo-1588598198321-9735fd5f1c4b?auto=format&fit=crop&w=1800&q=85')
     center/cover;
-}
-
-.hero-content {
-  max-width:850px;
 }
 
 .eyebrow {
@@ -340,7 +337,7 @@ footer strong {
 </header>
 
 <section class="hero">
-  <div class="hero-content">
+  <div>
     <div class="eyebrow">THE PEARL OF THE INDIAN OCEAN</div>
     <h1>Sri Lanka<br>Photo Galaxy</h1>
     <p>
@@ -365,10 +362,10 @@ footer strong {
       type="search"
       placeholder="Search places, culture, food..."
     >
-    <div class="count" id="count">Loading photographs...</div>
+    <div class="count" id="count">Preparing photographs...</div>
   </div>
 
-  <div class="categories" id="categories">
+  <div class="categories">
     <button class="category-btn active" data-category="all">ALL PHOTOS</button>
     <button class="category-btn" data-category="destinations">DESTINATIONS</button>
     <button class="category-btn" data-category="beaches">BEACHES</button>
@@ -384,10 +381,8 @@ footer strong {
   </div>
 
   <div class="status" id="status">
-    Connecting to the photo collection...
-    <div class="progress">
-      <span id="progress"></span>
-    </div>
+    Loading Sri Lanka photographs...
+    <div class="progress"><span id="progress"></span></div>
   </div>
 
   <div class="gallery" id="gallery"></div>
@@ -451,9 +446,8 @@ async function fetchCollection(collection) {
     gsrsearch:collection.query,
     gsrnamespace:"6",
     gsrlimit:"25",
-    gsrsort:"relevance",
     prop:"imageinfo",
-    iiprop:"url|extmetadata",
+    iiprop:"url|extmetadata|mime",
     iiurlwidth:"800",
     format:"json",
     origin:"*"
@@ -477,7 +471,7 @@ async function fetchCollection(collection) {
     .filter(page => {
       const info = page.imageinfo?.[0];
       return info && info.url &&
-        info.mime && info.mime.startsWith("image/");
+        (!info.mime || info.mime.startsWith("image/"));
     })
     .map(page => {
 
@@ -560,7 +554,6 @@ function renderGallery() {
     card.addEventListener("click", () => {
 
       document.getElementById("lightboxImage").src = photo.original;
-
       document.getElementById("lightboxImage").alt = photo.title;
 
       const caption = document.getElementById("lightboxCaption");
@@ -593,7 +586,6 @@ async function loadPhotos() {
   let errors = 0;
 
   statusBox.style.display = "block";
-  gallery.innerHTML = "";
 
   const jobs = collections.map(async collection => {
 
@@ -602,17 +594,15 @@ async function loadPhotos() {
       const results = await fetchCollection(collection);
 
       results.forEach(photo => {
-
         if (!photos.some(item => item.id === photo.id)) {
           photos.push(photo);
         }
-
       });
 
     } catch (error) {
 
       errors++;
-      console.error("Photo collection error:",collection.name,error);
+      console.error("Photo API error:",collection.name,error);
 
     }
 
@@ -635,17 +625,15 @@ async function loadPhotos() {
   if (!photos.length) {
 
     statusBox.style.display = "block";
-
     statusBox.textContent =
-      "No photographs could be retrieved. Please check your internet connection and try again.";
-
-  } else if (errors > 0) {
-
-    console.warn(errors + " photo searches could not be completed.");
+      "No photographs could be loaded. Please refresh and try again.";
 
   }
 
   renderGallery();
+
+  console.log("Photos loaded:",photos.length);
+  console.log("Failed searches:",errors);
 }
 
 document.querySelectorAll(".category-btn").forEach(button => {
@@ -657,7 +645,6 @@ document.querySelectorAll(".category-btn").forEach(button => {
     });
 
     button.classList.add("active");
-
     activeCategory = button.dataset.category;
 
     renderGallery();
@@ -673,19 +660,15 @@ document.getElementById("closeLightbox").addEventListener("click",() => {
 });
 
 document.getElementById("lightbox").addEventListener("click",event => {
-
   if (event.target.id === "lightbox") {
     event.currentTarget.classList.remove("open");
   }
-
 });
 
 document.addEventListener("keydown",event => {
-
   if (event.key === "Escape") {
     document.getElementById("lightbox").classList.remove("open");
   }
-
 });
 
 loadPhotos();
