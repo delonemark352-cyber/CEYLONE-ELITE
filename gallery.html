@@ -3,10 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sri Lanka Photo Galaxy | CEYLON ÉLITE</title>
-<meta name="description" content="Explore the beauty, culture, food, wildlife and extraordinary destinations of Sri Lanka through our photo gallery.">
+<meta name="description" content="Explore Sri Lanka's destinations, beaches, culture, food, wildlife and heritage through photography.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +17,6 @@
   --deep:#061c16;
   --gold:#c8a66a;
   --ivory:#f7f3ea;
-  --muted:#a9b5ac;
 }
 
 * {
@@ -35,41 +33,40 @@ body {
 
 header {
   background:var(--green);
-  color:white;
   padding:18px 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:20px;
   flex-wrap:wrap;
+  gap:15px;
 }
 
 .brand {
+  color:var(--gold);
   font-family:'Cormorant Garamond',serif;
   font-size:28px;
   letter-spacing:3px;
-  color:var(--gold);
   font-weight:700;
 }
 
 header a {
   color:white;
   text-decoration:none;
-  font-size:12px;
+  font-size:11px;
   letter-spacing:1px;
 }
 
 .hero {
   min-height:390px;
-  padding:85px 7%;
+  padding:80px 6%;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   color:white;
   background:
-    linear-gradient(90deg,rgba(3,20,14,.82),rgba(3,20,14,.38)),
-    url('https://images.unsplash.com/photo-1588598198321-9735fd5f1c4b?auto=format&fit=crop&w=2000&q=85')
+    linear-gradient(rgba(3,20,14,.62),rgba(3,20,14,.78)),
+    url('https://images.unsplash.com/photo-1588598198321-9735fd5f1c4b?auto=format&fit=crop&w=1800&q=85')
     center/cover;
 }
 
@@ -79,8 +76,8 @@ header a {
 
 .eyebrow {
   color:var(--gold);
-  letter-spacing:5px;
   font-size:11px;
+  letter-spacing:5px;
   font-weight:700;
   margin-bottom:20px;
 }
@@ -88,16 +85,16 @@ header a {
 .hero h1 {
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(48px,8vw,88px);
-  line-height:1;
   font-weight:500;
+  line-height:1;
 }
 
 .hero p {
+  max-width:620px;
   margin:22px auto 0;
-  max-width:600px;
   color:#eee9df;
-  line-height:1.8;
   font-size:14px;
+  line-height:1.9;
 }
 
 main {
@@ -113,7 +110,7 @@ main {
 
 .intro h2 {
   font-family:'Cormorant Garamond',serif;
-  font-size:42px;
+  font-size:43px;
   color:var(--green);
 }
 
@@ -125,11 +122,11 @@ main {
 
 .toolbar {
   display:flex;
-  gap:12px;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  margin-bottom:25px;
+  gap:12px;
+  margin-bottom:22px;
 }
 
 .search {
@@ -138,7 +135,6 @@ main {
   padding:15px 18px;
   border:1px solid #ddd8cc;
   background:white;
-  border-radius:3px;
   font-size:13px;
   outline:none;
 }
@@ -154,20 +150,19 @@ main {
 
 .categories {
   display:flex;
-  gap:9px;
   flex-wrap:wrap;
-  margin-bottom:30px;
+  gap:9px;
+  margin-bottom:25px;
 }
 
 .category-btn {
   border:1px solid #d9d2c3;
   background:transparent;
-  padding:10px 15px;
+  padding:10px 14px;
   color:#34463b;
   cursor:pointer;
-  font-size:11px;
-  letter-spacing:.4px;
-  transition:.25s;
+  font-size:10px;
+  letter-spacing:.5px;
 }
 
 .category-btn:hover,
@@ -179,7 +174,7 @@ main {
 
 .status {
   text-align:center;
-  padding:30px 10px;
+  padding:25px 10px;
   color:#647267;
   font-size:13px;
 }
@@ -187,15 +182,15 @@ main {
 .progress {
   height:3px;
   background:#e4dfd4;
-  margin:10px auto;
   max-width:300px;
+  margin:12px auto;
   overflow:hidden;
 }
 
 .progress span {
   display:block;
-  height:100%;
   width:0;
+  height:100%;
   background:var(--gold);
   transition:width .3s;
 }
@@ -208,18 +203,17 @@ main {
 
 .photo {
   position:relative;
-  height:260px;
+  height:255px;
   overflow:hidden;
   background:#d9ded7;
   cursor:pointer;
-  border-radius:2px;
 }
 
 .photo img {
+  display:block;
   width:100%;
   height:100%;
   object-fit:cover;
-  display:block;
   transition:transform .6s;
 }
 
@@ -233,34 +227,36 @@ main {
   left:0;
   right:0;
   padding:35px 13px 13px;
-  background:linear-gradient(transparent,rgba(0,0,0,.78));
   color:white;
+  background:linear-gradient(transparent,rgba(0,0,0,.82));
 }
 
 .photo-info h3 {
   font-family:'Cormorant Garamond',serif;
-  font-size:20px;
+  font-size:19px;
   font-weight:500;
 }
 
 .photo-info span {
-  font-size:9px;
+  display:block;
   color:#e3c68e;
+  font-size:9px;
   letter-spacing:1px;
   text-transform:uppercase;
+  margin-top:4px;
 }
 
 .empty {
   grid-column:1/-1;
   text-align:center;
-  padding:60px 10px;
+  padding:55px 10px;
   color:#777;
 }
 
 footer {
   background:var(--deep);
-  text-align:center;
   color:#aeb9b0;
+  text-align:center;
   padding:35px 15px;
   font-size:11px;
   line-height:2;
@@ -274,7 +270,7 @@ footer strong {
 .lightbox {
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.94);
+  background:rgba(0,0,0,.95);
   z-index:1000;
   display:none;
   align-items:center;
@@ -288,41 +284,46 @@ footer strong {
 
 .lightbox img {
   max-width:95%;
-  max-height:80vh;
+  max-height:78vh;
   object-fit:contain;
-}
-
-.close {
-  position:absolute;
-  top:18px;
-  right:25px;
-  font-size:35px;
-  color:white;
-  background:none;
-  border:0;
-  cursor:pointer;
 }
 
 .lightbox-caption {
   position:absolute;
-  bottom:25px;
+  bottom:20px;
   color:white;
-  font-size:12px;
   text-align:center;
+  font-size:12px;
+  max-width:90%;
+}
+
+.lightbox-caption a {
+  color:var(--gold);
+}
+
+.close {
+  position:absolute;
+  top:12px;
+  right:22px;
+  border:0;
+  background:none;
+  color:white;
+  font-size:38px;
+  cursor:pointer;
 }
 
 @media(max-width:1000px) {
-  .gallery {grid-template-columns:repeat(3,1fr);}
-  .photo {height:230px;}
+  .gallery {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
 }
 
 @media(max-width:650px) {
   main {padding:40px 4%;}
   .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
   .photo {height:190px;}
-  .photo-info h3 {font-size:17px;}
-  .hero {min-height:320px;padding:65px 5%;}
-  .intro h2 {font-size:34px;}
+  .hero {min-height:320px;padding:60px 5%;}
+  .intro h2 {font-size:35px;}
 }
 
 @media(max-width:380px) {
@@ -354,7 +355,7 @@ footer strong {
 
   <div class="intro">
     <h2>A World of Wonder</h2>
-    <p>Explore the island through our growing collection of photography.</p>
+    <p>Discover the island through our growing photography collection.</p>
   </div>
 
   <div class="toolbar">
@@ -364,7 +365,7 @@ footer strong {
       type="search"
       placeholder="Search places, culture, food..."
     >
-    <div class="count" id="count">Preparing photo collection...</div>
+    <div class="count" id="count">Loading photographs...</div>
   </div>
 
   <div class="categories" id="categories">
@@ -383,8 +384,10 @@ footer strong {
   </div>
 
   <div class="status" id="status">
-    Loading Sri Lanka photographs...
-    <div class="progress"><span id="progress"></span></div>
+    Connecting to the photo collection...
+    <div class="progress">
+      <span id="progress"></span>
+    </div>
   </div>
 
   <div class="gallery" id="gallery"></div>
@@ -394,7 +397,7 @@ footer strong {
 <footer>
   <strong>CEYLON ÉLITE</strong><br>
   DISCOVER THE EXTRAORDINARY · EXPLORE SRI LANKA<br>
-  <span>Celebrating the beauty, heritage and soul of Sri Lanka.</span>
+  Celebrating the beauty, heritage and soul of Sri Lanka.
 </footer>
 
 <div class="lightbox" id="lightbox">
@@ -411,14 +414,14 @@ const collections = [
   {id:"beaches",name:"Beaches",query:"Sri Lanka beach coast"},
   {id:"mountains",name:"Mountains",query:"Sri Lanka mountains hill country"},
   {id:"waterfalls",name:"Waterfalls",query:"Sri Lanka waterfall"},
-  {id:"wildlife",name:"Wildlife",query:"Sri Lanka wildlife elephant leopard birds"},
+  {id:"wildlife",name:"Wildlife",query:"Sri Lanka elephant leopard birds wildlife"},
   {id:"culture",name:"Culture & Traditions",query:"Sri Lanka traditional culture"},
   {id:"festivals",name:"Festivals",query:"Sri Lanka traditional festival dance"},
   {id:"food",name:"Sri Lankan Food",query:"Sri Lankan traditional food rice curry hoppers"},
   {id:"fruits",name:"Fruits & Markets",query:"Sri Lanka tropical fruits market"},
   {id:"tea",name:"Tea & Nature",query:"Sri Lanka tea plantation"},
-  {id:"heritage",name:"Heritage",query:"Sri Lanka ancient historical temple"},
-  {id:"destinations",name:"Island Beauty",query:"Sri Lanka nature village scenery"}
+  {id:"heritage",name:"Heritage",query:"Sri Lanka ancient temple heritage"},
+  {id:"destinations",name:"Island Beauty",query:"Sri Lanka village nature scenery"}
 ];
 
 let photos = [];
@@ -430,69 +433,81 @@ const countBox = document.getElementById("count");
 const searchBox = document.getElementById("search");
 const progress = document.getElementById("progress");
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function cleanText(value) {
+  const div = document.createElement("div");
+  div.innerHTML = value || "";
+  return div.textContent || "";
+}
+
+function safeTitle(title) {
+  return String(title).replace(/^File:/,"");
 }
 
 async function fetchCollection(collection) {
+
   const params = new URLSearchParams({
     action:"query",
     generator:"search",
-    gsrsearch:"filetype:bitmap " + collection.query,
+    gsrsearch:collection.query,
+    gsrnamespace:"6",
     gsrlimit:"25",
     gsrsort:"relevance",
     prop:"imageinfo",
     iiprop:"url|extmetadata",
-    iiurlwidth:"700",
+    iiurlwidth:"800",
     format:"json",
     origin:"*"
   });
 
-  const response = await fetch(API + "?" + params);
+  const response = await fetch(API + "?" + params.toString());
 
   if (!response.ok) {
-    throw new Error("Photo source unavailable");
+    throw new Error("HTTP " + response.status);
   }
 
   const data = await response.json();
+
+  if (data.error) {
+    throw new Error(data.error.info || "API error");
+  }
+
   const pages = Object.values(data.query?.pages || {});
 
   return pages
     .filter(page => {
       const info = page.imageinfo?.[0];
-      return info && info.mime && info.mime.startsWith("image/");
+      return info && info.url &&
+        info.mime && info.mime.startsWith("image/");
     })
     .map(page => {
+
       const info = page.imageinfo[0];
       const meta = info.extmetadata || {};
 
       return {
         id:page.pageid,
-        title:page.title.replace(/^File:/,""),
+        title:safeTitle(page.title),
         image:info.thumburl || info.url,
         original:info.url,
         category:collection.id,
         categoryName:collection.name,
         source:"https://commons.wikimedia.org/wiki/" +
           encodeURIComponent(page.title.replace(/ /g,"_")),
-        artist:meta.Artist?.value || "",
-        license:meta.LicenseShortName?.value || ""
+        artist:cleanText(meta.Artist?.value || ""),
+        license:cleanText(meta.LicenseShortName?.value || "")
       };
     });
 }
 
 function renderGallery() {
+
   const term = searchBox.value.toLowerCase().trim();
 
   const filtered = photos.filter(photo => {
+
     const categoryMatch =
-      activeCategory === "all" || photo.category === activeCategory;
+      activeCategory === "all" ||
+      photo.category === activeCategory;
 
     const searchMatch =
       photo.title.toLowerCase().includes(term) ||
@@ -514,6 +529,7 @@ function renderGallery() {
   const fragment = document.createDocumentFragment();
 
   filtered.forEach(photo => {
+
     const card = document.createElement("article");
     card.className = "photo";
 
@@ -522,6 +538,12 @@ function renderGallery() {
     img.alt = photo.title;
     img.loading = "lazy";
     img.decoding = "async";
+
+    img.addEventListener("error", () => {
+      card.remove();
+      countBox.textContent =
+        gallery.querySelectorAll(".photo").length + " photographs";
+    }, {once:true});
 
     const info = document.createElement("div");
     info.className = "photo-info";
@@ -532,19 +554,29 @@ function renderGallery() {
     const category = document.createElement("span");
     category.textContent = photo.categoryName;
 
-    info.append(title, category);
-    card.append(img, info);
+    info.append(title,category);
+    card.append(img,info);
 
     card.addEventListener("click", () => {
+
       document.getElementById("lightboxImage").src = photo.original;
+
       document.getElementById("lightboxImage").alt = photo.title;
-      document.getElementById("lightboxCaption").innerHTML =
-        escapeHTML(photo.title) +
-        " · " +
-        escapeHTML(photo.categoryName) +
-        ' · <a style="color:#e2c58c" target="_blank" rel="noopener" href="' +
-        escapeHTML(photo.source) +
-        '">Photo source & license</a>';
+
+      const caption = document.getElementById("lightboxCaption");
+      caption.textContent = "";
+
+      const titleText = document.createTextNode(
+        photo.title + " · " + photo.categoryName + " · "
+      );
+
+      const link = document.createElement("a");
+      link.href = photo.source;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "View source and licence";
+
+      caption.append(titleText,link);
 
       document.getElementById("lightbox").classList.add("open");
     });
@@ -556,31 +588,44 @@ function renderGallery() {
 }
 
 async function loadPhotos() {
+
   let completed = 0;
+  let errors = 0;
 
   statusBox.style.display = "block";
+  gallery.innerHTML = "";
 
   const jobs = collections.map(async collection => {
+
     try {
+
       const results = await fetchCollection(collection);
 
       results.forEach(photo => {
+
         if (!photos.some(item => item.id === photo.id)) {
           photos.push(photo);
         }
+
       });
 
     } catch (error) {
-      console.warn("Could not load:", collection.name, error);
+
+      errors++;
+      console.error("Photo collection error:",collection.name,error);
+
     }
 
     completed++;
+
     progress.style.width =
       (completed / collections.length * 100) + "%";
 
-    countBox.textContent = photos.length + " photographs loaded";
+    countBox.textContent =
+      photos.length + " photographs found";
 
     renderGallery();
+
   });
 
   await Promise.all(jobs);
@@ -588,42 +633,59 @@ async function loadPhotos() {
   statusBox.style.display = "none";
 
   if (!photos.length) {
+
     statusBox.style.display = "block";
+
     statusBox.textContent =
-      "Photos could not be loaded. Please check your internet connection and refresh the page.";
-  } else {
-    renderGallery();
+      "No photographs could be retrieved. Please check your internet connection and try again.";
+
+  } else if (errors > 0) {
+
+    console.warn(errors + " photo searches could not be completed.");
+
   }
+
+  renderGallery();
 }
 
 document.querySelectorAll(".category-btn").forEach(button => {
+
   button.addEventListener("click", () => {
-    document.querySelectorAll(".category-btn").forEach(btn =>
-      btn.classList.remove("active")
-    );
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
 
     button.classList.add("active");
+
     activeCategory = button.dataset.category;
+
     renderGallery();
+
   });
+
 });
 
-searchBox.addEventListener("input", renderGallery);
+searchBox.addEventListener("input",renderGallery);
 
-document.getElementById("closeLightbox").addEventListener("click", () => {
+document.getElementById("closeLightbox").addEventListener("click",() => {
   document.getElementById("lightbox").classList.remove("open");
 });
 
-document.getElementById("lightbox").addEventListener("click", event => {
+document.getElementById("lightbox").addEventListener("click",event => {
+
   if (event.target.id === "lightbox") {
     event.currentTarget.classList.remove("open");
   }
+
 });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown",event => {
+
   if (event.key === "Escape") {
     document.getElementById("lightbox").classList.remove("open");
   }
+
 });
 
 loadPhotos();
@@ -631,4 +693,3 @@ loadPhotos();
 
 </body>
 </html>
-
