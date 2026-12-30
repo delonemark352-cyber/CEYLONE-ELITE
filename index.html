@@ -1,17 +1,36 @@
-
 <!doctype html>
 <html lang="en">
-<head><meta name="theme-color" content="#092820">
-<meta name="google-site-verification" content="SPFgDIjVpJLzrRnbGh8mPGK8tytaOXT6wtumFVjJ5Tc" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEYLON ÉLITE | Luxury Sri Lanka Travel</title>
-<meta name="description" content="Discover extraordinary destinations, luxury photographs and unforgettable experiences across Sri Lanka.">
+
+<meta name="google-site-verification" content="SPFgDIjVpJLzrRnbGh8mPGK8tytaOXT6wtumFVjJ5Tc">
+
+<title>CEYLON ÉLITE | Discover Luxury Sri Lanka</title>
+
+<meta name="description" content="Discover the extraordinary beauty of Sri Lanka with CEYLON ÉLITE. Explore breathtaking destinations, luxury stays, travel experiences and beautiful island photography.">
+
+<meta name="robots" content="index, follow">
+
 <meta name="theme-color" content="#092820">
+
+<link rel="canonical" href="https://delonemark352-cyber.github.io/CEYLONE-ELITE/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CEYLON ÉLITE">
+<meta property="og:title" content="CEYLON ÉLITE | Discover Luxury Sri Lanka">
+<meta property="og:description" content="Discover extraordinary destinations, luxury stays and unforgettable experiences across Sri Lanka.">
+<meta property="og:url" content="https://delonemark352-cyber.github.io/CEYLONE-ELITE/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CEYLON ÉLITE | Discover Luxury Sri Lanka">
+<meta name="twitter:description" content="Explore the extraordinary beauty of Sri Lanka with CEYLON ÉLITE.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="styles/site.css">
 
 <style>
@@ -77,7 +96,7 @@ a { color:inherit; text-decoration:none; }
   font-size:25px;
 }
 
-/* HERO SLIDER */
+/* LUXURY TEA PLANTATION HERO SLIDER */
 .hero {
   min-height:650px;
   position:relative;
@@ -103,6 +122,7 @@ a { color:inherit; text-decoration:none; }
   transition:opacity 1.2s ease;
 }
 .hero-slide.active { opacity:1; }
+
 .hero-slide:first-child {
   background-image:url("./ea747694-a91d-41b2-9b73-e8939bdedac1.png");
 }
@@ -112,6 +132,7 @@ a { color:inherit; text-decoration:none; }
 .hero-slide:nth-child(3) {
   background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85");
 }
+
 .hero::after {
   content:"";
   position:absolute;
@@ -343,16 +364,16 @@ a { color:inherit; text-decoration:none; }
   margin-top:20px;
 }
 
-/* LUXURY POOL AREA */
-.home-luxury-pool {
-  padding:85px 6%;
+/* LUXURY HOTELS & RESORTS IMAGE OVERLAY */
+.home-hotels {
   background:var(--green);
+  padding:85px 6%;
 }
-.home-luxury-pool-inner {
+.home-hotels-inner {
   max-width:1350px;
   margin:auto;
 }
-.pool-feature {
+.hotel-feature {
   min-height:570px;
   position:relative;
   overflow:hidden;
@@ -364,55 +385,55 @@ a { color:inherit; text-decoration:none; }
   background:
     linear-gradient(
       90deg,
-      rgba(3,20,14,.68),
-      rgba(3,20,14,.30),
+      rgba(3,20,14,.62),
+      rgba(3,20,14,.34),
       rgba(3,20,14,.62)
     ),
-    url("https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=2000&q=90")
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90")
     center/cover no-repeat;
 }
-.pool-feature::before {
+.hotel-feature::before {
   content:"";
   position:absolute;
   inset:18px;
-  border:1px solid rgba(226,197,142,.7);
+  border:1px solid rgba(226,197,142,.65);
   pointer-events:none;
 }
-.pool-feature-content {
+.hotel-feature-content {
   position:relative;
   z-index:1;
   max-width:780px;
   padding:65px 28px;
 }
-.pool-eyebrow {
+.hotel-eyebrow {
   color:#e2c58e;
   font-size:10px;
   font-weight:700;
   letter-spacing:4px;
 }
-.pool-feature h2 {
+.hotel-feature h2 {
   font:clamp(48px,7vw,88px)/.98 "Cormorant Garamond",serif;
   margin:24px 0;
   color:white;
 }
-.pool-feature h2 em {
+.hotel-feature h2 em {
   color:#e2c58e;
   font-weight:400;
 }
-.pool-feature-description {
+.hotel-feature-description {
   max-width:590px;
   margin:0 auto;
   color:#f2eee5;
   font-size:14px;
   line-height:2;
 }
-.pool-divider {
+.hotel-divider {
   width:65px;
   height:1px;
   background:var(--gold);
   margin:28px auto;
 }
-.pool-explore-button {
+.hotel-explore-button {
   display:inline-block;
   margin-top:12px;
   padding:18px 34px;
@@ -423,85 +444,49 @@ a { color:inherit; text-decoration:none; }
   letter-spacing:1.5px;
   transition:background .3s,transform .3s;
 }
-.pool-explore-button:hover {
+.hotel-explore-button:hover {
   background:#f1dfbb;
   transform:translateY(-3px);
 }
 
-/* EXPERIENCES - FULL WIDTH LUXURY IMAGE OVERLAY */
+/* EXPERIENCES */
 .feature-band {
-  position:relative;
-  isolation:isolate;
-  min-height:650px;
-  padding:100px 9%;
+  background:var(--green);
+  color:white;
+  padding:85px 10%;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:65px;
   align-items:center;
-  color:white;
-  overflow:hidden;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(3,22,15,.88),
-      rgba(3,22,15,.67) 55%,
-      rgba(3,22,15,.48)
-    ),
-    url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=90")
-    center/cover no-repeat;
-}
-.feature-band::before {
-  content:"";
-  position:absolute;
-  inset:18px;
-  border:1px solid rgba(226,197,142,.7);
-  pointer-events:none;
-  z-index:-1;
-}
-.feature-band > div,
-.experience-list {
-  position:relative;
-  z-index:1;
-}
-.feature-band h2 {
-  font:clamp(45px,6vw,75px)/1 "Cormorant Garamond",serif;
-  margin:20px 0;
-}
-.feature-band h2 em {
-  color:var(--gold);
-  font-weight:400;
 }
 .experience-list article {
   display:flex;
   gap:22px;
   padding:20px 0;
-  border-bottom:1px solid #ffffff45;
+  border-bottom:1px solid #ffffff30;
 }
 .experience-list article>span {
   color:var(--gold);
-  font:27px "Cormorant Garamond",serif;
+  font:25px "Cormorant Garamond",serif;
 }
 .experience-list h3 {
-  font:27px "Cormorant Garamond",serif;
+  font:25px "Cormorant Garamond",serif;
   margin:0 0 8px;
 }
 .experience-list p {
-  color:#e1e5df;
+  color:#c9d0c9;
   font-size:12px;
-  line-height:1.8;
+  line-height:1.7;
 }
 .experience-page-action { margin-top:28px; }
 .experience-page-button {
   display:inline-block;
-  padding:17px 26px;
+  padding:15px 24px;
   background:var(--gold);
   color:#10251d;
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
-}
-.experience-page-button:hover {
-  background:#f1dfbb;
 }
 
 /* LUXURY STAYS */
@@ -552,7 +537,6 @@ a { color:inherit; text-decoration:none; }
   .main-nav { gap:12px; font-size:11px; }
   .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-
 @media(max-width:760px) {
   .site-header { padding:13px 5%; }
   .menu-toggle { display:block; }
@@ -579,33 +563,25 @@ a { color:inherit; text-decoration:none; }
   .card-copy h3 { font-size:24px; }
   .filters { flex-direction:column; }
   .filters select { width:100%; }
-
-  .home-luxury-pool { padding:55px 18px; }
-  .pool-feature { min-height:480px; }
-  .pool-feature::before { inset:12px; }
-  .pool-feature-content { padding:55px 22px; }
-  .pool-feature-description { font-size:13px; }
-  .pool-explore-button { padding:16px 22px; }
-
+  .home-hotels { padding:55px 18px; }
+  .hotel-feature { min-height:480px; }
+  .hotel-feature::before { inset:12px; }
+  .hotel-feature-content { padding:55px 22px; }
+  .hotel-feature-description { font-size:13px; }
+  .hotel-explore-button { padding:16px 22px; }
   .feature-band {
     grid-template-columns:1fr;
-    min-height:750px;
-    padding:75px 8%;
+    padding:65px 7%;
     gap:25px;
-    background-position:center;
   }
-  .feature-band::before { inset:12px; }
-
   .home-gallery { padding:65px 18px; }
   .home-gallery-card { height:185px; }
 }
-
 @media(max-width:440px) {
   .destination-grid { grid-template-columns:1fr; }
   .destination-photo { height:220px; }
   .home-gallery-card { height:155px; }
 }
-
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     scroll-behavior:auto!important;
@@ -630,17 +606,18 @@ a { color:inherit; text-decoration:none; }
   <nav class="main-nav">
     <a href="#destinations">Destinations</a>
     <a href="#photo-gallery">Photo Gallery</a>
-    <a href="#luxury-pool">Luxury Escapes</a>
+    <a href="#hotels">Hotels &amp; Resorts</a>
     <a href="experiences.html">Experiences</a>
-    <a href="luxury-stays.html">Luxury Photo Galaxy</a>
+    <a href="#stays">Luxury stays</a>
     <a href="#about">Our approach</a>
   </nav>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- LUXURY TEA PLANTATION HERO -->
 <section class="hero">
+
   <div class="hero-slides" aria-hidden="true">
     <div class="hero-slide active"></div>
     <div class="hero-slide"></div>
@@ -649,11 +626,14 @@ a { color:inherit; text-decoration:none; }
 
   <div class="hero-copy">
     <p class="eyebrow" id="hero-eyebrow">THE TEA COUNTRY · SRI LANKA</p>
+
     <h1 id="hero-title">Discover the <em>Extraordinary.</em></h1>
+
     <p class="hero-lead" id="hero-description">
       Wander through emerald tea gardens, discover timeless traditions
       and experience the extraordinary beauty of Sri Lanka's highlands.
     </p>
+
     <a class="gold-button" href="#destinations">
       Explore Sri Lanka <span>→</span>
     </a>
@@ -720,9 +700,10 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- PHOTO GALLERY -->
+<!-- HOMEPAGE PHOTO GALLERY -->
 <section class="home-gallery" id="photo-gallery">
   <div class="home-gallery-inner">
+
     <div class="home-gallery-heading">
       <p class="eyebrow">THE BEAUTY OF SRI LANKA</p>
       <h2>Island <em>Photo Collection.</em></h2>
@@ -745,31 +726,44 @@ a { color:inherit; text-decoration:none; }
         EXPLORE FULL PHOTO GALLERY →
       </a>
     </div>
+
   </div>
 </section>
 
-<!-- LUXURY POOL AREA -->
-<section class="home-luxury-pool" id="luxury-pool">
-  <div class="home-luxury-pool-inner">
-    <div class="pool-feature">
-      <div class="pool-feature-content">
-        <p class="pool-eyebrow">A PRIVATE PARADISE · SRI LANKA</p>
-        <h2>Escape Into <em>Extraordinary.</em></h2>
-        <div class="pool-divider"></div>
-        <p class="pool-feature-description">
-          Discover extraordinary places to stay, from tranquil poolside
-          retreats to breathtaking luxury escapes. Find your own moment
-          of serenity in the beauty of Sri Lanka.
+<!-- LUXURY HOTELS & RESORTS FEATURE -->
+<section class="home-hotels" id="hotels">
+  <div class="home-hotels-inner">
+
+    <div class="hotel-feature">
+      <div class="hotel-feature-content">
+
+        <p class="hotel-eyebrow">
+          STAY SOMEWHERE EXTRAORDINARY
         </p>
-        <a class="pool-explore-button" href="luxury-stays.html">
-          EXPLORE LUXURY PHOTO GALAXY →
+
+        <h2>
+          Luxury <em>Hotels &amp; Resorts.</em>
+        </h2>
+
+        <div class="hotel-divider"></div>
+
+        <p class="hotel-feature-description">
+          Discover Sri Lanka's remarkable collection of luxury hotels,
+          private villas and beautiful resort escapes. From breathtaking
+          oceanfront retreats to peaceful hideaways surrounded by nature,
+          find your perfect place to stay.
+        </p>
+
+        <a class="hotel-explore-button" href="hotels.html">
+          EXPLORE HOTELS &amp; RESORTS →
         </a>
+
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- EXPERIENCES - LUXURY IMAGE OVERLAY -->
 <section class="feature-band" id="experiences">
   <div>
     <p class="eyebrow">BEYOND THE ORDINARY</p>
@@ -811,17 +805,16 @@ a { color:inherit; text-decoration:none; }
   </div>
 </section>
 
-<!-- LUXURY STAYS LINK -->
 <section class="section-wrap stay-section" id="stays">
   <p class="eyebrow">REST, REFINED</p>
   <h2>Discover <em>luxury stays.</em></h2>
   <p class="stay-copy">
     Find inspiration for memorable stays across Sri Lanka,
     from intimate boutique retreats to distinctive coastal and
-    highland hideaways. Explore our Luxury Photo Galaxy.
+    highland hideaways. Always confirm facilities and availability
+    directly with each property.
   </p>
   <div class="stay-links">
-    <a class="outline-link" href="luxury-stays.html">EXPLORE LUXURY PHOTO GALAXY →</a>
     <a class="outline-link" href="https://www.srilanka.travel/" target="_blank" rel="noopener">Sri Lanka Travel</a>
     <a class="outline-link" href="#destinations">Explore destinations</a>
   </div>
@@ -849,9 +842,9 @@ a { color:inherit; text-decoration:none; }
   <div class="footer-links">
     <a href="#destinations">Destinations</a>
     <a href="#photo-gallery">Photo Gallery</a>
-    <a href="#luxury-pool">Luxury Escapes</a>
+    <a href="#hotels">Hotels &amp; Resorts</a>
     <a href="experiences.html">Experiences</a>
-    <a href="luxury-stays.html">Luxury Photo Galaxy</a>
+    <a href="#stays">Luxury stays</a>
   </div>
   <small>
     © <span id="year"></span> CEYLON ÉLITE ·
@@ -1028,6 +1021,7 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.addEventListener("click", function () {
       const isOpen = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       toggle.textContent = isOpen ? "×" : "☰";
     });
 
@@ -1035,6 +1029,7 @@ document.addEventListener("DOMContentLoaded", function () {
       link.addEventListener("click", function () {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
         toggle.textContent = "☰";
       });
     });
