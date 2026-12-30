@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Experiences | CEYLON ÉLITE</title>
+<meta name="description" content="Discover extraordinary luxury experiences across Sri Lanka with CEYLON ÉLITE.">
+<link rel="stylesheet" href="./styles/site.css">
+
+<style>
+*{box-sizing:border-box}
+.experience-hero{
+min-height:680px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:100px 24px;
+color:white;
+background:
+linear-gradient(rgba(8,25,20,.42),rgba(8,25,20,.65)),
+url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=90")
+center/cover no-repeat;
+}
+.experience-hero-content{max-width:850px}
+.experience-hero .eyebrow{
+color:#e5c98d;
+letter-spacing:5px;
+font-size:12px;
+}
+.experience-hero h1{
+font-family:Georgia,serif;
+font-size:clamp(42px,7vw,78px);
+font-weight:400;
+margin:25px 0;
+}
+.experience-hero p{
+font-size:17px;
+line-height:1.9;
+max-width:650px;
+margin:auto;
+}
+.experience-intro{
+max-width:850px;
+margin:85px auto 55px;
+padding:0 24px;
+text-align:center;
+}
+.experience-intro span,.experience-section-label{
+color:#a8874d;
+letter-spacing:3px;
+font-size:11px;
+font-weight:bold;
+}
+.experience-intro h2{
+font-family:Georgia,serif;
+font-size:clamp(30px,5vw,45px);
+font-weight:400;
+margin:18px 0;
+}
+.experience-intro p{line-height:1.9;color:#777}
+.experience-collection{
+max-width:1250px;
+margin:auto;
+padding:0 24px 100px;
+}
+.experience-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:28px;
+margin-top:35px;
+}
+.experience-card{
+background:#fff;
+border:1px solid #e9e3d8;
+overflow:hidden;
+color:#173d32;
+transition:transform .3s,box-shadow .3s;
+}
+.experience-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+.experience-image{
+height:245px;
+overflow:hidden;
+position:relative;
+background:#e8e4dc;
+}
+.experience-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .5s;
+}
+.experience-card:hover img{transform:scale(1.06)}
+.experience-number{
+position:absolute;
+top:15px;
+left:15px;
+color:white;
+background:rgba(15,45,36,.85);
+padding:8px 12px;
+font-size:10px;
+letter-spacing:2px;
+}
+.experience-card-content{padding:25px}
+.experience-card-content span{
+color:#a8874d;
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+.experience-card-content h3{
+font-family:Georgia,serif;
+font-size:25px;
+font-weight:400;
+margin:12px 0;
+}
+.experience-card-content p{
+color:#777;
+line-height:1.7;
+font-size:14px;
+margin:0;
+}
+.experience-bottom{
+background:#143a30;
+color:white;
+text-align:center;
+padding:75px 24px;
+}
+.experience-bottom h2{
+font-family:Georgia,serif;
+font-size:36px;
+font-weight:400;
+margin:15px 0;
+}
+.experience-bottom p{color:#dedbd2;line-height:1.8}
+.experience-bottom a{
+display:inline-block;
+margin-top:20px;
+padding:15px 28px;
+border:1px solid #d8bd83;
+color:#e5cc98;
+text-decoration:none;
+letter-spacing:2px;
+font-size:11px;
+}
+@media(max-width:850px){
+.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+.experience-grid{grid-template-columns:1fr}
+.experience-image{height:230px}
+.experience-hero{min-height:500px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="header-inner">
+<a href="index.html" class="brand">CEYLON <span>ÉLITE</span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="main-nav">
+<a href="index.html#destinations">Destinations</a>
+<a href="hotels.html">Hotels &amp; Resorts</a>
+<a href="experiences.html">Experiences</a>
+<a href="index.html#stays">Luxury stays</a>
+<a href="index.html#about">Our approach</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="experience-hero">
+<div class="experience-hero-content">
+<span class="eyebrow">THE ART OF EXPERIENCING SRI LANKA</span>
+<h1>Extraordinary Experiences</h1>
+<p>Beyond the ordinary, discover remarkable moments, unforgettable adventures and exceptional experiences across the island.</p>
+</div>
+</section>
+
+<section class="experience-intro">
+<span>DISCOVER SOMETHING EXTRAORDINARY</span>
+<h2>Experiences That Stay With You</h2>
+<p>From extraordinary wildlife encounters to peaceful wellness retreats, ocean adventures and timeless cultural discoveries, explore the many ways to experience the beauty of Sri Lanka.</p>
+</section>
+
+<section class="experience-collection">
+<span class="experience-section-label">CURATED EXPERIENCES</span>
+
+<div class="experience-grid">
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=85" alt="Wildlife safari" loading="lazy">
+<span class="experience-number">01</span>
+</div>
+<div class="experience-card-content">
+<span>Wildlife &amp; Nature</span>
+<h3>Wildlife &amp; Safari</h3>
+<p>Discover extraordinary wildlife and unforgettable encounters in the natural world.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85" alt="Ocean experience" loading="lazy">
+<span class="experience-number">02</span>
+</div>
+<div class="experience-card-content">
+<span>Ocean &amp; Coast</span>
+<h3>Ocean Experiences</h3>
+<p>Embrace the ocean through sailing, coastal escapes and remarkable marine experiences.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85" alt="Outdoor adventure" loading="lazy">
+<span class="experience-number">03</span>
+</div>
+<div class="experience-card-content">
+<span>Adventure &amp; Discovery</span>
+<h3>Adventure &amp; Outdoors</h3>
+<p>Experience breathtaking landscapes through outdoor adventures and exploration.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" alt="Wellness and spa" loading="lazy">
+<span class="experience-number">04</span>
+</div>
+<div class="experience-card-content">
+<span>Relaxation &amp; Renewal</span>
+<h3>Wellness &amp; Spa</h3>
+<p>Rediscover balance with peaceful wellness rituals, spa journeys and relaxation.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85" alt="Cultural heritage" loading="lazy">
+<span class="experience-number">05</span>
+</div>
+<div class="experience-card-content">
+<span>Heritage &amp; Tradition</span>
+<h3>Culture &amp; Heritage</h3>
+<p>Explore timeless traditions, fascinating heritage and the island's cultural character.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85" alt="Tea country and nature" loading="lazy">
+<span class="experience-number">06</span>
+</div>
+<div class="experience-card-content">
+<span>Landscapes &amp; Nature</span>
+<h3>Tea &amp; Nature</h3>
+<p>Discover beautiful landscapes, tea country and the quiet charm of nature.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Fine dining" loading="lazy">
+<span class="experience-number">07</span>
+</div>
+<div class="experience-card-content">
+<span>Food &amp; Culinary</span>
+<h3>Luxury Dining</h3>
+<p>Enjoy memorable dining moments, local flavours and exceptional culinary experiences.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85" alt="Romantic experience" loading="lazy">
+<span class="experience-number">08</span>
+</div>
+<div class="experience-card-content">
+<span>Intimate Moments</span>
+<h3>Romantic &amp; Private</h3>
+<p>Celebrate special moments through intimate escapes and thoughtfully curated experiences.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=85" alt="Scenic journey" loading="lazy">
+<span class="experience-number">09</span>
+</div>
+<div class="experience-card-content">
+<span>Journeys &amp; Views</span>
+<h3>Scenic Journeys</h3>
+<p>Take in beautiful scenery and memorable journeys through extraordinary landscapes.</p>
+</div>
+</article>
+
+<article class="experience-card">
+<div class="experience-image">
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Exclusive luxury experience" loading="lazy">
+<span class="experience-number">10</span>
+</div>
+<div class="experience-card-content">
+<span>Exceptional Living</span>
+<h3>Exclusive Experiences</h3>
+<p>Discover distinctive moments designed around privacy, comfort and individuality.</p>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="experience-bottom">
+<span class="experience-section-label">CEYLON ÉLITE</span>
+<h2>Your Journey, Beyond Ordinary</h2>
+<p>Discover a more extraordinary side of Sri Lanka.</p>
+<a href="index.html#destinations">EXPLORE SRI LANKA</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<p>© <span id="year">2026</span> CEYLON ÉLITE. Discover the Extraordinary.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+const toggle=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
+
+if(toggle&&nav){
+toggle.addEventListener("click",function(){
+const isOpen=nav.classList.toggle("open");
+toggle.setAttribute("aria-expanded",String(isOpen));
+toggle.textContent=isOpen?"×":"☰";
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",function(){
+nav.classList.remove("open");
+toggle.setAttribute("aria-expanded","false");
+toggle.textContent="☰";
+});
+});
+}
+
+const year=document.getElementById("year");
+if(year)year.textContent=new Date().getFullYear();
+});
+</script>
+
+</body>
+</html>
