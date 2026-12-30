@@ -5,14 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Luxury Adventures in Sri Lanka | CEYLON ÉLITE</title>
-<meta name="description" content="Discover Sri Lankan adventures including surfing, rafting, diving, wildlife safaris, whale watching and hiking with CEYLON ÉLITE.">
+<title>Sri Lanka Experiences | CEYLON ÉLITE</title>
+<meta name="description" content="Discover authentic Sri Lankan destinations and experiences through photographs of Sigiriya, Ella, Yala, Mirissa, Galle, Trincomalee and more.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#092820">
-
 <link rel="canonical" href="https://delonemark352-cyber.github.io/CEYLONE-ELITE/experiences.html">
 <meta property="og:title" content="Sri Lanka Experiences | CEYLON ÉLITE">
-<meta property="og:description" content="Discover extraordinary adventures across Sri Lanka.">
+<meta property="og:description" content="Explore authentic photographs of Sri Lanka.">
 <meta property="og:url" content="https://delonemark352-cyber.github.io/CEYLONE-ELITE/experiences.html">
 <meta property="og:type" content="website">
 
@@ -24,79 +23,67 @@
 body{background:var(--cream)}
 
 .experience-hero{
-min-height:600px;display:flex;align-items:center;
-justify-content:center;text-align:center;
-padding:90px 24px;color:white;
-background:linear-gradient(rgba(5,24,19,.5),rgba(5,24,19,.7)),
-url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85") center/cover
+min-height:550px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:80px 22px;color:white;
+background:linear-gradient(rgba(5,24,19,.5),rgba(5,24,19,.75)),
+url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85") center/cover
 }
-.hero-content{max-width:850px}
-.eyebrow,.section-label{
-color:var(--gold);letter-spacing:4px;font-size:11px
-}
-.experience-hero h1{
-font:400 clamp(42px,7vw,78px) Georgia,serif;margin:25px 0
-}
+.hero-content{max-width:800px}
+.eyebrow,.section-label{color:var(--gold);letter-spacing:4px;font-size:11px}
+.experience-hero h1{font:400 clamp(42px,7vw,76px) Georgia,serif;margin:25px 0}
 .experience-hero p{line-height:1.9;max-width:650px;margin:auto}
 
 .intro{text-align:center;max-width:850px;margin:75px auto;padding:0 22px}
-.intro h2,.gallery-heading h2{
-font:400 clamp(32px,5vw,46px) Georgia,serif;color:var(--green)
-}
+.intro h2,.gallery-heading h2{font:400 clamp(32px,5vw,46px) Georgia,serif;color:var(--green)}
 .intro p,.gallery-heading p{color:#777;line-height:1.9;font-size:14px}
 
-.featured,.gallery-inner{max-width:1250px;margin:auto;padding:0 22px 85px}
+.featured,.gallery-inner{max-width:1250px;margin:auto;padding:0 22px 80px}
 .section-heading,.gallery-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font:400 40px Georgia,serif;color:var(--green)}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 
-.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.feature-card{height:300px;position:relative;overflow:hidden;color:white;text-decoration:none}
+.feature-card{height:290px;position:relative;overflow:hidden;color:white;text-decoration:none;background:#183d31}
 .feature-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.feature-card:hover img{transform:scale(1.07)}
+.feature-card:hover img{transform:scale(1.06)}
 .feature-overlay{
-position:absolute;inset:0;
-background:linear-gradient(transparent,rgba(0,0,0,.8));
-display:flex;flex-direction:column;justify-content:flex-end;padding:22px
+position:absolute;inset:0;display:flex;flex-direction:column;
+justify-content:flex-end;padding:22px;
+background:linear-gradient(transparent,rgba(0,0,0,.8))
 }
 .feature-overlay span{color:#e7cd96;font-size:10px;letter-spacing:2px}
-.feature-overlay h3{font:400 25px Georgia,serif;margin:10px 0}
+.feature-overlay h3{font:400 25px Georgia,serif;margin:9px 0}
 .feature-overlay p{font-size:12px;margin:0}
 
 .gallery-section{background:white;padding:80px 0}
 .gallery-heading h2{margin:15px 0}
-.filters{
-display:flex;flex-wrap:wrap;justify-content:center;
-gap:9px;margin:30px 0
-}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:30px 0}
 .filter-btn{
-padding:11px 15px;border:1px solid #d8d0c1;
+padding:11px 14px;border:1px solid #d8d0c1;
 background:white;color:var(--green);font-size:10px;cursor:pointer
 }
 .filter-btn.active,.filter-btn:hover{background:var(--green);color:#ead6a7}
 
-.search-row{display:flex;max-width:550px;margin:0 auto 30px;gap:8px}
+.search-row{display:flex;max-width:550px;margin:0 auto 25px;gap:8px}
 .search-row input{flex:1;min-width:0;padding:13px;border:1px solid #ddd}
 .search-row button,.load-btn{
 background:var(--green);color:#ead6a7;border:1px solid var(--gold);
 padding:13px 22px;cursor:pointer;font-size:10px;letter-spacing:1px
 }
 .gallery-status{text-align:center;color:#777;font-size:12px;margin:20px}
-
 .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.photo-card{
-height:230px;position:relative;overflow:hidden;
-background:#eee;cursor:pointer
-}
-.photo-card img{
-width:100%;height:100%;object-fit:cover;
-display:block;transition:.4s
-}
-.photo-card:hover img{transform:scale(1.06)}
+.photo-card{height:235px;position:relative;overflow:hidden;background:#eee}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.photo-card:hover img{transform:scale(1.05)}
 .photo-caption{
 position:absolute;bottom:0;left:0;right:0;
-padding:30px 12px 12px;color:white;
-background:linear-gradient(transparent,rgba(0,0,0,.75));
+padding:35px 12px 12px;color:white;
+background:linear-gradient(transparent,rgba(0,0,0,.8));
 font:16px Georgia,serif
+}
+.photo-place{display:block;font:10px Arial,sans-serif;color:#e7cd96;margin-top:5px}
+.photo-source{
+position:absolute;top:9px;right:9px;background:rgba(0,0,0,.65);
+color:white;padding:7px 9px;font-size:10px;text-decoration:none
 }
 .load-area{text-align:center;margin-top:35px}
 .photo-note{text-align:center;color:#888;font-size:11px;margin:25px 15px;line-height:1.8}
@@ -106,28 +93,28 @@ font:16px Georgia,serif
 .bottom-section p{color:#ddd}
 .bottom-section a{
 display:inline-block;margin-top:20px;padding:14px 25px;
-border:1px solid var(--gold);color:#ead6a7;
-text-decoration:none;font-size:10px;letter-spacing:2px
+border:1px solid var(--gold);color:#ead6a7;text-decoration:none;
+font-size:10px;letter-spacing:2px
 }
 
 .lightbox{
-display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);
 z-index:9999;align-items:center;justify-content:center;padding:25px
 }
 .lightbox.open{display:flex}
-.lightbox img{max-width:95%;max-height:85vh;object-fit:contain}
+.lightbox img{max-width:95%;max-height:82vh;object-fit:contain}
 .lightbox button{
 position:absolute;top:15px;right:25px;background:none;
 border:0;color:white;font-size:38px;cursor:pointer
 }
-.lightbox p{position:absolute;bottom:12px;color:white;font-size:12px}
+.lightbox p{position:absolute;bottom:12px;color:white;font-size:12px;text-align:center}
 
 @media(max-width:850px){
 .featured-grid{grid-template-columns:repeat(2,1fr)}
 .photo-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:560px){
-.experience-hero{min-height:480px}
+.experience-hero{min-height:460px}
 .featured-grid{grid-template-columns:1fr}
 .photo-grid{grid-template-columns:repeat(2,1fr);gap:9px}
 .photo-card{height:180px}
@@ -145,10 +132,10 @@ border:0;color:white;font-size:38px;cursor:pointer
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="main-nav">
 <a href="index.html#destinations">Destinations</a>
-<a href="hotels.html">Hotels &amp; Resorts</a>
+<a href="luxury-stays.html">Luxury Stays</a>
 <a href="experiences.html">Experiences</a>
-<a href="index.html#stays">Luxury stays</a>
-<a href="index.html#about">Our approach</a>
+<a href="gallery.html">Gallery</a>
+<a href="index.html#about">About</a>
 </nav>
 </div>
 </header>
@@ -159,67 +146,62 @@ border:0;color:white;font-size:38px;cursor:pointer
 <div class="hero-content">
 <span class="eyebrow">THE CEYLON ÉLITE EXPERIENCE COLLECTION</span>
 <h1>Discover the Extraordinary</h1>
-<p>From turquoise oceans and wild landscapes to breathtaking highlands, discover remarkable adventures across Sri Lanka.</p>
+<p>Explore the real beauty of Sri Lanka through its iconic destinations, breathtaking landscapes, coastlines and unforgettable journeys.</p>
 </div>
 </section>
 
 <section class="intro">
 <span class="section-label">A WORLD OF EXPERIENCES</span>
-<h2>Adventure. Discover. Experience.</h2>
-<p>Explore real activities available across Sri Lanka, from ocean adventures and mountain trails to wildlife encounters and unforgettable journeys.</p>
+<h2>Authentic Sri Lanka</h2>
+<p>Discover photographs from real Sri Lankan locations, from the ancient rock fortress of Sigiriya to the beautiful beaches of the south and the green highlands.</p>
 </section>
 
 <section class="featured">
 <div class="section-heading">
 <span class="section-label">EXPLORE THE ISLAND</span>
-<h2>Experiences Across Sri Lanka</h2>
+<h2>Discover Sri Lanka</h2>
 </div>
 
 <div class="featured-grid">
 
-<a class="feature-card" href="#gallery" data-category="Safari">
-<img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80" alt="Safari">
-<div class="feature-overlay"><span>01 / WILDLIFE</span><h3>Wildlife Safari</h3><p>Yala · Udawalawe · Wilpattu</p></div>
+<a class="feature-card" href="#gallery" data-place="Yala">
+<img data-place-image="Yala" alt="Yala National Park">
+<div class="feature-overlay"><span>01 / WILDLIFE</span><h3>Yala National Park</h3><p>Wildlife · Nature · Safari</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Surfing">
-<img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80" alt="Surfing">
-<div class="feature-overlay"><span>02 / OCEAN</span><h3>Surfing Adventures</h3><p>Arugam Bay · Weligama</p></div>
+<a class="feature-card" href="#gallery" data-place="Ella">
+<img data-place-image="Ella" alt="Ella Sri Lanka">
+<div class="feature-overlay"><span>02 / HIGHLANDS</span><h3>Ella</h3><p>Mountains · Waterfalls · Train journeys</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Rafting">
-<img src="https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=900&q=80" alt="Rafting">
-<div class="feature-overlay"><span>03 / ADVENTURE</span><h3>White Water Rafting</h3><p>Kitulgala</p></div>
+<a class="feature-card" href="#gallery" data-place="Sigiriya">
+<img data-place-image="Sigiriya" alt="Sigiriya Sri Lanka">
+<div class="feature-overlay"><span>03 / HERITAGE</span><h3>Sigiriya</h3><p>Ancient history · Landscapes</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Diving">
-<img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="Diving">
-<div class="feature-overlay"><span>04 / UNDERWATER</span><h3>Scuba Diving</h3><p>Hikkaduwa · Unawatuna · Trincomalee</p></div>
+<a class="feature-card" href="#gallery" data-place="Mirissa">
+<img data-place-image="Mirissa" alt="Mirissa Sri Lanka">
+<div class="feature-overlay"><span>04 / COASTLINE</span><h3>Mirissa</h3><p>Beaches · Ocean · Marine life</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Whale Watching">
-<img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=900&q=80" alt="Whale watching">
-<div class="feature-overlay"><span>05 / MARINE LIFE</span><h3>Whale Watching</h3><p>Mirissa · Trincomalee</p></div>
+<a class="feature-card" href="#gallery" data-place="Arugam Bay">
+<img data-place-image="Arugam Bay" alt="Arugam Bay Sri Lanka">
+<div class="feature-overlay"><span>05 / SURFING</span><h3>Arugam Bay</h3><p>Surfing · Beaches · Ocean</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Hiking">
-<img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80" alt="Hiking">
-<div class="feature-overlay"><span>06 / HIGHLANDS</span><h3>Hiking &amp; Trekking</h3><p>Ella · Horton Plains · Knuckles</p></div>
+<a class="feature-card" href="#gallery" data-place="Galle Fort">
+<img data-place-image="Galle Fort" alt="Galle Fort Sri Lanka">
+<div class="feature-overlay"><span>06 / CULTURE</span><h3>Galle Fort</h3><p>Heritage · Architecture · Coast</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Zipline">
-<img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80" alt="Nature adventure">
-<div class="feature-overlay"><span>07 / THRILL</span><h3>Zipline Adventures</h3><p>Ella · Flying Ravana</p></div>
+<a class="feature-card" href="#gallery" data-place="Trincomalee">
+<img data-place-image="Trincomalee" alt="Trincomalee Sri Lanka">
+<div class="feature-overlay"><span>07 / EAST COAST</span><h3>Trincomalee</h3><p>Beaches · Ocean · Nature</p></div>
 </a>
 
-<a class="feature-card" href="#gallery" data-category="Water Sports">
-<img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=900&q=80" alt="Water sports">
-<div class="feature-overlay"><span>08 / WATER SPORTS</span><h3>Water Sports</h3><p>Bentota · Kalpitiya · Negombo</p></div>
-</a>
-
-<a class="feature-card" href="#gallery" data-category="Train Journeys">
-<img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80" alt="Train journey">
-<div class="feature-overlay"><span>09 / SCENIC JOURNEYS</span><h3>Scenic Train Journeys</h3><p>Kandy · Ella · Nanu Oya</p></div>
+<a class="feature-card" href="#gallery" data-place="Nuwara Eliya">
+<img data-place-image="Nuwara Eliya" alt="Nuwara Eliya Sri Lanka">
+<div class="feature-overlay"><span>08 / TEA COUNTRY</span><h3>Nuwara Eliya</h3><p>Tea estates · Mountains · Lakes</p></div>
 </a>
 
 </div>
@@ -229,39 +211,37 @@ border:0;color:white;font-size:38px;cursor:pointer
 <div class="gallery-inner">
 
 <div class="gallery-heading">
-<span class="section-label">THE EXPERIENCE GALLERY</span>
-<h2>Find Your Next Adventure</h2>
-<p>Explore photographs inspired by Sri Lankan travel and outdoor experiences.</p>
+<span class="section-label">AUTHENTIC PHOTOGRAPHY</span>
+<h2>Sri Lanka Photo Gallery</h2>
+<p>Photographs sourced from Wikimedia Commons location categories.</p>
 </div>
 
 <div class="filters">
-<button class="filter-btn active" data-category="All">ALL</button>
-<button class="filter-btn" data-category="Surfing">SURFING</button>
-<button class="filter-btn" data-category="Diving">DIVING</button>
-<button class="filter-btn" data-category="Rafting">RAFTING</button>
-<button class="filter-btn" data-category="Safari">SAFARI</button>
-<button class="filter-btn" data-category="Whale Watching">WHALE WATCHING</button>
-<button class="filter-btn" data-category="Hiking">HIKING</button>
-<button class="filter-btn" data-category="Zipline">ZIPLINE</button>
-<button class="filter-btn" data-category="Water Sports">WATER SPORTS</button>
-<button class="filter-btn" data-category="Train Journeys">TRAIN JOURNEYS</button>
+<button class="filter-btn active" data-filter="All">ALL PHOTOS</button>
+<button class="filter-btn" data-filter="Yala">YALA</button>
+<button class="filter-btn" data-filter="Ella">ELLA</button>
+<button class="filter-btn" data-filter="Sigiriya">SIGIRIYA</button>
+<button class="filter-btn" data-filter="Mirissa">MIRISSA</button>
+<button class="filter-btn" data-filter="Arugam Bay">ARUGAM BAY</button>
+<button class="filter-btn" data-filter="Galle Fort">GALLE</button>
+<button class="filter-btn" data-filter="Trincomalee">TRINCOMALEE</button>
+<button class="filter-btn" data-filter="Nuwara Eliya">NUWARA ELIYA</button>
 </div>
 
 <div class="search-row">
-<input type="search" id="searchInput" placeholder="Search an experience...">
+<input type="search" id="searchInput" placeholder="Search a Sri Lankan location...">
 <button id="searchBtn">SEARCH</button>
 </div>
 
-<p class="gallery-status" id="status">Loading photographs...</p>
+<p class="gallery-status" id="status">Loading Sri Lankan photographs...</p>
 <div class="photo-grid" id="photoGrid"></div>
 
 <div class="load-area">
-<button class="load-btn" id="loadMore">LOAD MORE PHOTOS</button>
+<button class="load-btn" id="loadMore" style="display:none">LOAD MORE PHOTOS</button>
 </div>
 
 <p class="photo-note">
-Photography from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
-Images are illustrative and do not necessarily depict the exact Sri Lankan location named.
+Images are retrieved from Wikimedia Commons. Each photograph links to its original file page, where its photographer and individual licence details can be checked.
 </p>
 
 </div>
@@ -269,8 +249,8 @@ Images are illustrative and do not necessarily depict the exact Sri Lankan locat
 
 <section class="bottom-section">
 <span class="section-label">CEYLON ÉLITE</span>
-<h2>Your Island. Your Adventure.</h2>
-<p>Discover a more extraordinary side of Sri Lanka.</p>
+<h2>Your Island. Your Journey.</h2>
+<p>Discover the extraordinary beauty of Sri Lanka.</p>
 <a href="index.html#destinations">EXPLORE DESTINATIONS</a>
 </section>
 
@@ -287,47 +267,37 @@ Images are illustrative and do not necessarily depict the exact Sri Lankan locat
 </footer>
 
 <script>
-document.addEventListener("DOMContentLoaded",function(){
+document.addEventListener("DOMContentLoaded",()=>{
 
-const toggle=document.querySelector(".menu-toggle");
+const menu=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".main-nav");
 
-if(toggle&&nav){
-toggle.addEventListener("click",()=>{
+if(menu&&nav){
+menu.addEventListener("click",()=>{
 const open=nav.classList.toggle("open");
-toggle.setAttribute("aria-expanded",String(open));
-toggle.textContent=open?"×":"☰";
+menu.setAttribute("aria-expanded",String(open));
+menu.textContent=open?"×":"☰";
 });
-
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+nav.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
 nav.classList.remove("open");
-toggle.setAttribute("aria-expanded","false");
-toggle.textContent="☰";
-}));
+menu.setAttribute("aria-expanded","false");
+menu.textContent="☰";
+});
+});
 }
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-const photos=[
-{url:"photo-1516426122078-c23e76319801",name:"Wildlife Safari",cat:"Safari"},
-{url:"photo-1502680390469-be75c86b636f",name:"Surfing Adventure",cat:"Surfing"},
-{url:"photo-1530866495561-507c9faab2ed",name:"White Water Rafting",cat:"Rafting"},
-{url:"photo-1544551763-46a013bb70d5",name:"Scuba Diving",cat:"Diving"},
-{url:"photo-1568430462989-44163eb1752f",name:"Whale Watching",cat:"Whale Watching"},
-{url:"photo-1551632811-561732d1e306",name:"Hiking & Trekking",cat:"Hiking"},
-{url:"photo-1473448912268-2022ce9509d8",name:"Nature Adventure",cat:"Hiking"},
-{url:"photo-1530053969600-caed2596d242",name:"Water Sports",cat:"Water Sports"},
-{url:"photo-1474487548417-781cb71495f3",name:"Scenic Train Journey",cat:"Train Journeys"},
-{url:"photo-1500534623283-312aade485b7",name:"Island Landscapes",cat:"Hiking"},
-{url:"photo-1519046904884-53103b34b206",name:"Ocean Escape",cat:"Water Sports"},
-{url:"photo-1530789253388-582c481c54b0",name:"Outdoor Discovery",cat:"Hiking"},
-{url:"photo-1540555700478-4be289fbecef",name:"Wellness Retreat",cat:"All"},
-{url:"photo-1513635269975-59663e0ac1ad",name:"Cultural Discovery",cat:"All"},
-{url:"photo-1517248135467-4c7edcad34c4",name:"Island Dining",cat:"All"},
-{url:"photo-1516589178581-6cd7833ae3b2",name:"Romantic Escape",cat:"All"},
-{url:"photo-1476514525535-07fb3b4ae5f1",name:"Scenic Journey",cat:"Train Journeys"},
-{url:"photo-1511895426328-dc8714191300",name:"Nature Experience",cat:"Hiking"},
-{url:"photo-1571896349842-33c89424de2d",name:"Luxury Island Stay",cat:"All"}
+const places=[
+{place:"Sigiriya",category:"Hiking"},
+{place:"Ella, Sri Lanka",label:"Ella",category:"Hiking"},
+{place:"Yala National Park",label:"Yala",category:"Yala"},
+{place:"Mirissa",category:"Mirissa"},
+{place:"Arugam Bay",category:"Arugam Bay"},
+{place:"Galle Fort",category:"Galle Fort"},
+{place:"Trincomalee",category:"Trincomalee"},
+{place:"Nuwara Eliya",category:"Nuwara Eliya"}
 ];
 
 const grid=document.getElementById("photoGrid");
@@ -338,70 +308,123 @@ const lightbox=document.getElementById("lightbox");
 const lightboxImg=document.getElementById("lightboxImg");
 const lightboxText=document.getElementById("lightboxText");
 
+let allPhotos=[];
+let filteredPhotos=[];
 let shown=0;
-let filtered=[...photos];
 const batch=8;
 
-function getImageUrl(photo,width=700){
-if(photo.url.startsWith("http")){
-return photo.url.replace(/w=\d+/,"w="+width);
-}
-return "https://images.unsplash.com/"+photo.url+"?auto=format&fit=crop&w="+width+"&q=80";
+function cleanText(value){
+return String(value||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").trim();
 }
 
-function renderMore(){
-const next=filtered.slice(shown,shown+batch);
+async function loadPlace(place){
+const category="Category:"+place.place;
+const api="https://commons.wikimedia.org/w/api.php?action=query"
++"&generator=categorymembers"
++"&gcmtitle="+encodeURIComponent(category)
++"&gcmtype=file&gcmnamespace=6&gcmlimit=40"
++"&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=900"
++"&format=json&formatversion=2&origin=*";
 
-next.forEach(photo=>{
-const card=document.createElement("div");
+const response=await fetch(api);
+if(!response.ok)throw new Error("Wikimedia request failed: "+place.place);
+
+const data=await response.json();
+const pages=data.query?.pages||[];
+
+return pages.map(page=>{
+const info=page.imageinfo?.[0];
+if(!info||!info.thumburl)return null;
+
+const title=page.title||"";
+if(!/\.(jpg|jpeg|png|webp)$/i.test(title))return null;
+
+const meta=info.extmetadata||{};
+const author=cleanText(meta.Artist?.value||"Photographer not listed");
+const license=cleanText(meta.LicenseShortName?.value||"Check original file page");
+
+return {
+title:title.replace(/^File:/,""),
+image:info.thumburl,
+original:info.descriptionurl,
+place:place.label||place.place,
+category:place.category,
+author:author,
+license:license
+};
+}).filter(Boolean);
+}
+
+function makeCard(photo){
+const card=document.createElement("article");
 card.className="photo-card";
 
 const img=document.createElement("img");
-img.src=getImageUrl(photo,700);
-img.alt=photo.name;
+img.src=photo.image;
+img.alt=photo.title+" - "+photo.place;
 img.loading="lazy";
 
 const caption=document.createElement("div");
 caption.className="photo-caption";
-caption.textContent=photo.name;
+caption.textContent=photo.title.replace(/\.[^.]+$/,"");
+
+const placeLabel=document.createElement("span");
+placeLabel.className="photo-place";
+placeLabel.textContent=photo.place;
+
+caption.appendChild(placeLabel);
+
+const source=document.createElement("a");
+source.className="photo-source";
+source.href=photo.original;
+source.target="_blank";
+source.rel="noopener";
+source.textContent="PHOTO SOURCE";
+source.addEventListener("click",event=>event.stopPropagation());
 
 card.appendChild(img);
 card.appendChild(caption);
+card.appendChild(source);
 
 img.addEventListener("error",()=>{
-card.style.display="none";
+card.remove();
 });
 
 card.addEventListener("click",()=>{
-lightboxImg.src=getImageUrl(photo,1600);
-lightboxImg.alt=photo.name;
-lightboxText.textContent=photo.name;
+lightboxImg.src=photo.image;
+lightboxImg.alt=photo.title;
+lightboxText.textContent=photo.title+" — "+photo.place+" | "+photo.author+" | "+photo.license;
 lightbox.classList.add("open");
 document.body.style.overflow="hidden";
 });
 
-grid.appendChild(card);
-});
-
-shown+=next.length;
-status.textContent=shown+" of "+filtered.length+" photographs displayed";
-loadBtn.style.display=shown<filtered.length?"inline-block":"none";
+return card;
 }
 
-function applyFilter(category,term=""){
+function renderMore(){
+const next=filteredPhotos.slice(shown,shown+batch);
+next.forEach(photo=>grid.appendChild(makeCard(photo)));
+shown+=next.length;
+
+status.textContent=shown+" of "+filteredPhotos.length+" photographs displayed";
+loadBtn.style.display=shown<filteredPhotos.length?"inline-block":"none";
+}
+
+function applyFilter(filter,term=""){
 const q=term.toLowerCase().trim();
 
-filtered=photos.filter(p=>{
-const categoryMatch=category==="All"||p.cat===category;
-const textMatch=!q||(p.name+" "+p.cat+" "+(p.description||"")).toLowerCase().includes(q);
-return categoryMatch&&textMatch;
+filteredPhotos=allPhotos.filter(photo=>{
+const categoryMatch=filter==="All"||photo.category===filter;
+const searchMatch=!q||
+(photo.title+" "+photo.place+" "+photo.author).toLowerCase().includes(q);
+return categoryMatch&&searchMatch;
 });
 
 grid.innerHTML="";
 shown=0;
 
-if(!filtered.length){
-status.textContent="No matching photos. Try another search.";
+if(!filteredPhotos.length){
+status.textContent="No matching Sri Lankan photographs found. Try another location.";
 loadBtn.style.display="none";
 return;
 }
@@ -409,34 +432,98 @@ return;
 renderMore();
 }
 
-document.querySelectorAll(".filter-btn").forEach(btn=>{
-btn.addEventListener("click",()=>{
+async function startGallery(){
+try{
+const results=await Promise.allSettled(places.map(loadPlace));
+let collected=[];
+
+results.forEach(result=>{
+if(result.status==="fulfilled")collected.push(...result.value);
+});
+
+const seen=new Set();
+collected=collected.filter(photo=>{
+const key=photo.title.toLowerCase();
+if(seen.has(key))return false;
+seen.add(key);
+return true;
+});
+
+// Balance the collection across the eight Sri Lankan locations.
+const grouped=places.map(place=>
+collected.filter(photo=>photo.place===(place.label||place.place))
+);
+
+allPhotos=[];
+let index=0;
+
+while(allPhotos.length<100){
+let added=false;
+for(const group of grouped){
+if(group[index]){
+allPhotos.push(group[index]);
+added=true;
+if(allPhotos.length===100)break;
+}
+}
+if(!added)break;
+index++;
+}
+
+if(!allPhotos.length){
+throw new Error("No photographs returned from Wikimedia Commons.");
+}
+
+// Use the same location photographs for the featured cards.
+places.forEach(place=>{
+const name=place.label||place.place;
+const photo=allPhotos.find(item=>item.place===name);
+const featured=document.querySelector('[data-place-image="'+name+'"]');
+if(photo&&featured)featured.src=photo.image;
+});
+
+filteredPhotos=[...allPhotos];
+grid.innerHTML="";
+shown=0;
+renderMore();
+
+status.textContent=allPhotos.length+" Sri Lankan photographs loaded from Wikimedia Commons.";
+
+}catch(error){
+console.error(error);
+status.textContent="Photographs could not be loaded. Please refresh the page and try again.";
+loadBtn.style.display="none";
+}
+}
+
+document.querySelectorAll(".filter-btn").forEach(button=>{
+button.addEventListener("click",()=>{
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+button.classList.add("active");
 searchInput.value="";
-applyFilter(btn.dataset.category);
+applyFilter(button.dataset.filter);
 });
 });
 
 document.getElementById("searchBtn").addEventListener("click",()=>{
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-document.querySelector('[data-category="All"]').classList.add("active");
+document.querySelector('[data-filter="All"]').classList.add("active");
 applyFilter("All",searchInput.value);
 });
 
-searchInput.addEventListener("keydown",e=>{
-if(e.key==="Enter")document.getElementById("searchBtn").click();
+searchInput.addEventListener("keydown",event=>{
+if(event.key==="Enter")document.getElementById("searchBtn").click();
 });
 
 loadBtn.addEventListener("click",renderMore);
 
 document.querySelectorAll(".feature-card").forEach(card=>{
 card.addEventListener("click",()=>{
-const category=card.dataset.category;
-document.querySelectorAll(".filter-btn").forEach(b=>{
-b.classList.toggle("active",b.dataset.category===category);
+const place=card.dataset.place;
+document.querySelectorAll(".filter-btn").forEach(button=>{
+button.classList.toggle("active",button.dataset.filter===place);
 });
-applyFilter(category);
+applyFilter(place);
 });
 });
 
@@ -447,69 +534,14 @@ document.body.style.overflow="";
 }
 
 document.getElementById("closeLightbox").addEventListener("click",closeViewer);
-
-lightbox.addEventListener("click",e=>{
-if(e.target===lightbox)closeViewer();
+lightbox.addEventListener("click",event=>{
+if(event.target===lightbox)closeViewer();
+});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeViewer();
 });
 
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeViewer();
-});
-
-// Load 81 additional images from the existing 314-photo gallery.
-fetch("./data/unsplash-gallery.json")
-.then(response=>{
-if(!response.ok)throw new Error("Gallery file could not be loaded");
-return response.json();
-})
-.then(data=>{
-const existingIds=new Set(
-photos.map(p=>p.url.replace(/^https:\/\/images\.unsplash\.com\//,"").split("?")[0])
-);
-
-const sourcePhotos=(data.photos||[]).filter(item=>{
-if(!item.image)return false;
-const match=item.image.match(/images\.unsplash\.com\/(photo-[^?]+)/);
-return match&&!existingIds.has(match[1]);
-});
-
-const preferred=sourcePhotos.filter(item=>
-(item.categories||[]).some(c=>["Beach & Ocean","Nature","Aerial Views"].includes(c))
-);
-
-const remaining=sourcePhotos.filter(item=>!preferred.includes(item));
-const additional=[...preferred,...remaining].slice(0,81);
-
-additional.forEach((item,index)=>{
-const categories=item.categories||[];
-let category="All";
-
-if(categories.includes("Beach & Ocean"))category="Water Sports";
-else if(categories.includes("Nature")||categories.includes("Aerial Views"))category="Hiking";
-
-photos.push({
-url:item.image,
-name:item.description||("Island Inspiration "+(index+1)),
-description:item.description||"",
-cat:category
-});
-});
-
-filtered=[...photos];
-grid.innerHTML="";
-shown=0;
-renderMore();
-
-})
-.catch(error=>{
-console.error(error);
-filtered=[...photos];
-grid.innerHTML="";
-shown=0;
-renderMore();
-status.textContent="Showing the original 19 photos. Additional photos could not be loaded. Please check the gallery data file.";
-});
-
+startGallery();
 });
 </script>
 
