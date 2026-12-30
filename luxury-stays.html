@@ -1,1 +1,589 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxury Photo Galaxy | CEYLON ÉLITE</title>
+<meta name="description" content="Explore a beautiful visual collection of luxury stays, resorts, pools, interiors and tropical destinations in Sri Lanka.">
+<meta name="theme-color" content="#092820">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#092820;
+  --deep:#061711;
+  --gold:#d8bb83;
+  --ivory:#f7f4ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--deep);
+  color:var(--ivory);
+  font-family:Montserrat,sans-serif;
+}
+header{
+  min-height:78px;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#071f19;
+  border-bottom:1px solid rgba(216,187,131,.2);
+}
+.brand{
+  color:var(--gold);
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  letter-spacing:3px;
+  white-space:nowrap;
+}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:1.4px;
+}
+nav a:hover{color:var(--gold)}
+
+.hero{
+  min-height:490px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px;
+  background:
+    linear-gradient(rgba(2,18,13,.48),rgba(2,18,13,.65)),
+    url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=90")
+    center/cover no-repeat;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:5px;
+  font-weight:600;
+}
+.hero h1{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(55px,9vw,105px);
+  line-height:.95;
+  font-weight:500;
+  margin:23px 0;
+}
+.hero p{
+  max-width:650px;
+  margin:auto;
+  color:#eee9df;
+  font-size:12px;
+  line-height:2;
+}
+.gold-line{
+  width:75px;
+  height:1px;
+  background:var(--gold);
+  margin:28px auto;
+}
+
+.intro{
+  max-width:850px;
+  margin:auto;
+  padding:55px 20px 25px;
+  text-align:center;
+}
+.intro h2{
+  color:var(--gold);
+  font-family:"Cormorant Garamond",serif;
+  font-size:43px;
+  font-weight:500;
+  margin:12px 0;
+}
+.intro p{
+  color:#c4c4b9;
+  font-size:11px;
+  line-height:2;
+}
+
+.gallery-area{
+  max-width:1700px;
+  margin:auto;
+  padding:25px 4% 85px;
+}
+.toolbar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  margin:25px 0 30px;
+}
+.search{width:min(100%,600px)}
+.search input{
+  width:100%;
+  padding:17px 20px;
+  color:white;
+  background:#102d24;
+  border:1px solid rgba(216,187,131,.4);
+  outline:none;
+  font-family:inherit;
+  font-size:12px;
+}
+.search input::placeholder{color:#b4b7ad}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+}
+.filter{
+  padding:11px 15px;
+  color:#eee9df;
+  background:transparent;
+  border:1px solid rgba(216,187,131,.4);
+  font-family:inherit;
+  font-size:9px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.2s;
+}
+.filter:hover,.filter.active{
+  background:var(--gold);
+  color:var(--deep);
+  border-color:var(--gold);
+}
+
+.gallery-info{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:14px 2px;
+  margin-bottom:15px;
+  border-bottom:1px solid rgba(216,187,131,.23);
+  color:#c9c2b3;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.gallery-info strong{color:var(--gold)}
+
+.photo-grid{
+  columns:4 230px;
+  column-gap:12px;
+}
+.photo-card{
+  display:block;
+  break-inside:avoid;
+  margin:0 0 12px;
+  overflow:hidden;
+  background:#18352b;
+  cursor:pointer;
+}
+.photo-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:130px;
+  object-fit:cover;
+  transition:transform .6s;
+}
+.photo-card:hover img{transform:scale(1.035)}
+
+.loading{
+  padding:55px 15px;
+  text-align:center;
+  color:var(--gold);
+  font-size:12px;
+  line-height:2;
+}
+.spinner{
+  width:34px;
+  height:34px;
+  border:2px solid rgba(216,187,131,.2);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  margin:0 auto 18px;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.empty{
+  padding:45px 15px;
+  text-align:center;
+  color:#c5bda9;
+  font-size:12px;
+  line-height:2;
+}
+.load-more-wrap{text-align:center;padding:35px 0 10px}
+.load-more{
+  padding:15px 28px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+.load-more:hover{
+  background:var(--gold);
+  color:var(--deep);
+}
+
+footer{
+  padding:50px 20px;
+  text-align:center;
+  background:#04140f;
+  border-top:1px solid rgba(216,187,131,.2);
+}
+footer p{
+  color:#aaa99f;
+  font-size:10px;
+  line-height:2;
+}
+footer a{color:var(--gold);text-decoration:none}
+
+#lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  padding:55px 18px 25px;
+  background:rgba(0,0,0,.97);
+  align-items:center;
+  justify-content:center;
+}
+#lightbox.open{display:flex}
+.lightbox-content{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:13px;
+}
+#lightbox-image{
+  display:block;
+  max-width:100%;
+  max-height:83vh;
+  object-fit:contain;
+}
+.source-link{
+  color:#cbb98f;
+  font-size:10px;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.close{
+  position:absolute;
+  top:10px;
+  right:22px;
+  border:0;
+  background:none;
+  color:white;
+  font-size:38px;
+  cursor:pointer;
+}
+
+@media(max-width:700px){
+  header{flex-direction:column;padding:18px 12px}
+  nav{justify-content:center;gap:13px}
+  .brand{font-size:26px}
+  .hero{min-height:420px}
+  .intro h2{font-size:36px}
+  .gallery-area{padding:20px 3% 60px}
+  .photo-grid{columns:2 145px;column-gap:8px}
+  .photo-card{margin-bottom:8px}
+  .filter{padding:10px 9px;font-size:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">CEYLON ÉLITE</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="hotels.html">HOTELS</a>
+    <a href="experiences.html">EXPERIENCES</a>
+    <a href="gallery.html">GALLERY</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE VISUAL WORLD OF LUXURY</div>
+    <h1>Luxury Photo Galaxy</h1>
+    <div class="gold-line"></div>
+    <p>
+      Discover extraordinary luxury spaces, spectacular pools,
+      elegant interiors, beautiful architecture and breathtaking
+      views across Sri Lanka.
+    </p>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="eyebrow">DISCOVER · ADMIRE · EXPLORE</div>
+  <h2>Where Luxury Comes to Life</h2>
+  <p>
+    A continuous visual gallery celebrating beautiful places,
+    exceptional design and unforgettable luxury experiences.
+  </p>
+</section>
+
+<main class="gallery-area">
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="search" type="search" placeholder="Search the photo collection...">
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-category="all">ALL PHOTOS</button>
+      <button class="filter" data-category="pools">POOLS</button>
+      <button class="filter" data-category="interiors">INTERIORS</button>
+      <button class="filter" data-category="aerial">AERIAL VIEWS</button>
+      <button class="filter" data-category="beach">BEACH & COAST</button>
+      <button class="filter" data-category="architecture">ARCHITECTURE</button>
+      <button class="filter" data-category="dining">DINING</button>
+      <button class="filter" data-category="nature">NATURE</button>
+    </div>
+  </div>
+
+  <div class="gallery-info">
+    <span>LUXURY PHOTO GALAXY</span>
+    <span><strong id="photo-count">0</strong> PHOTOS</span>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    Preparing the photo collection...
+  </div>
+
+  <div id="photo-grid" class="photo-grid"></div>
+
+  <div id="empty" class="empty" hidden>
+    No matching photographs found. Try another search or category.
+  </div>
+
+  <div class="load-more-wrap">
+    <button id="load-more" class="load-more" hidden>
+      LOAD MORE PHOTOS
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="brand">CEYLON ÉLITE</div>
+  <p>DISCOVER THE EXTRAORDINARY · EXPLORE SRI LANKA</p>
+  <p>Luxury Photo Galaxy</p>
+  <p><a href="index.html">RETURN TO HOMEPAGE</a></p>
+</footer>
+
+<div id="lightbox">
+  <button class="close" id="close-lightbox" aria-label="Close">&times;</button>
+  <div class="lightbox-content">
+    <img id="lightbox-image" alt="">
+    <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+      VIEW PHOTO SOURCE & LICENCE
+    </a>
+  </div>
+</div>
+
+<script>
+const photoSearches = [
+  {term:"Sri Lanka luxury hotel resort",category:"architecture"},
+  {term:"Sri Lanka luxury resort swimming pool",category:"pools"},
+  {term:"Sri Lanka luxury hotel room interior",category:"interiors"},
+  {term:"Sri Lanka luxury resort aerial view",category:"aerial"},
+  {term:"Sri Lanka luxury beach resort ocean villa",category:"beach"},
+  {term:"Sri Lanka luxury hotel architecture",category:"architecture"},
+  {term:"Sri Lanka luxury hotel restaurant dining",category:"dining"},
+  {term:"Sri Lanka tropical resort garden nature",category:"nature"},
+  {term:"Sri Lanka private pool villa luxury",category:"pools"},
+  {term:"Sri Lanka luxury resort bedroom suite",category:"interiors"}
+];
+
+const grid=document.getElementById("photo-grid");
+const loading=document.getElementById("loading");
+const empty=document.getElementById("empty");
+const countLabel=document.getElementById("photo-count");
+const searchInput=document.getElementById("search");
+const loadMoreButton=document.getElementById("load-more");
+
+let allPhotos=[];
+let visiblePhotos=[];
+let shown=0;
+let activeCategory="all";
+let searchText="";
+const PAGE_SIZE=40;
+
+async function getPhotos(item){
+  const query=encodeURIComponent(item.term);
+  const url=
+    "https://commons.wikimedia.org/w/api.php"+
+    "?action=query&format=json&generator=search"+
+    "&gsrsearch="+query+
+    "&gsrnamespace=6&gsrlimit=50"+
+    "&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata"+
+    "&iiurlwidth=1000&origin=*";
+
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("Photo request failed");
+
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{});
+
+  return pages.map(page=>{
+    const info=page.imageinfo?.[0];
+    if(!info||!info.thumburl) return null;
+    if(info.mime&&!info.mime.startsWith("image/")) return null;
+
+    return {
+      id:page.pageid,
+      title:page.title.replace(/^File:/,""),
+      image:info.thumburl,
+      original:info.url||info.thumburl,
+      source:info.descriptionurl||"https://commons.wikimedia.org/",
+      category:item.category
+    };
+  }).filter(Boolean);
+}
+
+function makeCard(photo){
+  const card=document.createElement("div");
+  card.className="photo-card";
+
+  const img=document.createElement("img");
+  img.src=photo.image;
+  img.alt=photo.title;
+  img.loading="lazy";
+
+  img.addEventListener("error",()=>{
+    card.remove();
+    countLabel.textContent=grid.children.length;
+  });
+
+  card.appendChild(img);
+
+  card.addEventListener("click",()=>{
+    document.getElementById("lightbox-image").src=photo.original;
+    document.getElementById("lightbox-image").alt=photo.title;
+    document.getElementById("source-link").href=photo.source;
+    document.getElementById("lightbox").classList.add("open");
+  });
+
+  return card;
+}
+
+function showNextPage(){
+  const next=visiblePhotos.slice(shown,shown+PAGE_SIZE);
+  next.forEach(photo=>grid.appendChild(makeCard(photo)));
+  shown+=next.length;
+  loadMoreButton.hidden=shown>=visiblePhotos.length;
+}
+
+function applyFilters(){
+  visiblePhotos=allPhotos.filter(photo=>{
+    const matchesCategory=
+      activeCategory==="all"||photo.category===activeCategory;
+
+    const matchesSearch=
+      photo.title.toLowerCase().includes(searchText);
+
+    return matchesCategory&&matchesSearch;
+  });
+
+  shown=0;
+  grid.innerHTML="";
+  countLabel.textContent=visiblePhotos.length;
+  empty.hidden=visiblePhotos.length!==0;
+  showNextPage();
+}
+
+async function loadGallery(){
+  let completed=0;
+
+  for(const item of photoSearches){
+    loading.innerHTML=
+      '<div class="spinner"></div>'+
+      'Collecting photographs...<br>'+
+      (completed+1)+' of '+photoSearches.length;
+
+    try{
+      const results=await getPhotos(item);
+      allPhotos.push(...results);
+
+      const unique=new Map();
+      allPhotos.forEach(photo=>{
+        if(!unique.has(photo.id)) unique.set(photo.id,photo);
+      });
+      allPhotos=Array.from(unique.values());
+
+      applyFilters();
+    }catch(error){
+      console.warn("A photo search could not be completed:",error);
+    }
+
+    completed++;
+  }
+
+  loading.hidden=true;
+  applyFilters();
+
+  if(allPhotos.length===0){
+    empty.hidden=false;
+    empty.textContent="Photographs could not be loaded. Please refresh and try again.";
+  }
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(item=>{
+      item.classList.remove("active");
+    });
+    button.classList.add("active");
+    activeCategory=button.dataset.category;
+    applyFilters();
+  });
+});
+
+searchInput.addEventListener("input",()=>{
+  searchText=searchInput.value.toLowerCase().trim();
+  applyFilters();
+});
+
+loadMoreButton.addEventListener("click",showNextPage);
+
+document.getElementById("close-lightbox").addEventListener("click",()=>{
+  document.getElementById("lightbox").classList.remove("open");
+});
+
+document.getElementById("lightbox").addEventListener("click",event=>{
+  if(event.target.id==="lightbox"){
+    event.currentTarget.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    document.getElementById("lightbox").classList.remove("open");
+  }
+});
+
+loadGallery();
+</script>
+
+</body>
+</html>
+
